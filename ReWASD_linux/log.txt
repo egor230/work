@@ -875,3 +875,546 @@
 [2026-11-28 14:48:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
 [2026-11-28 14:48:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
 [2026-11-28 14:48:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-28 14:50:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:12] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-29 04:30:36] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:36] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:30:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:31:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:31:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:31:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:31:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:31:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:31:31] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:31:31] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:31:31] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:51:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 04:54:06] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-29 05:17:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:17:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:17:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:17:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:17:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:17:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:29:10] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:29:10] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:29:11] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:29:11] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:30:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:30:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:30:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:30:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:30:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:30:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:55] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:55] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:56] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:56] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:57] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:58] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:45:58] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:46:00] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:46:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:46:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:52:22] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 05:52:23] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:03:35] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-29 08:04:50] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:05:36] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:06:00] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:06:34] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:06:56] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:07:06] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:07:15] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:07:30] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:07:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:07:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:06] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:07] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:08] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:08] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:08:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:09:38] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:10:03] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:10:22] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:11:13] 'KEY_E'
+[2026-11-29 08:11:13] 'KEY_E'
+[2026-11-29 08:11:14] 'KEY_E'
+[2026-11-29 08:11:14] 'KEY_E'
+[2026-11-29 08:11:14] 'KEY_E'
+[2026-11-29 08:11:15] 'KEY_E'
+[2026-11-29 08:11:15] 'KEY_E'
+[2026-11-29 08:11:16] 'KEY_E'
+[2026-11-29 08:11:17] 'KEY_E'
+[2026-11-29 08:11:17] 'KEY_E'
+[2026-11-29 08:11:19] 'KEY_E'
+[2026-11-29 08:11:19] 'KEY_E'
+[2026-11-29 08:11:19] 'KEY_E'
+[2026-11-29 08:11:20] 'KEY_E'
+[2026-11-29 08:11:33] 'KEY_E'
+[2026-11-29 08:11:34] 'KEY_E'
+[2026-11-29 08:11:36] 'KEY_E'
+[2026-11-29 08:11:36] 'KEY_E'
+[2026-11-29 08:11:36] 'KEY_E'
+[2026-11-29 08:11:36] 'KEY_E'
+[2026-11-29 08:12:02] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:39] 'KEY_E'
+[2026-11-29 08:12:39] 'KEY_E'
+[2026-11-29 08:12:40] 'KEY_E'
+[2026-11-29 08:12:40] 'KEY_E'
+[2026-11-29 08:12:46] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:47] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:48] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:49] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:50] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:50] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:50] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:50] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:50] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:50] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:50] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:51] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:52] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:53] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:54] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:54] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:54] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:54] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:55] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:56] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:56] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:56] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:56] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:56] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:56] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:56] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:57] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:57] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:57] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:57] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:58] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:59] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:59] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:59] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:59] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:59] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:59] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:12:59] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:12:59] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:13:00] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:13:00] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:13:00] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:13:00] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:13:00] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='')
+[2026-11-29 08:13:00] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:17:32] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:17:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:17:34] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:17:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:17:56] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:18:01] 'KEY_E'
+[2026-11-29 08:18:02] 'KEY_E'
+[2026-11-29 08:18:02] 'KEY_E'
+[2026-11-29 08:18:02] 'KEY_E'
+[2026-11-29 08:18:03] 'KEY_E'
+[2026-11-29 08:18:03] 'KEY_E'
+[2026-11-29 08:18:12] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:18:44] 'KEY_E'
+[2026-11-29 08:18:45] 'KEY_E'
+[2026-11-29 08:18:45] 'KEY_E'
+[2026-11-29 08:18:46] 'KEY_E'
+[2026-11-29 08:18:54] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:23:31] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-29 08:23:32] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:23:32] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:23:32] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:23:32] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-29 08:26:24] 'KEY_G'
+[2026-11-29 08:26:24] 'KEY_G'
+[2026-11-29 08:26:39] 'KEY_E'
+[2026-11-29 08:26:39] 'KEY_E'
+[2026-11-29 08:26:40] 'KEY_G'
+[2026-11-29 08:26:40] 'KEY_E'
+[2026-11-29 08:26:41] 'KEY_E'
+[2026-11-29 08:26:41] 'KEY_G'
+[2026-11-29 08:26:42] 'KEY_G'
+[2026-11-29 08:26:42] 'KEY_G'
+[2026-11-29 08:26:43] 'KEY_G'
+[2026-11-29 08:26:44] 'KEY_G'
+[2026-11-29 08:26:44] 'KEY_G'
+[2026-11-29 08:26:44] 'KEY_G'
+[2026-11-29 08:26:48] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 08:32:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:32:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:32:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:32:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:33:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:33:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:33:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:33:01] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:33:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:33:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:33:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:34:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:34:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:34:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:34:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:34:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:54] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-29 08:40:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:55] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:55] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:55] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:56] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:57] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:40:57] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:43] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:44] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:46] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:47] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:47] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:47] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:47] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:53] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:53] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:53] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:57] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:43:58] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:44:22] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:44:22] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:49:08] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 08:49:08] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:26:03] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-29 10:29:13] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:13] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:13] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:14] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:39] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:40] [watchdog] slot 5: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-29 10:29:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:29:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:30:35] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:32:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:32:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:32:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:32:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:33:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:33:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:33:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:33:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:35:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:35:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:35:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:35:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:47:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 10:47:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:10:59] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:11:00] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:11:07] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:11:08] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:11:18] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:11:20] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:33:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:33:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:33:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:33:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:33:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:33:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:33:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:33:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:39] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:52] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:51:52] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:52:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:52:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:52:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:52:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:52:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:52:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:39] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:58:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:59:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:59:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:59:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:59:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:59:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:59:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:59:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 11:59:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:12:41] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:12:42] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:20:22] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:20:23] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:20:23] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:20:23] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:33:33] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:33:33] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:33:33] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:33:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:33:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 13:33:33] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:02:27] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:02:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:02:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:02:30] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:12:18] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:18] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:19] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:19] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:28] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:28] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:28] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:28] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:30] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:30] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:30] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:30] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:38] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:39] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:39] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:39] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:40] Mapped key-up was not emitted: 0
+[2026-11-29 14:12:41] Mapped key-up was not emitted: 0
+[2026-11-29 14:22:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:22:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:06] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe')
+[2026-11-29 14:25:10] [profile] switch '/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 14:25:10] Mapped key-up was not emitted: 0
+[2026-11-29 14:25:11] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe')
+[2026-11-29 14:25:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:41] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:41] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:25:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:26:57] [profile] switch '/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 14:26:58] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:05] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:06] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:06] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:06] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:10] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:10] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:10] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:10] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:12] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:12] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:13] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:13] Mapped key-up was not emitted: 0
+[2026-11-29 14:27:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:24] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:24] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:25] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:26] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:26] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:36] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:36] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:36] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:36] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:37] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:37] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:37] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:37] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:27:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:28:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:28:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:20] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:21] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:26] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-29 14:30:34] [profile] switch '/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-29 14:30:35] Mapped key-up was not emitted: 0
+[2026-11-29 14:32:34] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-29 14:32:41] Mapped key-up was not emitted: 0
+[2026-11-29 14:32:41] Mapped key-up was not emitted: 0
+[2026-11-29 14:32:41] Mapped key-up was not emitted: 0
+[2026-11-29 14:32:42] Mapped key-up was not emitted: 0
+[2026-11-29 14:32:56] Mapped key-up was not emitted: 0
+[2026-11-29 14:32:56] Mapped key-up was not emitted: 0

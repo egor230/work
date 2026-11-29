@@ -2721,11 +2721,23 @@ class MouseProfileRuntime:
 
   return applied
  def handle_listener_event(self, button, pressed):
+  # настоящий путь событий: ЛКМ-настройки применяем до биндинга
   """Принять событие pynput и передать в очередь нужной привязки (без
   блокировки callback'а слушателя), чтобы разные кнопки обрабатывались
   параллельно и можно было удерживать/нажимать несколько одновременно."""
   if self.stop_requested.is_set():
    return
+  # Слушатель вызывает именно этот метод (а не dispatch). Левая кнопка
+  # обычно pass-through — биндинга нет, поэтому настройки ЛКМ применяем
+  # ДО поиска binding, иначе Y-сдвиг и доп. клики никогда не сработают.
+  try:
+   is_left = (button == mouse.Button.left or str(button) == 'Button.left')
+   if is_left:
+    if pressed:
+     self._apply_left_click_tuning()
+    self._set_y_hold(pressed)
+  except Exception:
+   pass
   binding = self.bindings.get(str(button))
   if binding is None or not binding.worker.get_hook_flag_mouse():
    return
@@ -2771,6 +2783,10 @@ class MouseProfileRuntime:
   self.stop_requested.set()
   try:
    self._watch_stop.set()
+  except Exception:
+   pass
+  try:
+   self._set_y_hold(False)   # не оставлять движение по Y «залипшим»
   except Exception:
    pass
   self.stop_workers()
@@ -2917,10 +2933,74 @@ class MouseProfileRuntime:
  def dispatch(self, button, pressed):
   if self.stop_requested.is_set():
    return
+  # Настройки клика ЛКМ: не реагируем на собственные синтетические клики.
+  if getattr(self, "_tuning_clicking", False):
+   return
+  # Настройки ЛКМ обрабатываются в handle_listener_event — туда приходят
+  # события реального слушателя. Здесь только обычная диспетчеризация.
   binding = self.bindings.get(str(button))
   if binding is None or not binding.worker.get_hook_flag_mouse():
    return
   self._dispatch_binding(binding, pressed)
+
+ def _tuning_for_game(self):
+  return ((self.store.return_jnson().get('mouse_tuning', {}) or {})
+          .get(self.game, {}) or {})
+
+ def _apply_left_click_tuning(self):
+  """Двойной/тройной клик при нажатии левой кнопки."""
+  mode = str(self._tuning_for_game().get('click_mode', 'single') or 'single')
+  extra = 1 if mode == 'double' else (2 if mode == 'triple' else 0)
+  if not extra:
+   return
+  self._tuning_clicking = True
+  try:
+   ctl = mouse.Controller()
+   for _ in range(extra):
+    ctl.click(mouse.Button.left)
+    time.sleep(0.03)
+  finally:
+   self._tuning_clicking = False
+
+ def _set_y_hold(self, pressed):
+  # Y-сдвиг живёт, пока зажата ЛКМ; интервал из настроек
+  """Сдвиг по Y только во время удержания левой кнопки мыши."""
+  tuning = self._tuning_for_game()
+  try:
+   y = int(tuning.get('y_down', 0) or 0)
+  except (TypeError, ValueError):
+   y = 0
+  if not y:
+   return
+  # Задержка между сдвигами: 20 делений от 2 мкс до 2 с.
+  try:
+   step = max(0, min(19, int(tuning.get('y_delay_step', 5) or 0)))
+  except (TypeError, ValueError):
+   step = 5
+  # Та же шкала, что и в UI: 2 мкс … 1 с (середина) … 2 с.
+  if step <= 9:
+   delay = 2e-6 * (500000 ** (step / 9.0))
+  else:
+   delay = 2.0 ** ((step - 9) / 10.0)
+  if pressed:
+   stop = getattr(self, '_y_hold_stop', None)
+   if stop is not None and not stop.is_set():
+    return
+   self._y_hold_stop = threading.Event()
+   holder = self._y_hold_stop
+   def move_loop():
+    ctl = mouse.Controller()
+    while not holder.wait(delay):
+     try:
+      ctl.move(0, y)
+     except Exception:
+      break
+   threading.Thread(target=move_loop, daemon=True).start()
+  else:
+   stop = getattr(self, '_y_hold_stop', None)
+   if stop is not None:
+    stop.set()
+    self._y_hold_stop = None
 
  def _dispatch_binding(self, binding, pressed):
   if self.stop_requested.is_set():
@@ -4169,6 +4249,7 @@ class MouseSettingAppMethods:
   store.set_thread(0)
 
  def prepare(self, store=None, start_game=None, force_ui_selection=False):
+  # атомарная смена профиля: остановить старый, поднять новый
   """Replace the old profile runtime atomically, apply its map, start listener."""
   store = store or dict_save
   with self._runtime_lock:
@@ -4919,6 +5000,7 @@ class Worker(QThread):
   self.normal_logical_to_keys = {}
 
  def run(self):  # Поиск клавиатуры Logitech (исключая Consumer и System)
+  # сначала Logitech, затем любая клавиатура с KEY_A
   self.kb_dev = None
   for path in glob.glob("/dev/input/event*"):
    try:
@@ -5176,6 +5258,7 @@ class Worker(QThread):
     self.repeat_start_time.pop(logical, None)
 
  def _mouse_ev(self, ev):
+  # REL_X/REL_Y → правый стик, кнопки мыши → триггеры/стик
   """Преобразует движение мыши в оси правого стика и её кнопки в действия геймпада."""
   if ev.type == ecodes.EV_REL:
    # Колесо — отдельная «клавиша», если она назначена на действие геймпада.
@@ -5237,6 +5320,7 @@ class Worker(QThread):
   return 0
 
  def _dispatch(self, t, p):
+  # стики: направление читаем из последней части имени
   """Немедленная отправка события для кнопок БЕЗ триггерного режима
      (D-pad, стики, и обычные кнопки без hold/repeat)"""
   if t in GAMEPAD_EC:

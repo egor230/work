@@ -264,19 +264,25 @@
     700,
     300
   ],
+  "mouse_tuning_split_sizes": [
+    99,
+    126,
+    197,
+    264
+  ],
   "gamepad_zoom": 1.4049280000000008,
   "gamepad_pan": [
     18.033972320216208,
     64.110056472736
   ],
   "window_size": [
-    1410,
+    1881,
     866
   ],
   "window_geometry": [
-    361,
-    140,
-    1410,
+    39,
+    106,
+    1881,
     866
   ],
   "main_splitter_sizes": [
@@ -680,9 +686,9 @@
         "W",
         " ",
         "RBUTTON",
-        "KEY_R",
+        "KEY_F",
         "KEY_E",
-        "F"
+        "KEY_G"
       ],
       "/mnt/807EB5FA7EB5E954/games/Assassins Creed IV Black Flag/AC4BFSP.exe": [
         "LBUTTON",

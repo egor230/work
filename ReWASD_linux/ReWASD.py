@@ -14,6 +14,8 @@ import os
 import sys
 import json
 import copy
+import re
+import subprocess
 import math
 import collections
 import traceback
@@ -29,7 +31,7 @@ from PyQt6.QtWidgets import (
     QListWidget, QListWidgetItem, QStackedWidget, QVBoxLayout, QHBoxLayout,
     QGridLayout, QTableWidget, QTableWidgetItem, QCheckBox, QRadioButton,
     QButtonGroup, QSlider, QDialog, QFileDialog, QMessageBox, QScrollArea,
-    QProgressBar, QSizePolicy, QHeaderView, QSplitter, QAbstractItemView,
+    QProgressBar, QSizePolicy, QHeaderView, QSplitter, QAbstractItemView, QSpinBox,
     QStyledItemDelegate, QStyleOptionViewItem, QGraphicsView, QGraphicsScene,
     QGraphicsProxyWidget, QTextEdit, QSystemTrayIcon, QMenu, QInputDialog,
     QFormLayout, QLineEdit,
@@ -697,6 +699,7 @@ class VoiceControlThread(QThread):
 
     error_sig = pyqtSignal(str)
     status_sig = pyqtSignal(str)
+    ready_sig = pyqtSignal()   # движок загружен и готов принимать команды
 
     def __init__(self, profile, commands, parent=None):
         super().__init__(parent)
@@ -782,6 +785,7 @@ class VoiceControlThread(QThread):
         model = load_model("ctc", cache_dir)
         if model is None:
             raise RuntimeError("не удалось загрузить модель GigaAM")
+        self.ready_sig.emit()   # можно включить кнопку «Стоп»
         self.status_sig.emit("Слушаю микрофон…")
         buffer = collections.deque()
         with sd.InputStream(samplerate=16000, channels=1, dtype="float32") as stream:
@@ -816,6 +820,7 @@ class VoiceControlThread(QThread):
         self.driver.get("https://www.speechtexter.com")
         WebDriverWait(self.driver, 15).until(EC.element_to_be_clickable((By.ID, "mic")))
         self.driver.find_element(By.ID, "mic").click()
+        self.ready_sig.emit()   # можно включить кнопку «Стоп»
         self.status_sig.emit("Интернет-распознавание активно")
         while self.running:
             try:
@@ -878,10 +883,17 @@ class RewasdApp(QMainWindow):
         self._baseline_data = None
         self._baseline_text = ""
         self._closing = False
+        # Любое изменение настроек применяется «на лету» внутренним
+        # перезапуском движков — выходить из программы не нужно.
+        self._live_apply_timer = QTimer(self)
+        self._live_apply_timer.setSingleShot(True)
+        self._live_apply_timer.timeout.connect(self.apply_settings_live)
+        self._applying_live = False
         self.mouse_engine = None
         self.start_mouse_engine()
         # Как в оригинальном редакторе: эмуляция геймпада стартует сразу
         self.auto_start_gamepad()
+        self.apply_mouse_tuning()
         self.install_hotkeys()
 
     # ---------- данные ----------
@@ -922,6 +934,7 @@ class RewasdApp(QMainWindow):
         return Path(str(path)).name or str(path)
 
     def load_settings(self):
+        # значения по умолчанию + сохранённые пользователем = рабочие данные
         mouse_profiles, mouse_current, mouse_bindings, mouse_paths = self.load_mouse_profiles()
         gp_profiles, gp_last, gp_triggers, gp_common = self.load_gamepad_config()
         default_mouse = {b: (mouse_bindings.get(b) or KEY_LIST[i % len(KEY_LIST)]) for i, b in enumerate(MOUSE_BUTTONS)}
@@ -952,6 +965,7 @@ class RewasdApp(QMainWindow):
             "macro_column_widths": [260, 160, 300],
             "kb_column_widths": [560, 417],
             "gamepad_split_sizes": [700, 300],
+            "mouse_tuning_split_sizes": [80, 80, 220],
             "gamepad_zoom": 1.0,
             "gamepad_pan": [0, 0],
             "window_size": [1280, 820],
@@ -972,6 +986,8 @@ class RewasdApp(QMainWindow):
                 default.update(saved)
             except Exception:
                 pass
+        # Настройки мыши по профилям (чувствительность, ускорение, клики, Y).
+        default.setdefault("mouse_data", {}).setdefault("mouse_tuning", {})
         # gamepad_data — источник профилей и триггеров. Верхние ключи могли
         # устареть, поэтому сверяем копии. Активные привязки из прошлой сессии
         # сохраняем и записываем в текущий профиль, чтобы ничего не пропало.
@@ -1033,6 +1049,58 @@ class RewasdApp(QMainWindow):
             self.status("Настройки сохранены")
         except Exception as e:
             self.status("Ошибка сохранения: " + str(e))
+        self._schedule_live_apply()
+
+    def _schedule_live_apply(self):
+        """Отложенное применение изменений, чтобы не дёргать движки на каждом тике."""
+        timer = getattr(self, "_live_apply_timer", None)
+        if timer is not None and not getattr(self, "_closing", False) and \
+                not getattr(self, "_applying_live", False):
+            timer.start(400)
+
+    def apply_settings_live(self):
+        # единая точка «живого» применения без выхода из программы
+        """Перезапустить движки с новыми настройками без выхода из программы."""
+        if getattr(self, "_closing", False) or getattr(self, "_applying_live", False):
+            return
+        self._applying_live = True
+        try:
+            if self.worker is not None and self.worker.isRunning():
+                self.start_emulation()   # геймпад: новая карта/триггеры/параметры
+            else:
+                self.save_settings()     # эмуляция остановлена — просто сохраняем
+            self.sync_engine_settings()  # мышь: свежий mouse_data и рантайм
+            self.apply_mouse_tuning()    # CTM/ускорение xinput
+            self._restart_voice_live()   # голос: новые команды, если он идёт
+        finally:
+            self._applying_live = False
+        self.status("Изменения применены без перезапуска")
+
+    def _restart_voice_live(self):
+        old = getattr(self, "voice_thread", None)
+        if old is None or not old.isRunning():
+            return
+        commands = {}
+        for edit, cb in getattr(self, "voice_rows", []):
+            phrase = edit.text().strip()
+            key = (cb.currentData() or cb.currentText()).strip()
+            if phrase and key:
+                commands[phrase] = key
+        if not commands:
+            self.stop_voice()
+            return
+        thread = VoiceControlThread(
+            self.voice_profile.currentData(), commands, self)
+        self.voice_thread = thread
+        thread.status_sig.connect(self._voice_status)
+        thread.error_sig.connect(lambda msg, src=thread: self._voice_error(src, msg))
+        thread.ready_sig.connect(lambda src=thread: self._voice_ready(src))
+        thread.finished.connect(lambda src=thread: self._voice_finished(src))
+        self.voice_start_btn.setEnabled(False)
+        self.voice_start_btn.setText("Загрузка…")
+        self.voice_status.setText("Голосовой движок перезапускается…")
+        thread.start()
+        old.stop()
 
     def _take_baseline(self):
         """Снимок настроек в момент открытия окна — с чем сравнивать при выходе.
@@ -1060,6 +1128,7 @@ class RewasdApp(QMainWindow):
             return False
 
     def confirm_unsaved(self):
+        # снимок в памяти + текст файла для кнопки «Не сохранять»
         """Сравнить состояние с JSON и спросить про сохранение при закрытии."""
         if not self.has_changes():
             return True
@@ -1088,6 +1157,10 @@ class RewasdApp(QMainWindow):
                 SETTINGS_FILE.write_text(self._baseline_text, encoding="utf-8")
             except Exception:
                 pass
+            # Живые xinput-свойства тоже откатываем: иначе чувствительность
+            # останется изменённой, хотя файл настроек восстановлен.
+            self.load_mouse_tuning()
+            self.apply_mouse_tuning()
         return True
 
     # ---------- каркас ----------
@@ -1123,7 +1196,7 @@ class RewasdApp(QMainWindow):
         self.nav = QListWidget()
         self.nav.setObjectName("nav")
         self.nav.setFixedHeight(252)
-        for name in ["Мышь", "Клавиатура", "Геймпад", "Макросы", "Голос"]:
+        for name in ["Мышь", "Настройка мыши", "Клавиатура", "Геймпад", "Макросы", "Голос"]:
             self.nav.addItem(QListWidgetItem(name))
         self.nav.setCurrentRow(0)
         self.nav.currentRowChanged.connect(self.on_nav)
@@ -1217,6 +1290,7 @@ class RewasdApp(QMainWindow):
 
         self.stack = QStackedWidget()
         self.stack.addWidget(self.page_mouse())
+        self.stack.addWidget(self.page_mouse_tuning())
         self.stack.addWidget(self.page_keyboard())
         self.stack.addWidget(self.page_gamepad())
         self.stack.addWidget(self.page_macros())
@@ -1397,6 +1471,245 @@ class RewasdApp(QMainWindow):
         srow.addWidget(self.btn_edit_zones)
         lay.addLayout(srow)
         return page
+
+    # -------------------- настройка мыши по профилям --------------------
+    def page_mouse_tuning(self):
+        """Вкладка «Настройка мыши»: параметры отдельно для каждого профиля."""
+        page = self.page_frame()
+        lay = QVBoxLayout(page)
+        lay.setContentsMargins(22, 20, 22, 20)
+        h = QLabel("НАСТРОЙКА МЫШИ")
+        h.setObjectName("h1")
+        lay.addWidget(h)
+        sub = QLabel("Настройки сохраняются отдельно для каждого профиля мыши.")
+        sub.setObjectName("muted")
+        lay.addWidget(sub)
+
+        # Выбор профиля убран: список профилей уже есть слева в блоке
+        # «Текущий профиль», настройки привязаны к его current_app.
+        # Каждый параметр — отдельный виджет в вертикальном QSplitter.
+        self.tune_split = QSplitter(Qt.Orientation.Vertical)
+        self.tune_split.setObjectName("mouseTuningSplit")
+        self._tuning_sizes_loading = False
+
+        def section(title, min_h=70):
+            box = QWidget()
+            bl = QHBoxLayout(box)
+            bl.setContentsMargins(6, 6, 6, 6)
+            bl.setSpacing(14)
+            name = QLabel(title)
+            name.setObjectName("h2")
+            name.setMinimumWidth(210)
+            bl.addWidget(name)
+            box.setMinimumHeight(min_h)
+            self.tune_split.addWidget(box)
+            return box, bl
+
+        # 1. Чувствительность
+        w, bl = section("Чувствительность")
+        self.tune_sens = QSlider(Qt.Orientation.Horizontal)
+        self.tune_sens.setRange(25, 300)   # максимум 3,00×
+        self.tune_sens.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.tune_sens.setToolTip("Стрелки ←/→ меняют чувствительность")
+        self.tune_sens.valueChanged.connect(self.save_mouse_tuning)
+        bl.addWidget(self.tune_sens, 1)
+        self.tune_sens_lbl = QLabel("1.00×")
+        bl.addWidget(self.tune_sens_lbl)
+        b_reset = QPushButton("1×")
+        b_reset.setObjectName("secondary")
+        b_reset.clicked.connect(lambda: self.tune_sens.setValue(100))
+        bl.addWidget(b_reset)
+
+        # 2. Ускорение
+        w, bl = section("Ускорение")
+        self.tune_accel = QSlider(Qt.Orientation.Horizontal)
+        self.tune_accel.setRange(-100, 100)
+        self.tune_accel.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.tune_accel.setToolTip("Стрелки ←/→ меняют ускорение")
+        self.tune_accel.valueChanged.connect(self.save_mouse_tuning)
+        bl.addWidget(self.tune_accel, 1)
+        self.tune_accel_lbl = QLabel("0.00")
+        bl.addWidget(self.tune_accel_lbl)
+
+        # 3. ЛКМ: режим клика и вертикальный ползунок Y — ОДИН виджет,
+        # потому что оба параметра относятся к поведению левой кнопки.
+        w, bl = section("ЛКМ: клик и сдвиг по Y", 190)
+        bl.addWidget(QLabel("Клик:"))
+        self.tune_click = QComboBox()
+        self.tune_click.addItem("Один клик", "single")
+        self.tune_click.addItem("Двойной клик", "double")
+        self.tune_click.addItem("Тройной клик", "triple")
+        self.tune_click.currentIndexChanged.connect(self.save_mouse_tuning)
+        bl.addWidget(self.tune_click)
+        bl.addWidget(QLabel("Сдвиг по Y:"))
+        self.tune_y = QSlider(Qt.Orientation.Vertical)
+        self.tune_y.setRange(-30, 30)    # диапазон уменьшён ещё в 2 раза
+        self.tune_y.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.tune_y.setToolTip("Стрелки ↑/↓ меняют сдвиг по Y")
+        self.tune_y.setInvertedAppearance(True)  # вниз = положительный сдвиг
+        self.tune_y.setInvertedControls(True)    # стрелка вниз увеличивает сдвиг
+        self.tune_y.setFixedHeight(158)   # ещё ~на 20% длиннее
+        self.tune_y.valueChanged.connect(self.save_mouse_tuning)
+        bl.addWidget(self.tune_y)
+        self.tune_y_lbl = QLabel("0 px")
+        bl.addWidget(self.tune_y_lbl)
+
+        # Справа — горизонтальный ползунок задержки между сдвигами по Y.
+        # 20 делений: 2 мкс … 2 с (логарифмическая шкала, 6 десятичных разрядов).
+        delay_box = QWidget()
+        dbl = QVBoxLayout(delay_box)
+        dbl.setContentsMargins(0, 0, 0, 0)
+        drow = QHBoxLayout()
+        drow.addWidget(QLabel("Задержка между сдвигами:"))
+        self.tune_ydelay = QSlider(Qt.Orientation.Horizontal)
+        self.tune_ydelay.setRange(0, 19)
+        self.tune_ydelay.setMinimumWidth(850)    # примерно в 7 раз длиннее
+        self.tune_ydelay.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
+        self.tune_ydelay.setToolTip("20 делений: от 2 мкс до 2 с; стрелки ←/→")
+        self.tune_ydelay.valueChanged.connect(self.save_mouse_tuning)
+        drow.addWidget(self.tune_ydelay, 1)
+        self.tune_ydelay_lbl = QLabel("3 мс")
+        drow.addWidget(self.tune_ydelay_lbl)
+        dbl.addLayout(drow)
+        bl.addWidget(delay_box, 1)
+
+        self.tune_split.splitterMoved.connect(self.save_tuning_sizes)
+        lay.addWidget(self.tune_split, 1)
+        sizes = self.data.get("mouse_tuning_split_sizes") or []
+        if len(sizes) >= self.tune_split.count():
+            self._tuning_sizes_loading = True
+            self.tune_split.setSizes([int(x) for x in sizes[:self.tune_split.count()]])
+            self._tuning_sizes_loading = False
+
+        self._tuning_loading = False
+        self.load_mouse_tuning()
+        return page
+
+    def save_tuning_sizes(self, *_args):
+        """Высоты отдельных виджетов сохраняются в общих настройках."""
+        if getattr(self, "_tuning_sizes_loading", False):
+            return
+        self.data["mouse_tuning_split_sizes"] = [
+            int(x) for x in self.tune_split.sizes()]
+        self.save_settings()
+
+    def _sync_tune_profile(self):
+        """Под списком «Настройка мыши» следовать текущему профилю мыши."""
+        combo = getattr(self, "tune_profile", None)
+        if combo is None:
+            return
+        path = (self.data.get("mouse_data", {}) or {}).get("current_app", "")
+        idx = combo.findData(path)
+        if idx >= 0:
+            combo.blockSignals(True)
+            combo.setCurrentIndex(idx)
+            combo.blockSignals(False)
+
+    def current_mouse_tuning(self):
+        md = self.data.get("mouse_data", {}) or {}
+        combo = getattr(self, "tune_profile", None)
+        path = (combo.currentData() if combo is not None and combo.currentIndex() >= 0
+                else md.get("current_app", ""))
+        return (md.get("mouse_tuning", {}) or {}).get(path, {}) or {}
+
+    def on_tune_profile_changed(self):
+        self.load_mouse_tuning()
+
+    def load_mouse_tuning(self):
+        if getattr(self, "_tuning_loading", False):
+            return
+        self._tuning_loading = True
+        try:
+            t = self.current_mouse_tuning()
+            self.tune_sens.setValue(max(25, min(300, int(t.get("sens", 100)))))
+            self.tune_accel.setValue(int(t.get("accel", 0)))
+            self.tune_y.setValue(max(-30, min(30, int(t.get("y_down", 0) or 0))))
+            step = int(t.get("y_delay_step", 5) or 0)   # ~3 мс по умолчанию
+            self.tune_ydelay.setValue(max(0, min(19, step)))
+            idx = self.tune_click.findData(t.get("click_mode", "single"))
+            if idx >= 0:
+                self.tune_click.setCurrentIndex(idx)
+            self._update_tuning_labels()
+        finally:
+            self._tuning_loading = False
+
+    @staticmethod
+    def y_delay_seconds(step):
+        # кусочно-логарифмическая шкала: середина = 1 секунда
+        """20 делений: 2 мкс … 1 с … 2 с; середина — ровно 1 секунда."""
+        step = max(0, min(19, int(step)))
+        if step <= 9:
+            # 0…9: 2 мкс → 1 с (логарифмически)
+            return 2e-6 * (500000 ** (step / 9.0))
+        # 10…19: 1 с → 2 с
+        return 2.0 ** ((step - 9) / 10.0)
+
+    @staticmethod
+    def format_delay(seconds):
+        if seconds < 0.001:
+            return f"{seconds * 1e6:.0f} мкс"
+        if seconds < 1.0:
+            return f"{seconds * 1000:.1f} мс"
+        return f"{seconds:.2f} с"
+
+    def _update_tuning_labels(self):
+        self.tune_sens_lbl.setText(f"{self.tune_sens.value() / 100.0:.2f}×")
+        self.tune_accel_lbl.setText(f"{self.tune_accel.value() / 100.0:.2f}")
+        self.tune_y_lbl.setText(f"{self.tune_y.value()} px")
+        self.tune_ydelay_lbl.setText(
+            self.format_delay(self.y_delay_seconds(self.tune_ydelay.value())))
+
+    def save_mouse_tuning(self, *_args):
+        if getattr(self, "_tuning_loading", False):
+            return
+        md = self.data.setdefault("mouse_data", {})
+        path = md.get("current_app", "")
+        if not path:
+            return
+        tuning = md.setdefault("mouse_tuning", {})
+        tuning[path] = {
+            "sens": int(self.tune_sens.value()),
+            "accel": int(self.tune_accel.value()),
+            "click_mode": self.tune_click.currentData(),
+            "y_down": int(self.tune_y.value()),
+            "y_delay_step": int(self.tune_ydelay.value()),
+            "y_delay_sec": self.y_delay_seconds(self.tune_ydelay.value()),
+        }
+        self._update_tuning_labels()
+        self.save_settings()
+        self.apply_mouse_tuning()
+
+    def _xinput_mouse_id(self):
+        """xinput-id мыши по имени; 6 — запасное значение для этой машины."""
+        try:
+            out = subprocess.check_output(
+                ["xinput", "list"], stderr=subprocess.DEVNULL, text=True)
+            for line in out.splitlines():
+                if "USB OPTICAL MOUSE" in line:
+                    found = re.search(r"id=(\d+)", line)
+                    if found:
+                        return int(found.group(1))
+        except Exception:
+            pass
+        return 6
+
+    def apply_mouse_tuning(self):
+        # CTM (180) и Accel Speed (313) пишутся сразу в xinput
+        """CTM (чувствительность) и libinput Accel Speed — сразу, без перезапуска."""
+        t = self.current_mouse_tuning()
+        mult = max(25, min(300, int(t.get("sens", 100)))) / 100.0
+        accel = max(-100, min(100, int(t.get("accel", 0)))) / 100.0
+        try:
+            dev = str(self._xinput_mouse_id())
+            subprocess.run(
+                ["xinput", "set-prop", dev, "180", str(mult), "0", "0", "0",
+                 str(mult), "0", "0", "0", "1"],
+                check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(
+                ["xinput", "set-prop", dev, "313", str(accel)],
+                check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception:
+            pass
 
     def page_keyboard(self):
         page = self.page_frame()
@@ -1788,6 +2101,7 @@ class RewasdApp(QMainWindow):
     def toggle_voice(self):
         if self.voice_thread and self.voice_thread.isRunning():
             self.stop_voice()
+            self.voice_start_btn.setEnabled(True)
             self.voice_start_btn.setText("▶ Старт")
             self.voice_status.setText("Голосовой движок остановлен")
             return
@@ -1800,14 +2114,41 @@ class RewasdApp(QMainWindow):
         if not commands:
             QMessageBox.information(self, "Голос", "Добавьте хотя бы одну команду")
             return
-        self.voice_thread = VoiceControlThread(
+        thread = VoiceControlThread(
             self.voice_profile.currentData(), commands, self)
-        self.voice_thread.status_sig.connect(self._voice_status)
-        self.voice_thread.error_sig.connect(
-            lambda msg: self._voice_status("Ошибка: " + str(msg)))
-        self.voice_thread.start()
-        self.voice_start_btn.setText("■ Стоп")
+        self.voice_thread = thread
+        thread.status_sig.connect(self._voice_status)
+        thread.error_sig.connect(lambda msg, src=thread: self._voice_error(src, msg))
+        thread.ready_sig.connect(lambda src=thread: self._voice_ready(src))
+        thread.finished.connect(lambda src=thread: self._voice_finished(src))
+        # Кнопка неактивна, пока грузится GigaAM / Selenium.
+        self.voice_start_btn.setEnabled(False)
+        self.voice_start_btn.setText("Загрузка…")
         self.voice_status.setText("Голосовой движок запускается…")
+        thread.start()
+
+    def _voice_ready(self, source):
+        """Движок загружен — можно нажимать «Стоп»."""
+        if self.voice_thread is not source:
+            return
+        self.voice_start_btn.setEnabled(True)
+        self.voice_start_btn.setText("■ Стоп")
+        self.voice_status.setText("Голосовой движок готов")
+
+    def _voice_error(self, source, msg):
+        if self.voice_thread is not source:
+            return
+        self._voice_status("Ошибка: " + str(msg))
+        self.voice_thread = None
+        self.voice_start_btn.setEnabled(True)
+        self.voice_start_btn.setText("▶ Старт")
+
+    def _voice_finished(self, source):
+        if self.voice_thread is not source:
+            return
+        self.voice_thread = None
+        self.voice_start_btn.setEnabled(True)
+        self.voice_start_btn.setText("▶ Старт")
 
     def _voice_status(self, msg):
         self.voice_status.setText(str(msg))
@@ -2366,9 +2707,14 @@ class RewasdApp(QMainWindow):
 
     # ---------- события ----------
     def on_nav(self, idx):
+        # индекс вкладки совпадает с индексом страницы в self.stack
         self.stack.setCurrentIndex(idx)
+        # На вкладке «Настройка мыши» сразу фокус на первом ползунке —
+        # стрелки работают без дополнительного клика.
+        if idx == 1 and hasattr(self, "tune_sens"):
+            QTimer.singleShot(0, self.tune_sens.setFocus)
         # Уходя с вкладки геймпада — выходим из режима редактирования зон
-        if idx != 2 and hasattr(self, "btn_edit_zones") \
+        if idx != 3 and hasattr(self, "btn_edit_zones") \
                 and self.btn_edit_zones.isChecked():
             self.btn_edit_zones.setChecked(False)
 
@@ -2455,6 +2801,8 @@ class RewasdApp(QMainWindow):
             self.sync_profile_combos(row)
             self.apply_mouse_profile(row)
             self.status("Профиль мыши: " + self.data["profiles"][row])
+            self._sync_tune_profile()
+            self.load_mouse_tuning()
             self.save_settings()
 
     def rename_profile(self, item):
@@ -2500,6 +2848,7 @@ class RewasdApp(QMainWindow):
             QTimer.singleShot(150, self._take_baseline)
 
     def toggle_tray(self, *_args):
+        # клик по трею: показать окно или свернуть обратно
         """Клик по иконке в трее: свернуть окно или показать его снова."""
         if self.isVisible():
             self.hide()
@@ -2513,6 +2862,9 @@ class RewasdApp(QMainWindow):
             self.sync_profile_combos(row)
             self.apply_mouse_profile(row)
             self.status("Профиль: " + self.data["profiles"][row])
+            self._sync_tune_profile()
+            self.load_mouse_tuning()
+            self._schedule_live_apply()
 
     def on_profile_split_moved(self):
         try:
@@ -2816,6 +3168,7 @@ class RewasdApp(QMainWindow):
                 if b:
                     b.setText(key.replace("KEY_", ""))
             self.status("Профиль геймпада: " + name)
+            self._schedule_live_apply()
 
     def refresh_profile_combos(self):
         combo = getattr(self, "ms_profile", None)
@@ -2867,6 +3220,7 @@ class RewasdApp(QMainWindow):
         b = self.kb_buttons.get(logical)
         if b:
             b.setText(value.replace("KEY_", ""))
+        self._schedule_live_apply()
 
     def pick_key(self, logical):
         dlg = KeySelectDialog(self, self.data["gamepad_map"].get(logical, ""))
@@ -2876,6 +3230,7 @@ class RewasdApp(QMainWindow):
             cb = self.gamepad_combos.get(logical)
             if cb:
                 set_assign_combo(cb, dlg.chosen)
+            self._schedule_live_apply()
 
     def open_virtual_keyboard(self):
         """Большая виртуальная клавиатура: клик по клавише открывает редактор скрипта."""
@@ -2917,11 +3272,10 @@ class RewasdApp(QMainWindow):
         self.data["mouse_on"] = bool(self.chk_mouse_mode.isChecked())
         self.data["smooth"] = bool(self.chk_smooth.isChecked())
         self.data["grab"] = bool(self.chk_grab.isChecked())
-        self.save_settings()
-        if self.worker and self.worker.isRunning():
-            self.start_emulation()
+        self.save_settings()   # живой перезапуск делает apply_settings_live
 
     def start_emulation(self):
+        # перед стартом всегда останавливаем прежний Worker
         # Как в рабочем редакторе Xbox 360: перед запуском всегда останавливаем
         # прежний поток. Иначе смена профиля, привязки или параметра не
         # применялась бы — start_emulation просто возвращался без перезапуска.
@@ -2950,6 +3304,7 @@ class RewasdApp(QMainWindow):
         self.status("Эмуляция запускается…")
 
     def stop_emulation(self):
+        # wait уже делает Worker.stop(), второй wait не нужен
         if self.worker:
             # Worker.stop() уже делает wait(2000); второе ожидание до 3 с
             # только замораживало GUI при перезапуске.
@@ -3089,6 +3444,7 @@ class RewasdApp(QMainWindow):
             pass
 
     def closeEvent(self, event):
+        # выход только после диалога сохранения и остановки движков
         if getattr(self, "_closing", False):
             event.accept()
             return
