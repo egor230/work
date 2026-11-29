@@ -62,7 +62,8 @@ from appearance import (
 )
 from library import (LIST_MOUSE_BUTTONS, Worker, GAMEPAD_EC, MouseSettingApp,
                      dict_save, add_text_pytq5, defaut_list_mouse_buttons,
-                     cleanup_empty_script_entries, scripts_to_text)
+                     cleanup_empty_script_entries, scripts_to_text,
+                     check_current_active_window)
 
 SETTINGS_FILE = HERE / "settings.json"
 LOCK_FILE = Path("/tmp/rewasd_linux_single_instance.lock")
@@ -225,12 +226,21 @@ KEY_LIST = sorted(set(list(KEY_MAPPER.default_mapping().values()) + [
     "KEY_1", "KEY_2", "KEY_3", "KEY_4", "KEY_5", "KEY_6", "KEY_7", "KEY_8", "KEY_9", "KEY_0",
     "KEY_KP8", "KEY_KP2", "KEY_KP4", "KEY_KP6", "KEY_KPENTER",
 ]))
-MOUSE_BUTTONS = ["LBUTTON", "RBUTTON", "MBUTTON", "SIDE_BUTTON", "EXTRA_BUTTON",
-                 "WHEEL_UP", "WHEEL_DOWN"]
+# Порядок, который задал пользователь:
+# левая, правая, колесо вверх, средняя, колесо вниз, 1 боковая, 2 боковая.
+MOUSE_BUTTONS = ["LBUTTON", "RBUTTON", "WHEEL_UP", "MBUTTON", "WHEEL_DOWN",
+                 "SIDE_BUTTON", "EXTRA_BUTTON"]
+MOUSE_BUTTON_LABELS = ["Левая кнопка", "Правая кнопка", "Колесо вверх",
+                       "Средняя кнопка", "Колесо вниз", "1 боковая", "2 боковая"]
+# Имена кнопок в секции script_mouse движка.
+ENGINE_BUTTON_NAMES = {"LBUTTON": "LBUTTON", "RBUTTON": "RBUTTON",
+                       "MBUTTON": "WHEEL_MOUSE_BUTTON", "SIDE_BUTTON": "XBUTTON1",
+                       "EXTRA_BUTTON": "XBUTTON2", "WHEEL_UP": "SCROLL_UP",
+                       "WHEEL_DOWN": "SCROLL_DOWN"}
 # Порядок кнопок в мышином движке другой: ...MBUTTON, WHEEL_UP, WHEEL_DOWN,
 # SIDE1, SIDE2. Без преобразования привязки колеса и боковых кнопок
 # записывались не в те слоты.
-MOUSE_INDEX_TO_ENGINE = [0, 1, 2, 5, 6, 3, 4]
+MOUSE_INDEX_TO_ENGINE = [0, 1, 3, 2, 4, 5, 6]
 
 # Кнопки мыши в списках назначения (вкладки «Геймпад» и «Мышь»).
 # Идут первыми, чтобы их не приходилось искать в конце списка KEY_*.
@@ -300,6 +310,14 @@ def set_assign_combo(combo, value):
 # Клавиши для голосовых команд. Берём без импорта libs_voice: тот модуль тянет
 # torch/whisper и тормозил бы запуск программы. Список покрывает команды из
 # исходного файла настроек (key1..key4, E, C, R, F, G, F5, F8).
+# Имена, которые реально понимает work_key из libs_voice.
+VOICE_WORK_KEY_NAMES = {
+    "SPACE": "space", "RETURN": "Return", "ESC": "Escape",
+    "BACK": "BackSpace", "TAB": "Tab", "HOME": "Home", "END": "End",
+    "INSERT": "Insert", "DELETE": "Delete", "SHIFT": "Shift_L",
+    "CONTROL": "Control_L", "ALT": "Alt_L",
+}
+
 VOICE_KEYS = (
     # Стрелки сразу после мыши, затем буквы, потом цифры и служебные клавиши.
     ["Up", "Down", "Left", "Right"] +
@@ -547,23 +565,52 @@ class ScreenshotWidget(QWidget):
         self._pixmap = QPixmap(str(path))
         self._rect = None
         self._drag_start = None
+        self._zoom = 1.0   # масштаб скриншота, меняется кнопками +/−
         self.setMinimumHeight(200)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.setStyleSheet("background:#1C1C20;")
         self.setMouseTracking(True)
+
+    def _sync_size(self):
+        """Минимальный размер = масштабированная картинка; иначе stretch на весь экран."""
+        if self._pixmap.isNull():
+            self.setMinimumSize(200, 150)
+        else:
+            self.setMinimumSize(max(200, int(self._pixmap.width() * self._zoom)),
+                                max(150, int(self._pixmap.height() * self._zoom)))
+        self.updateGeometry()
 
     def set_pixmap(self, path):
         pm = QPixmap(str(path))
         if not pm.isNull():
             self._pixmap = pm
             self._rect = None
+            self._zoom = 1.0
+            self._sync_size()
             self.update()
+
+    def clear_pixmap(self):
+        """Пустое место вместо скриншота: у профиля его нет."""
+        self._pixmap = QPixmap()
+        self._rect = None
+        self._zoom = 1.0
+        self._sync_size()
+        self.update()
+
+    def zoom_by(self, factor):
+        """Приближение/отдаление с ограничением диапазона."""
+        self._zoom = max(0.5, min(4.0, self._zoom * factor))
+        self._sync_size()
+        self.update()
+        return self._zoom
 
     def _display_rect(self):
         if self._pixmap.isNull():
             return QRect(0, 0, max(self.width(), 1), max(self.height(), 1))
+        target = QSize(max(1, int(self._pixmap.width() * self._zoom)),
+                       max(1, int(self._pixmap.height() * self._zoom)))
         scaled = self._pixmap.scaled(
-            self.size(), Qt.AspectRatioMode.KeepAspectRatio,
+            target, Qt.AspectRatioMode.KeepAspectRatio,
             Qt.TransformationMode.SmoothTransformation)
         return QRect((self.width() - scaled.width()) // 2,
                      (self.height() - scaled.height()) // 2,
@@ -616,7 +663,145 @@ class ScreenshotWidget(QWidget):
                 p.setPen(QPen(QColor("#e74c3c"), 2, Qt.PenStyle.SolidLine))
                 p.setBrush(Qt.BrushStyle.NoBrush)
                 p.drawRect(disp)
+        else:
+            p.setPen(QColor("#777777"))
+            p.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter,
+                       "Нет скриншота — нажмите «Добавить»")
         p.end()
+
+
+def macro_log(message):
+    """Единый лог цепочки макроса: скриншот → эмблема → действие."""
+    try:
+        with open(HERE / "macro_runtime.log", "a", encoding="utf-8") as out:
+            out.write("%s %s\n" % (
+                datetime.now().isoformat(timespec="milliseconds"), message))
+    except Exception:
+        pass
+
+
+class MacroWatcher(QThread):
+    """Ищет эмблему на экране и выполняет привязанное действие."""
+
+    error_sig = pyqtSignal(str)
+
+    def __init__(self, profile, shot, entry, parent=None):
+        super().__init__(parent)
+        self.profile = profile
+        self.shot = shot
+        self.entry = dict(entry or {})
+        self.running = True
+        self.temp_dir = HERE / "macro_temp"
+        self._last_trigger = 0.0
+        self._last_log = 0.0
+
+    def run(self):
+        try:
+            self._loop()
+        except Exception as exc:
+            macro_log("ERROR watcher: %s" % exc)
+            self.error_sig.emit(str(exc))
+
+    def _loop(self):
+        import cv2
+        from PIL import Image
+        import mss
+        if not self.running:
+            return
+        os.makedirs(self.temp_dir, exist_ok=True)
+        macro_log("START profile=%s shot=%s" % (self.profile, self.shot))
+        rect = self.entry
+        x1 = int(rect.get("left", 0)); y1 = int(rect.get("top", 0))
+        x2 = int(rect.get("right", 0)); y2 = int(rect.get("bottom", 0))
+        if x2 <= x1 or y2 <= y1:
+            macro_log("STOP: нет координат эмблемы")
+            return
+        template = cv2.imread(str(self.shot))
+        if template is None:
+            macro_log("STOP: шаблон не читается")
+            return
+        part = template[y1:y2, x1:x2]
+        if part.size == 0:
+            macro_log("STOP: пустой фрагмент эмблемы")
+            return
+        # Полный фрагмент и два центральных: фон вокруг эмблемы меняется,
+        # а центральная часть иконки остаётся стабильной.
+        ph, pw = part.shape[:2]
+        crops = [(part, 0, 0),
+                 (part[int(ph * 0.15):int(ph * 0.85),
+                       int(pw * 0.15):int(pw * 0.85)], int(ph * 0.15), int(pw * 0.15)),
+                 (part[int(ph * 0.3):int(ph * 0.7),
+                       int(pw * 0.3):int(pw * 0.7)], int(ph * 0.3), int(pw * 0.3))]
+        crops = [c for c in crops if c[0].size]
+        macro_log("TEMPLATE ready %sx%s crops=%s" % (pw, ph, len(crops)))
+        with mss.mss() as grabber:
+            while self.running:
+                out = str(self.temp_dir / "current.png")
+                raw = grabber.grab(grabber.monitors[1])
+                Image.frombytes("RGB", raw.size, raw.rgb).save(out)
+                frame = cv2.imread(out)
+                if frame is None:
+                    macro_log("WARN: frame not read")
+                    self.msleep(600)
+                    continue
+                best_score, bx, by, bw, bh = -1.0, 0, 0, 0, 0
+                for crop, oy, ox in crops:
+                    result = cv2.matchTemplate(frame, crop, cv2.TM_CCOEFF_NORMED)
+                    _, score, _, loc = cv2.minMaxLoc(result)
+                    if score > best_score:
+                        best_score = score
+                        bx, by = loc[0] - ox, loc[1] - oy
+                        bw, bh = crop.shape[1], crop.shape[0]
+                now = time_module.monotonic()
+                if now - self._last_log > 5:
+                    # Жёлтая рамка — лучший кандидат, красная — выше порога.
+                    color = (0, 0, 255) if best_score >= 0.75 else (0, 255, 255)
+                    cv2.rectangle(frame, (bx, by), (bx + bw, by + bh), color, 2)
+                    cv2.imwrite(out, frame)   # current.png в macro_temp
+                    macro_log("SCAN best=%.3f at=%s,%s frame=%sx%s" %
+                              (best_score, bx, by, frame.shape[1], frame.shape[0]))
+                    self._last_log = now
+                if best_score >= 0.75 and now - self._last_trigger > 1.0:
+                    self._last_trigger = now
+                    cv2.rectangle(frame, (bx, by), (bx + bw, by + bh), (0, 0, 255), 2)
+                    cv2.imwrite(out, frame)
+                    macro_log("FOUND score=%.3f at=%s,%s" % (best_score, bx, by))
+                    self._act()
+                self.msleep(600)
+        macro_log("LOOP END")
+
+    def _act(self):
+        key = str(self.entry.get("key", "") or "").strip()
+        script = str(self.entry.get("script", "") or "").strip()
+        if key:
+            try:
+                from pynput import keyboard as pynput_keyboard
+                ctl = pynput_keyboard.Controller()
+                special = getattr(pynput_keyboard.Key, key.lower(), None)
+                if special is not None:
+                    ctl.tap(special)
+                elif len(key) == 1:
+                    ctl.tap(key)
+                else:
+                    subprocess.run(["xte", "key " + key], check=False)
+                macro_log("KEY %s" % key)
+            except Exception as exc:
+                macro_log("KEY ERROR %s" % exc)
+        if script:
+            try:
+                subprocess.Popen(["bash", "-c", script], start_new_session=True,
+                                 stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL)
+                macro_log("SCRIPT started")
+            except Exception as exc:
+                macro_log("SCRIPT ERROR %s" % exc)
+        if not key and not script:
+            macro_log("WARN: эмблема найдена, но действие не задано")
+
+    def stop(self):
+        self.running = False
+        macro_log("STOP watcher")
+        self.wait(2000)
 
 
 class KeyboardView(QGraphicsView):
@@ -759,6 +944,7 @@ class VoiceControlThread(QThread):
             if self._pres12 is None:
                 self._pres12 = work_key()
             key_name = raw[3:] if raw.upper().startswith("KEY") else raw
+            key_name = VOICE_WORK_KEY_NAMES.get(key_name, key_name)
             self._pres12.key_press(key_name)
             self.status_sig.emit(f"Распознано: {text} → {key_name}")
         except Exception as e:
@@ -894,6 +1080,15 @@ class RewasdApp(QMainWindow):
         # Как в оригинальном редакторе: эмуляция геймпада стартует сразу
         self.auto_start_gamepad()
         self.apply_mouse_tuning()
+        self.disable_mouse_dpi_backlight()
+        # Если у активной игры есть макрос со скриншотом — поднять цепочку.
+        self.refresh_macro_view()
+        self.start_voice_if_startup()
+        self._last_macro_game = ""
+        self._macro_game_timer = QTimer(self)
+        self._macro_game_timer.setInterval(2000)
+        self._macro_game_timer.timeout.connect(self._check_macro_game)
+        self._macro_game_timer.start()
         self.install_hotkeys()
 
     # ---------- данные ----------
@@ -987,7 +1182,17 @@ class RewasdApp(QMainWindow):
             except Exception:
                 pass
         # Настройки мыши по профилям (чувствительность, ускорение, клики, Y).
-        default.setdefault("mouse_data", {}).setdefault("mouse_tuning", {})
+        md = default.setdefault("mouse_data", {})
+        md.setdefault("mouse_tuning", {})
+        # Миграция старых глобальных hold/repeat в массивы конкретной игры.
+        game = md.get("current_app", "")
+        for dest, src, fallback in (("mouse_press", "mouse_hold", False),
+                                    ("mouse_repeat", "mouse_repeat", False),
+                                    ("mouse_hold_repeat_seconds", "mouse_repeat_sec", "")):
+            container = md.setdefault(dest, {})
+            if game and game not in container:
+                old = default.get(src, {}) or {}
+                container[game] = [old.get(b, fallback) for b in MOUSE_BUTTONS]
         # gamepad_data — источник профилей и триггеров. Верхние ключи могли
         # устареть, поэтому сверяем копии. Активные привязки из прошлой сессии
         # сохраняем и записываем в текущий профиль, чтобы ничего не пропало.
@@ -1045,7 +1250,8 @@ class RewasdApp(QMainWindow):
                 if self.data.get(key) == loaded.get(key) and key in disk:
                     merged[key] = disk[key]
             SETTINGS_FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
-            self._loaded_nested = copy.deepcopy({k: merged.get(k) for k in keys})
+            # НЕ обновляем _loaded_nested: это «точка отсчёта» загрузки. Если
+            # обновлять здесь, вторая сохранённая правка затрёт внешний файл.
             self.status("Настройки сохранены")
         except Exception as e:
             self.status("Ошибка сохранения: " + str(e))
@@ -1099,8 +1305,8 @@ class RewasdApp(QMainWindow):
         self.voice_start_btn.setEnabled(False)
         self.voice_start_btn.setText("Загрузка…")
         self.voice_status.setText("Голосовой движок перезапускается…")
+        old.stop()   # сначала закрыть старый Chrome/микрофон, потом стартовать новый
         thread.start()
-        old.stop()
 
     def _take_baseline(self):
         """Снимок настроек в момент открытия окна — с чем сравнивать при выходе.
@@ -1293,7 +1499,8 @@ class RewasdApp(QMainWindow):
         self.stack.addWidget(self.page_mouse_tuning())
         self.stack.addWidget(self.page_keyboard())
         self.stack.addWidget(self.page_gamepad())
-        self.stack.addWidget(self.page_macros())
+        self._macro_page = self.page_macros()
+        self.stack.addWidget(self._macro_page)
         self.stack.addWidget(self.page_voice())
         right.addWidget(self.stack, 1)
 
@@ -1711,6 +1918,24 @@ class RewasdApp(QMainWindow):
         except Exception:
             pass
 
+    def disable_mouse_dpi_backlight(self):
+        """Отключение подсветки/DPI мыши по HID-рецепту из отчёта (в фоне)."""
+        script = HERE / "mouse_hid_disable.py"
+        if not script.exists():
+            return
+        log_path = HERE / "mouse_hid_disable.log"
+        try:
+            with open(log_path, "a", encoding="utf-8") as out:
+                out.write("\n--- %s ---\n" % datetime.now().isoformat(timespec="seconds"))
+                out.flush()
+                subprocess.Popen(
+                    ["sudo", "-n", sys.executable, str(script), "disable"],
+                    cwd=str(HERE), stdout=out, stderr=subprocess.STDOUT,
+                    start_new_session=True)
+            self.status("Отключение подсветки/DPI мыши запущено в фоне")
+        except Exception as exc:
+            self.status("HID-отключение недоступно: " + str(exc)[:80])
+
     def page_keyboard(self):
         page = self.page_frame()
         lay = QVBoxLayout(page)
@@ -1820,7 +2045,7 @@ class RewasdApp(QMainWindow):
         self.mouse_key_combos = {}
         self.mouse_mode_groups = {}
         for i, btn in enumerate(MOUSE_BUTTONS):
-            label = LIST_MOUSE_BUTTONS[i] if i < len(LIST_MOUSE_BUTTONS) else btn
+            label = MOUSE_BUTTON_LABELS[i] if i < len(MOUSE_BUTTON_LABELS) else btn
             self.mouse_table.setItem(i, 0, QTableWidgetItem(label))
             cb = QComboBox(); add_assign_items(cb)
             key = self.data["mouse_map"].get(btn, "")
@@ -1832,16 +2057,16 @@ class RewasdApp(QMainWindow):
             self.mouse_table.setCellWidget(i, 1, cb)
 
             # «Удерживать / Повторять» — радиокнопки: только одно положение
-            hold_on = bool(self.data.get("mouse_hold", {}).get(btn, False))
-            repeat_on = bool(self.data.get("mouse_repeat", {}).get(btn, False)) and not hold_on
+            hold_on = bool(self._get_mouse_mode("mouse_press", btn, False))
+            repeat_on = bool(self._get_mouse_mode("mouse_repeat", btn, False)) and not hold_on
             hold = QRadioButton()
             hold.setToolTip("Удерживать нажатой")
             hold.toggled.connect(
-                lambda on, b=btn: self.data.setdefault("mouse_hold", {}).__setitem__(b, bool(on)))
+                lambda on, b=btn: self._set_mouse_mode("mouse_press", b, bool(on)))
             repeat = QRadioButton()
             repeat.setToolTip("Повторять")
             repeat.toggled.connect(
-                lambda on, b=btn: self.data.setdefault("mouse_repeat", {}).__setitem__(b, bool(on)))
+                lambda on, b=btn: self._set_mouse_mode("mouse_repeat", b, bool(on)))
             group = QButtonGroup(self)
             group.setExclusive(True)
             group.addButton(hold, 0)
@@ -1864,11 +2089,11 @@ class RewasdApp(QMainWindow):
             self.mouse_table.setCellWidget(i, 3, repeat_cell)
 
             sec = QComboBox()
-            sec.addItems(["", "5", "10", "20"])  # по умолчанию пусто
+            sec.addItems(["", "5", "10", "20", "30"])  # по умолчанию пусто
             sec.setToolTip("Время повторения")
-            sec.setCurrentText(str(self.data.get("mouse_repeat_sec", {}).get(btn, "")))
+            sec.setCurrentText(str(self._get_mouse_mode("mouse_hold_repeat_seconds", btn, "")))
             sec.currentTextChanged.connect(
-                lambda v, b=btn: self.data.setdefault("mouse_repeat_sec", {}).__setitem__(b, v))
+                lambda v, b=btn: self._set_mouse_mode("mouse_hold_repeat_seconds", b, str(v)))
             self.mouse_sec_combos[btn] = sec
             self.mouse_table.setCellWidget(i, 4, sec)
 
@@ -1899,12 +2124,49 @@ class RewasdApp(QMainWindow):
         sub.setObjectName("muted")
         lay.addWidget(sub)
 
-        # Верхний виджет — скриншот (как картинка мыши на вкладке «Мышь»)
-        self.macro_shot = ScreenshotWidget(SCREENSHOT, self)
+        # Скриншотов у игры может быть несколько — список справа над картинкой.
+        shots_row = QHBoxLayout()
+        shots_row.addWidget(QLabel("Скриншот:"))
+        self.macro_shot_combo = QComboBox()
+        self.macro_shot_combo.currentIndexChanged.connect(self.on_macro_shot_selected)
+        shots_row.addWidget(self.macro_shot_combo, 1)
+        lay.addLayout(shots_row)
+
+        # Скриншот в QScrollArea: при зуме появляются горизонтальная и
+        # вертикальная полосы прокрутки.
+        self.macro_shot = ScreenshotWidget("", self)
+        self.macro_shot.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.macro_shot.selection_changed.connect(self.on_macro_selection)
-        saved_shot = self._saved_macro_screenshot()
-        if saved_shot and Path(saved_shot).exists():
-            self.macro_shot.set_pixmap(saved_shot)
+        self.macro_scroll = QScrollArea()
+        self.macro_scroll.setWidgetResizable(True)
+        self.macro_scroll.setWidget(self.macro_shot)
+        self.macro_scroll.setMinimumHeight(200)
+
+        # Кнопки +/− справа от картинки.
+        right = QWidget()
+        rv = QVBoxLayout(right)
+        rv.setContentsMargins(4, 4, 4, 4)
+        b_zoom_in = QPushButton("+")
+        b_zoom_in.setObjectName("secondary")
+        b_zoom_in.setFixedWidth(44)
+        b_zoom_in.clicked.connect(lambda: self.zoom_macro(1.25))
+        b_zoom_out = QPushButton("−")
+        b_zoom_out.setObjectName("secondary")
+        b_zoom_out.setFixedWidth(44)
+        b_zoom_out.clicked.connect(lambda: self.zoom_macro(1 / 1.25))
+        self.macro_zoom_lbl = QLabel("100%")
+        self.macro_zoom_lbl.setObjectName("muted")
+        rv.addWidget(b_zoom_in)
+        rv.addWidget(b_zoom_out)
+        rv.addWidget(self.macro_zoom_lbl)
+        rv.addStretch(1)
+
+        shot_area = QWidget()
+        sa = QHBoxLayout(shot_area)
+        sa.setContentsMargins(0, 0, 0, 0)
+        sa.addWidget(self.macro_scroll, 1)
+        sa.addWidget(right)
+
         self.macro_info = QLabel("")
         self.macro_info.setObjectName("muted")
         lay.addWidget(self.macro_info)
@@ -1928,7 +2190,7 @@ class RewasdApp(QMainWindow):
         self.refresh_macro_table()
 
         self.macro_split = QSplitter(Qt.Orientation.Vertical)
-        self.macro_split.addWidget(self.macro_shot)
+        self.macro_split.addWidget(shot_area)
         self.macro_split.addWidget(self.macro_table)
         saved = self.data.get("macro_splitter_sizes")
         if saved and len(saved) == 2:
@@ -2098,6 +2360,21 @@ class RewasdApp(QMainWindow):
         cb.deleteLater()
         self.save_voice_settings()
 
+    def start_voice_if_startup(self):
+        """Флажок «Старт при запуске» раньше сохранялся, но не действовал."""
+        data = self.data.get("voice_data", {}) or {}
+        if not bool(data.get("start_startup", False)):
+            return
+        commands = {}
+        for phrase, key in (data.get("Gamer", {}) or {}).items():
+            for part in [p.strip() for p in str(phrase).split(",") if p.strip()]:
+                commands[part] = key
+        if not commands:
+            return
+        if getattr(self, "voice_thread", None) and self.voice_thread.isRunning():
+            return
+        self.toggle_voice()
+
     def toggle_voice(self):
         if self.voice_thread and self.voice_thread.isRunning():
             self.stop_voice()
@@ -2139,6 +2416,11 @@ class RewasdApp(QMainWindow):
         if self.voice_thread is not source:
             return
         self._voice_status("Ошибка: " + str(msg))
+        try:
+            if source.isRunning():
+                source.stop()   # не оставлять живой распознаватель/браузер
+        except Exception:
+            pass
         self.voice_thread = None
         self.voice_start_btn.setEnabled(True)
         self.voice_start_btn.setText("▶ Старт")
@@ -2422,10 +2704,151 @@ class RewasdApp(QMainWindow):
                                  encoding="utf-8")
         self.data = merged
 
+    def macro_shots_for_game(self, game=None):
+        """Список скриншотов игры (старая запись строкой тоже поддерживается)."""
+        root = self._read_all_settings()
+        md = root.get("macro_data", {}) or {}
+        game = game or root.get("mouse_data", {}).get("current_app", "")
+        container = md.get("_shots", {})
+        val = container.get(game) if isinstance(container, dict) else None
+        if val is None:
+            legacy = md.get(game)
+            if isinstance(legacy, str) and legacy:
+                val = [legacy]
+            elif isinstance(legacy, list):
+                val = legacy
+            else:
+                val = []
+        result = []
+        for path in val or []:
+            if path and str(path) not in result:
+                result.append(str(path))
+        return result
+
+    def macro_active_shot(self, game=None):
+        """Активный скриншот игры: выбранный в списке или первый."""
+        root = self._read_all_settings()
+        md = root.get("macro_data", {}) or {}
+        game = game or root.get("mouse_data", {}).get("current_app", "")
+        shots = self.macro_shots_for_game(game)
+        active = (md.get("_active", {}) or {}).get(game)
+        return active if active in shots else (shots[0] if shots else "")
+
     def _saved_macro_screenshot(self):
+        return self.macro_active_shot()
+
+    def populate_macro_shots(self):
+        combo = getattr(self, "macro_shot_combo", None)
+        if combo is None:
+            return
+        game = self.data.get("mouse_data", {}).get("current_app", "")
+        combo.blockSignals(True)
+        combo.clear()
+        for path in self.macro_shots_for_game(game):
+            combo.addItem(Path(path).name, path)
+        active = self.macro_active_shot(game)
+        idx = combo.findData(active)
+        if idx >= 0:
+            combo.setCurrentIndex(idx)
+        combo.blockSignals(False)
+
+    def on_macro_shot_selected(self, *_args):
+        """Выбор другого скриншота той же игры."""
+        path = self.macro_shot_combo.currentData()
+        if not path:
+            return
         root = self._read_all_settings()
         game = root.get("mouse_data", {}).get("current_app", "")
-        return root.get("macro_data", {}).get(game, "")
+        root.setdefault("macro_data", {}).setdefault("_active", {})[game] = path
+        self._write_all_settings(root)
+        self.refresh_macro_view()
+
+    def zoom_macro(self, factor):
+        """Кнопки +/−: приблизить или отдалить скриншот профиля."""
+        zoom = self.macro_shot.zoom_by(factor)
+        self.macro_zoom_lbl.setText(f"{int(zoom * 100)}%")
+
+    def refresh_macro_view(self):
+        """Скриншот принадлежит только текущему профилю: иначе пустое место."""
+        self.populate_macro_shots()
+        shot = self._saved_macro_screenshot()
+        if shot and Path(shot).exists():
+            self.macro_shot.set_pixmap(shot)
+            self.macro_info.setText("Скриншот: " + str(shot))
+            # Показываем сохранённую рамку эмблемы — её можно перетащить мышью.
+            root = self._read_all_settings()
+            entry = (root.get("macro_data", {}) or {}).get(shot, {}) or {}
+            if isinstance(entry, dict) and all(
+                    key in entry for key in ("left", "top", "width", "height")):
+                self.macro_shot._rect = QRect(int(entry["left"]), int(entry["top"]),
+                                              int(entry["width"]), int(entry["height"]))
+            else:
+                self.macro_shot._rect = None
+            self.macro_shot.update()
+        else:
+            self.macro_shot.clear_pixmap()
+            self.macro_info.setText("")
+        self.macro_zoom_lbl.setText("100%")
+        self.refresh_macro_table()
+        self.sync_macro_watch()
+
+    def current_macro_game(self):
+        """Игра, которая реально активна: рантайм мыши, затем окно, затем UI."""
+        engine = getattr(self, "mouse_engine", None)
+        runtime = getattr(engine, "_active_runtime", None) if engine else None
+        game = getattr(runtime, "game", "") if runtime is not None else ""
+        if not game:
+            try:
+                md = self.data.get("mouse_data", {}) or {}
+                enabled = [p for p, on in (md.get("games_checkmark", {}) or {}).items()
+                           if on]
+                game = check_current_active_window(dict_save, enabled) or ""
+            except Exception:
+                game = ""
+        return game or (self.data.get("mouse_data", {}) or {}).get("current_app", "")
+
+    def _check_macro_game(self):
+        """Следим за сменой активной игры и перезапускаем наблюдателя."""
+        game = self.current_macro_game()
+        if game != getattr(self, "_last_macro_game", ""):
+            self._last_macro_game = game
+            macro_log("ACTIVE GAME: %s" % game)
+            self.sync_macro_watch()
+
+    def sync_macro_watch(self):
+        """Для реально активной игры со скриншотом поднять цепочку поиска."""
+        self.stop_macro_watch()
+        game = self.current_macro_game()
+        shot = self.macro_active_shot(game)
+        if not shot:
+            # Профиль выбран вручную, а игра ещё не активна — всё равно
+            # поднимаем наблюдателя для выбранного профиля.
+            ui_game = (self.data.get("mouse_data", {}) or {}).get("current_app", "")
+            ui_shot = self.macro_active_shot(ui_game)
+            if ui_shot:
+                game, shot = ui_game, ui_shot
+        if not shot or not Path(shot).exists():
+            macro_log("WATCH: у профиля нет скриншота")
+            return
+        root = self._read_all_settings()
+        entry = root.get("macro_data", {}).get(shot, {})
+        if not isinstance(entry, dict) or not (entry.get("key") or entry.get("script")):
+            macro_log("WATCH: у скриншота нет действия")
+            return
+        watcher = MacroWatcher(game, shot, entry, self)
+        self.macro_watcher = watcher
+        watcher.start()
+        macro_log("WATCH started")
+
+    def stop_macro_watch(self):
+        watcher = getattr(self, "macro_watcher", None)
+        if watcher is not None:
+            try:
+                if watcher.isRunning():
+                    watcher.stop()
+            except Exception:
+                pass
+        self.macro_watcher = None
 
     def on_macro_selection(self, coords):
         """Сохраняем координаты рамки эмблемы: скриншот — ключ, эмблема — значение."""
@@ -2433,33 +2856,49 @@ class RewasdApp(QMainWindow):
             root = self._read_all_settings()
             macro = root.setdefault("macro_data", {})
             game = root.get("mouse_data", {}).get("current_app", "")
-            shot = macro.get(game) or str(SCREENSHOT)
+            shot = self.macro_active_shot(game) or macro.get(game) or str(SCREENSHOT)
             entry = macro.setdefault(shot, {})
             entry.update(coords)
             self._write_all_settings(root)
+            macro_log("RECT %s: %s,%s-%s,%s" %
+                      (Path(shot).name, coords["left"], coords["top"],
+                       coords["right"], coords["bottom"]))
             text = "Эмблема: %s,%s – %s,%s (%s×%s)" % (
                 coords["left"], coords["top"], coords["right"], coords["bottom"],
                 coords["width"], coords["height"])
             self.macro_info.setText(text)
             self.refresh_macro_table()
+            self.sync_macro_watch()   # наблюдатель должен увидеть новую рамку
         except Exception as exc:
             self.macro_info.setText("Ошибка сохранения: " + str(exc)[:80])
 
     def add_macro_screenshot(self):
         """Кнопка «Добавить» на вкладке «Макросы» — выбор файла изображения."""
+        # Стартуем в папке скриншотов: она лежит в каталоге запуска программы,
+        # оттуда же видны и остальные файлы приложения.
+        shots_dir = HERE / "Screenshot_from_games"
+        start_dir = str(shots_dir) if shots_dir.is_dir() else str(HERE)
         path, _ = QFileDialog.getOpenFileName(
-            self, "Выбрать скриншот", str(HERE),
+            self, "Выбрать скриншот", start_dir,
             "Изображения (*.png *.jpg *.jpeg *.bmp *.webp *.gif *.tif *.tiff);;Все файлы (*)")
         if not path:
             return
         try:
             root = self._read_all_settings()
             game = root.get("mouse_data", {}).get("current_app", "")
-            root.setdefault("macro_data", {})[game] = path
+            md = root.setdefault("macro_data", {})
+            shots = md.setdefault("_shots", {})
+            values = list(shots.get(game, []))
+            legacy = md.get(game)
+            if isinstance(legacy, str) and legacy and legacy not in values:
+                values.append(legacy)   # перенос старой одиночной записи
+            if path not in values:
+                values.append(path)
+            shots[game] = values
+            md.setdefault("_active", {})[game] = path
+            md[game] = path             # обратная совместимость
             self._write_all_settings(root)
-            self.macro_shot.set_pixmap(path)
-            self.macro_info.setText("Скриншот: " + path)
-            self.refresh_macro_table()
+            self.refresh_macro_view()
         except Exception as exc:
             self.macro_info.setText("Ошибка: " + str(exc)[:80])
 
@@ -2472,6 +2911,13 @@ class RewasdApp(QMainWindow):
             macro = root.get("macro_data", {})
             if shot:
                 macro.pop(shot, None)
+                game = root.get("mouse_data", {}).get("current_app", "")
+                shots = macro.get("_shots", {})
+                if isinstance(shots, dict) and game in shots:
+                    shots[game] = [p for p in shots[game] if p != shot]
+                active = macro.get("_active", {})
+                if isinstance(active, dict) and active.get(game) == shot:
+                    active.pop(game, None)
                 for key, value in list(macro.items()):
                     if isinstance(value, str) and value == shot:
                         del macro[key]
@@ -2490,18 +2936,21 @@ class RewasdApp(QMainWindow):
         if hasattr(self, "macro_info"):
             self.macro_info.setText("")
         self.refresh_macro_table()
+        self.sync_macro_watch()
         self.status("Координата удалена")
 
     def on_delete_clicked(self):
         """В Макросах «Удалить» чистит координату, в остальных — профиль."""
-        if self.stack.currentIndex() == 3:
+        if self.stack.currentWidget() is getattr(self, "_macro_page", None):
             self.delete_macro_selection()
         else:
             self.del_profile()
 
     def on_add_clicked(self):
         """Верхняя кнопка «Добавить»: в Макросах выбирает скриншот, иначе профиль."""
-        if self.stack.currentIndex() == 3:
+        # Сравниваем виджет, а не индекс: после добавления вкладки «Настройка
+        # мыши» Макросы стали индексом 4, и старая проверка создавала профиль.
+        if self.stack.currentWidget() is getattr(self, "_macro_page", None):
             self.add_macro_screenshot()
         else:
             self.add_profile()
@@ -2513,7 +2962,12 @@ class RewasdApp(QMainWindow):
             return
         root = self._read_all_settings()
         macro = root.get("macro_data", {})
-        rows = [(k, v) for k, v in macro.items() if isinstance(v, dict)]
+        # В таблице координаты/клавиша только выбранного скриншота:
+        # при смене картинки виджет обновляется вместе с ней.
+        active = self._saved_macro_screenshot()
+        rows = [(k, v) for k, v in macro.items()
+                if isinstance(v, dict) and not str(k).startswith("_")
+                and k == active]
         table.setRowCount(len(rows))
         for i, (shot, data) in enumerate(rows):
             coords = "%s,%s – %s,%s (%sx%s)" % (
@@ -2671,6 +3125,7 @@ class RewasdApp(QMainWindow):
             root.setdefault("macro_data", {}).setdefault(shot, {})["key"] = str(key)
             self._write_all_settings(root)
             self.refresh_macro_table()
+            self.sync_macro_watch()
         except Exception:
             pass
 
@@ -2684,7 +3139,14 @@ class RewasdApp(QMainWindow):
         lay = QVBoxLayout(dlg)
         lay.addWidget(QLabel("Редактор скрипта:"))
         text = QTextEdit()
-        text.setPlainText(entry.get("script", "") or "#!/bin/bash\n")
+        content = entry.get("script", "") or "#!/bin/bash\n"
+        if not content.endswith("\n"):
+            content += "\n"   # следующая команда всегда начинается новой строкой
+        text.setPlainText(content)
+        cursor = text.textCursor()
+        cursor.movePosition(QTextCursor.MoveOperation.End)
+        text.setTextCursor(cursor)
+        text.setFocus()
         lay.addWidget(text)
         kb = KeyboardWidget(lambda k, w=text: add_text_pytq5(k, w))
         lay.addWidget(kb)
@@ -2694,6 +3156,7 @@ class RewasdApp(QMainWindow):
             entry["script"] = "" if script == "#!/bin/bash" else script
             self._write_all_settings(root)
             self.refresh_macro_table()
+            self.sync_macro_watch()
             if event is not None:
                 event.accept()
         dlg.closeEvent = save
@@ -2713,12 +3176,15 @@ class RewasdApp(QMainWindow):
         # стрелки работают без дополнительного клика.
         if idx == 1 and hasattr(self, "tune_sens"):
             QTimer.singleShot(0, self.tune_sens.setFocus)
+        # На вкладке макросов показываем скриншот только текущего профиля.
+        if self.stack.currentWidget() is getattr(self, "_macro_page", None):
+            self.refresh_macro_view()
         # Уходя с вкладки геймпада — выходим из режима редактирования зон
         if idx != 3 and hasattr(self, "btn_edit_zones") \
                 and self.btn_edit_zones.isChecked():
             self.btn_edit_zones.setChecked(False)
 
-    def sync_engine_settings(self, restart=True, source=None):
+    def sync_engine_settings(self, restart=True, source=None, force=None):
         """Передать движку актуальные данные и перезапустить его рантайм.
 
         source нужен, когда данные только что изменены в памяти: перечитывание
@@ -2731,7 +3197,21 @@ class RewasdApp(QMainWindow):
             dict_save.save_jnson(source)         # память движка, а не только файл
             dict_save.set_cur_app(source.get("current_app", ""))
             if restart and self.mouse_engine is not None:
-                self.mouse_engine.prepare(dict_save, force_ui_selection=True)
+                md = source if isinstance(source, dict) else {}
+                enabled = [p for p, on in (md.get("games_checkmark", {}) or {}).items()
+                           if on]
+                active = check_current_active_window(dict_save, enabled)
+                ui_game = md.get("current_app", "")
+                if force is None:
+                    force = time_module.monotonic() < getattr(self, "_force_ui_until", 0)
+                    if not force:
+                        # Игра активна — применяем правки к её профилю, а не к UI.
+                        force = not bool(active and active != ui_game)
+                # Явно передаём игру: без start_game рантайм выбрал бы current_app
+                # раньше активного окна и правки «не доходили» до игры.
+                start_game = None if force or not active or active == ui_game else active
+                self.mouse_engine.prepare(dict_save, start_game=start_game,
+                                          force_ui_selection=force)
         except Exception:
             pass
 
@@ -2745,6 +3225,35 @@ class RewasdApp(QMainWindow):
         if 0 <= row < len(keys):
             return keys[row]
         return ""
+
+    @staticmethod
+    def _mouse_mode_index(btn):
+        """Индекс кнопки в массиве движка (не совпадает с порядком UI)."""
+        return MOUSE_INDEX_TO_ENGINE[MOUSE_BUTTONS.index(btn)]
+
+    def _mouse_mode_values(self, key, default):
+        """Массив hold/repeat/секунд для текущей игры (не для всех профилей)."""
+        md = self.data.setdefault("mouse_data", {})
+        game = md.get("current_app", "")
+        container = md.setdefault(key, {})
+        values = list(container.get(game, [default] * len(MOUSE_BUTTONS)))
+        values += [default] * (len(MOUSE_BUTTONS) - len(values))
+        return values[:len(MOUSE_BUTTONS)]
+
+    def _get_mouse_mode(self, key, btn, default):
+        return self._mouse_mode_values(key, default)[self._mouse_mode_index(btn)]
+
+    def _set_mouse_mode(self, key, btn, value):
+        """Записать режим только в профиль текущей игры и применить сразу."""
+        md = self.data.setdefault("mouse_data", {})
+        game = md.get("current_app", "")
+        if not game:
+            return
+        default = "" if key == "mouse_hold_repeat_seconds" else False
+        values = self._mouse_mode_values(key, default)
+        values[self._mouse_mode_index(btn)] = value
+        md.setdefault(key, {})[game] = values
+        self.save_settings()
 
     def on_mouse_key_changed(self, btn, index, value):
         """Привязка кнопки мыши пишется в данные ВЫБРАННОГО профиля."""
@@ -2798,11 +3307,14 @@ class RewasdApp(QMainWindow):
     def on_profile_combo(self, row):
         if 0 <= row < len(self.data["profiles"]):
             self.data["current_profile"] = row
+            self._force_ui_until = time_module.monotonic() + 5  # ручной выбор
             self.sync_profile_combos(row)
             self.apply_mouse_profile(row)
             self.status("Профиль мыши: " + self.data["profiles"][row])
+            self.sync_mouse_modes_ui()
             self._sync_tune_profile()
             self.load_mouse_tuning()
+            self.refresh_macro_view()
             self.save_settings()
 
     def rename_profile(self, item):
@@ -2859,11 +3371,14 @@ class RewasdApp(QMainWindow):
     def on_profile_list_row(self, row):
         if 0 <= row < len(self.data["profiles"]):
             self.data["current_profile"] = row
+            self._force_ui_until = time_module.monotonic() + 5  # ручной выбор
             self.sync_profile_combos(row)
             self.apply_mouse_profile(row)
             self.status("Профиль: " + self.data["profiles"][row])
+            self.sync_mouse_modes_ui()
             self._sync_tune_profile()
             self.load_mouse_tuning()
+            self.refresh_macro_view()
             self._schedule_live_apply()
 
     def on_profile_split_moved(self):
@@ -3131,8 +3646,10 @@ class RewasdApp(QMainWindow):
     def on_mouse_table_item_clicked(self, item):
         """Клик по колонке «Скрипты» открывает редактор скрипта кнопки мыши."""
         if item is not None and item.column() == 5 \
-                and item.row() < len(defaut_list_mouse_buttons):
-            key = defaut_list_mouse_buttons[item.row()]
+                and item.row() < len(MOUSE_BUTTONS):
+            # Скрипт должен быть привязан к той же кнопке, что и привязка в строке,
+            # а не по порядку массива движка.
+            key = ENGINE_BUTTON_NAMES[MOUSE_BUTTONS[item.row()]]
             self.open_script_editor(key, "script_mouse")
 
     def on_mouse_table_entered(self, item):
@@ -3337,6 +3854,33 @@ class RewasdApp(QMainWindow):
     def status(self, text):
         self.status_label.setText(text)
 
+    def sync_mouse_modes_ui(self):
+        """Перечитать hold/repeat и секунды для текущего профиля в таблицу."""
+        for btn in MOUSE_BUTTONS:
+            hold = getattr(self, "mouse_hold_boxes", {}).get(btn)
+            repeat = getattr(self, "mouse_repeat_boxes", {}).get(btn)
+            sec = getattr(self, "mouse_sec_combos", {}).get(btn)
+            hold_on = bool(self._get_mouse_mode("mouse_press", btn, False))
+            repeat_on = bool(self._get_mouse_mode("mouse_repeat", btn, False)) and not hold_on
+            group = getattr(self, "mouse_mode_groups", {}).get(btn)
+            if group is not None:
+                group.setExclusive(False)   # разрешить «ни то, ни другое»
+            if hold is not None:
+                hold.blockSignals(True)
+                hold.setChecked(hold_on)
+                hold.blockSignals(False)
+            if repeat is not None:
+                repeat.blockSignals(True)
+                repeat.setChecked(repeat_on)
+                repeat.blockSignals(False)
+            if group is not None:
+                group.setExclusive(True)
+            if sec is not None:
+                sec.blockSignals(True)
+                sec.setCurrentText(str(self._get_mouse_mode(
+                    "mouse_hold_repeat_seconds", btn, "")))
+                sec.blockSignals(False)
+
     def apply_data_to_ui(self, write=True):
         self.refresh_profile_combos()
         self.apply_mouse_profile(int(self.data.get("current_profile", 0)))
@@ -3371,19 +3915,7 @@ class RewasdApp(QMainWindow):
             except Exception:
                 pass
             self.gamepad.update_all_bindings(self.data.get("gamepad_map", {}))
-        # мышь: вернуть флажки «удерживать / повторять» и секунды повтора
-        for btn in MOUSE_BUTTONS:
-            hold = getattr(self, "mouse_hold_boxes", {}).get(btn)
-            repeat = getattr(self, "mouse_repeat_boxes", {}).get(btn)
-            sec = getattr(self, "mouse_sec_combos", {}).get(btn)
-            hold_on = bool(self.data.get("mouse_hold", {}).get(btn, False))
-            repeat_on = bool(self.data.get("mouse_repeat", {}).get(btn, False)) and not hold_on
-            if hold is not None:
-                hold.setChecked(hold_on)
-            if repeat is not None:
-                repeat.setChecked(repeat_on)
-            if sec is not None:
-                sec.setCurrentText(str(self.data.get("mouse_repeat_sec", {}).get(btn, "")))
+        self.sync_mouse_modes_ui()
         for logical, key in self.data["gamepad_map"].items():
             cb = self.gamepad_combos.get(logical)
             set_assign_combo(cb, key)
@@ -3424,6 +3956,7 @@ class RewasdApp(QMainWindow):
         self._closing = True
         self._stop_hotkey_listener()
         self.stop_voice()
+        self.stop_macro_watch()
         self.stop_emulation()
         self.stop_mouse_engine()
         self.save_settings()
@@ -3455,6 +3988,7 @@ class RewasdApp(QMainWindow):
         self._closing = True
         self._stop_hotkey_listener()
         self.stop_voice()
+        self.stop_macro_watch()
         self.stop_emulation()
         self.stop_mouse_engine()
         self.save_settings()

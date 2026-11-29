@@ -218,8 +218,8 @@
     "WHEEL_DOWN": ""
   },
   "mouse_splitter_sizes": [
-    279,
-    330
+    387,
+    332
   ],
   "kb_split_sizes": [
     330,
@@ -229,7 +229,36 @@
     330,
     340
   ],
-  "macro_data": {},
+  "macro_data": {
+    "_shots": {
+      "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": [
+        "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_14-30-11.png",
+        "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png"
+      ]
+    },
+    "_active": {
+      "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png"
+    },
+    "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png",
+    "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_14-30-11.png": {
+      "left": 892,
+      "top": 678,
+      "right": 1058,
+      "bottom": 821,
+      "width": 167,
+      "height": 144,
+      "script": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\""
+    },
+    "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png": {
+      "left": 865,
+      "top": 648,
+      "right": 1170,
+      "bottom": 692,
+      "width": 305,
+      "height": 44,
+      "script": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\""
+    }
+  },
   "voice_data": {
     "Gamer": {
       "одень, ади, а день, один, день, 1, день, один один, а тень, а день, одень их": "1",
@@ -276,13 +305,13 @@
     64.110056472736
   ],
   "window_size": [
-    1881,
+    1907,
     866
   ],
   "window_geometry": [
-    39,
+    13,
     106,
-    1881,
+    1907,
     866
   ],
   "main_splitter_sizes": [
@@ -640,10 +669,10 @@
         "LBUTTON",
         "W",
         "WHEEL_MOUSE_BUTTON",
-        "C",
-        " ",
-        "SCROLL_UP",
-        "SCROLL_DOWN"
+        "KEY_E",
+        "KEY_R",
+        "KEY_Q",
+        "KEY_C"
       ],
       "/mnt/807EB5FA7EB5E954/games/Outlast Whistleblower/Binaries/Win64/OLGame.exe": [
         "LBUTTON",
@@ -687,8 +716,8 @@
         " ",
         "RBUTTON",
         "KEY_F",
-        "KEY_E",
-        "KEY_G"
+        "RBUTTON",
+        "KEY_E"
       ],
       "/mnt/807EB5FA7EB5E954/games/Assassins Creed IV Black Flag/AC4BFSP.exe": [
         "LBUTTON",
@@ -1074,9 +1103,6 @@
     "id": 6,
     "current_app": "C:/Windows/explorer.exe",
     "script_mouse": {
-      "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": {
-        "SCROLL_DOWN": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"\nxte \"keydown R\"\nsleep 0.23\nxte \"keyup R\""
-      },
       "/mnt/807EB5FA7EB5E954/games/Outlast Whistleblower/Binaries/Win64/OLGame.exe": {
         "SCROLL_DOWN": "#!/bin/bash\nxte \"keydown space\"\nsleep 0.1\nxte \"keyup space\"\nxte \"keydown space\"\nsleep 0.1\nxte \"keyup space\""
       },
@@ -1105,6 +1131,9 @@
       },
       "/mnt/807EB5FA7EB5E954/games/Entropy Zero 2/hl2.exe": {
         "XBUTTON2": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown R\"\nsleep 0.5\nxte \"keyup R\"\nxte \"keydown F\"\nsleep 0.5\nxte \"keyup F\""
+      },
+      "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": {
+        "XBUTTON2": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown F\"\nsleep 0.5\nxte \"keyup F\"\nxte \"keydown R\"\nsleep 0.5\nxte \"keyup R\""
       }
     },
     "keyboard_script": {
@@ -1331,7 +1360,19 @@
         "/mnt/807EB5FA7EB5E954/games/Need for Speed - Most Wanted/speed.exe"
       ]
     },
-    "id_name": "USB OPTICAL MOUSE"
+    "id_name": "USB OPTICAL MOUSE",
+    "mouse_repeat": {},
+    "mouse_hold_repeat_seconds": {},
+    "mouse_tuning": {
+      "/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe": {
+        "sens": 110,
+        "accel": 23,
+        "click_mode": "single",
+        "y_down": 0,
+        "y_delay_step": 8,
+        "y_delay_sec": 0.23269181687763613
+      }
+    }
   },
   "gamepad_data": {
     "image_path": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/gamepad xbox 360.png",

@@ -2727,18 +2727,19 @@ class MouseProfileRuntime:
   параллельно и можно было удерживать/нажимать несколько одновременно."""
   if self.stop_requested.is_set():
    return
-  # Слушатель вызывает именно этот метод (а не dispatch). Левая кнопка
-  # обычно pass-through — биндинга нет, поэтому настройки ЛКМ применяем
-  # ДО поиска binding, иначе Y-сдвиг и доп. клики никогда не сработают.
+  binding = self.bindings.get(str(button))
+  # Левая кнопка после xinput-remap приходит не как Button.left, а как
+  # виртуальное имя (Button.button11). Поэтому определяем её по слоту,
+  # иначе Y-сдвиг и дополнительные клики в игре никогда не срабатывали.
   try:
-   is_left = (button == mouse.Button.left or str(button) == 'Button.left')
+   is_left = (binding is not None and getattr(binding, 'slot', -1) == 0) or \
+             button == mouse.Button.left or str(button) == 'Button.left'
    if is_left:
     if pressed:
      self._apply_left_click_tuning()
     self._set_y_hold(pressed)
   except Exception:
    pass
-  binding = self.bindings.get(str(button))
   if binding is None or not binding.worker.get_hook_flag_mouse():
    return
   try:
@@ -2763,7 +2764,7 @@ class MouseProfileRuntime:
    seen.add(wid)
    try:
     # Даём время на завершение текущего (в т.ч. скрипта), но не зависаем.
-    binding.join_dispatch(timeout=2.0)
+    binding.join_dispatch(timeout=0.3)   # быстро: скрипт всё равно не прерывается
    except Exception:
     pass
 
@@ -3198,10 +3199,17 @@ class MouseProfileRuntime:
     threading.Thread(target=self._release_sticky_after, args=(action, duration), daemon=True).start()
    return
 
-  # Прочие действия мыши (MBUTTON/LBUTTON и т.п.) — одиночный клик.
+  # Прочие действия мыши (LBUTTON/MBUTTON) — одиночный клик.
   if action == 'LBUTTON':
    key_work.mouse_button_press(1)
    key_work.mouse_button_release(1)
+  elif action == 'MBUTTON':
+   # Раньше MBUTTON попадал сюда и молча ничего не делал.
+   try:
+    key_work.mouse_button_press(2)
+    key_work.mouse_button_release(2)
+   except Exception:
+    pass
 
  def _stop_slot_emulation(self, binding):
   """Полностью снять эмуляцию слота: остановить повтор, отпустить удержания.
@@ -4205,7 +4213,7 @@ class MouseSettingAppMethods:
     except Exception:
      pass
    try:
-    listener.join(timeout=1.0)
+    listener.join(timeout=0.2)
    except (AttributeError, RuntimeError, OSError):
     pass
    # Полная остановка рантайма: снимаем залипшие/эмулированные кнопки и клавиши
@@ -4233,7 +4241,13 @@ class MouseSettingAppMethods:
   # авто-переключение профиля по активному окну игры не происходило.
   # self.prepare() атомарен под _runtime_lock, thread-safe (GUI-вызовов нет) и
   # сам запускает новый listener-поток, поэтому вызываем его напрямую.
-  if not runtime.store.thread_exit and not was_stopped_externally and restart_game and is_same_generation:
+  # Повторная проверка ПОСЛЕ stop(): пока мы останавливали старый поток,
+  # GUI мог подготовить новый рантайм. Иначе stale-поток перезатёр бы его.
+  with self._runtime_lock:
+   still_current = (self._runtime_generation == generation and
+                    getattr(self, '_active_runtime', None) is None)
+  if not runtime.store.thread_exit and not was_stopped_externally \
+          and restart_game and is_same_generation and still_current:
    self.prepare(runtime.store, restart_game)
 
  def _stop_active_runtime(self, store):
@@ -4246,6 +4260,19 @@ class MouseSettingAppMethods:
     # a slow process/window scan must never delay the new profile map.
    if getattr(self, '_active_runtime', None) is runtime:
     self._active_runtime = None
+  # Старый слушатель выходит сам по generation, но если не дождаться его
+  # коротко, один event может обработаться уже новым рантаймом плюс старым —
+  # выглядит как «одновенно работают два профиля».
+  old_thread = None
+  try:
+   old_thread = store.get_thread()
+  except Exception:
+   pass
+  if old_thread is not None and old_thread is not threading.current_thread():
+   try:
+    old_thread.join(timeout=0.15)   #generation защищает от гонки
+   except Exception:
+    pass
   store.set_thread(0)
 
  def prepare(self, store=None, start_game=None, force_ui_selection=False):
@@ -4325,6 +4352,12 @@ class MouseSettingAppMethods:
     applied = runtime.apply_button_map()
    if not applied:
     runtime.register_physical_fallbacks()
+    # Деградированный режим: synthesized ПКМ виден как физический
+    # Button.right и дёргает слот «ПКМ→W» вторым нажатием. Убираем
+    # клавиатурные алиасы так же, как при успешном ремапе.
+    for _alias in getattr(runtime, '_keyboard_fallback_aliases', ()):
+     runtime.bindings.pop(_alias, None)
+    runtime._keyboard_fallback_aliases = []
    else:
     # Ремап применён: нативные имена (Button.button8/9/left/right/...) 
     # становятся эхом (в т.ч. от xdotool/UInput эмуляции других слотов),
