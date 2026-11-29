@@ -2734,8 +2734,11 @@ class MouseProfileRuntime:
   try:
    is_left = (binding is not None and getattr(binding, 'slot', -1) == 0) or \
              button == mouse.Button.left or str(button) == 'Button.left'
-   if is_left:
-    if pressed:
+   # Синтетический клик приходит обратно в слушатель с задержкой, поэтому
+   # флага _tuning_clicking мало — держим окно подавления 0,8 с.
+   if is_left and time.monotonic() >= getattr(self, '_tuning_ignore_until', 0.0):
+    # Дополнительный клик шлём ТОЛЬКО после отпускания физической кнопки.
+    if not pressed:
      self._apply_left_click_tuning()
     self._set_y_hold(pressed)
   except Exception:
@@ -2954,14 +2957,38 @@ class MouseProfileRuntime:
   extra = 1 if mode == 'double' else (2 if mode == 'triple' else 0)
   if not extra:
    return
+  # Эхо синтетических кликов может вернуться в слушатель позже, чем
+  # закончится залп, поэтому подавляем любые ЛКМ-настройки 0,8 с.
+  now = time.monotonic()
+  if now < getattr(self, '_tuning_ignore_until', 0.0):
+   return
+  self._tuning_ignore_until = now + 0.8
+  self._last_left_tune = now
   self._tuning_clicking = True
+  via = 'uinput'
   try:
-   ctl = mouse.Controller()
+   # Физическая кнопка уже отпущена: выдерживаем паузу, чтобы игра
+   # увидела два раздельных клика, а не одно зажатие.
+   time.sleep(0.20)
    for _ in range(extra):
-    ctl.click(mouse.Button.left)
-    time.sleep(0.03)
+    done = False
+    try:
+     # Настоящий клик виртуальным указателем (/dev/uinput): игры с raw input
+     # принимают его, в отличие от XTEST-клика pynput.
+     done = bool(smart_typer.click(1))
+    except Exception:
+     done = False
+    if not done:
+     via = 'pynput'
+     mouse.Controller().click(mouse.Button.left)
+    time.sleep(0.10)   # 100 мс — игра успевает различить два клика
   finally:
    self._tuning_clicking = False
+   try:
+    self.store.write_in_log('[left-click] mode=%s extra=%s via=%s' %
+                            (mode, extra, via))
+   except Exception:
+    pass
 
  def _set_y_hold(self, pressed):
   # Y-сдвиг живёт, пока зажата ЛКМ; интервал из настроек
@@ -3462,7 +3489,15 @@ class MouseProfileRuntime:
 
  def _handle_keyboard_action(self, binding, pressed, script=None):
   slot = binding.slot
-  key_value = str(KEYS[self.assignments[slot]])
+  # В старых профилях попадаются значения вида KEY_F/KEY_E, а KEYS ждёт
+  # 'F'/'E'. Из-за KeyError обработчик падал ДО выполнения скрипта.
+  raw = str(self.assignments[slot])
+  name = raw[4:] if raw.startswith('KEY_') and raw[4:] in KEYS else raw
+  try:
+   key_value = str(KEYS[name])
+  except KeyError:
+   key_value = name
+  self.assignments[slot] = name
   duration = self._slot_duration(slot)
   # «Повторить» — одно нажатие запускает цикл (на выбранный срок; без срока —
   # пока физическая кнопка нажата). Если на слот привязан скрипт — повторяется
@@ -3550,6 +3585,7 @@ class MouseProfileRuntime:
  def _execute_bound_script(self, script):
  # Выполняем Bash синхронно, чтобы следующая клавиша шла после него.
   try:
+   self.store.write_in_log('[script] execute')
    execute_script(script)
   except Exception as exc:
    self.store.write_in_log(exc)
@@ -4354,10 +4390,14 @@ class MouseSettingAppMethods:
     runtime.register_physical_fallbacks()
     # Деградированный режим: synthesized ПКМ виден как физический
     # Button.right и дёргает слот «ПКМ→W» вторым нажатием. Убираем
-    # клавиатурные алиасы так же, как при успешном ремапе.
+    # клавиатурные алиасы, но сохраняем алиасы боковых кнопок.
+    _keep_side = {'Button.button8', 'Button.button9', 'Button.x1', 'Button.x2'}
     for _alias in getattr(runtime, '_keyboard_fallback_aliases', ()):
-     runtime.bindings.pop(_alias, None)
-    runtime._keyboard_fallback_aliases = []
+     if _alias not in _keep_side:
+      runtime.bindings.pop(_alias, None)
+    runtime._keyboard_fallback_aliases = [
+     _a for _a in getattr(runtime, '_keyboard_fallback_aliases', ())
+     if _a in _keep_side]
    else:
     # Ремап применён: нативные имена (Button.button8/9/left/right/...) 
     # становятся эхом (в т.ч. от xdotool/UInput эмуляции других слотов),
@@ -4365,9 +4405,17 @@ class MouseSettingAppMethods:
     # xinput-remap не сработал; иначе события уже приходят под виртуальными
     # именами (Button.button11..16) и дополнительные физические имена дают
     # ложные срабатывания, сбивая удержание других кнопок.
+    # Физические имена боковых кнопок (button8/button9) оставляем ВСЕГДА:
+    # когда xinput-remap не применяется (бывает периодически), кнопки
+    # приходят именно под этими именами. Эха от них нет — мы сами
+    # боковые кнопки не синтезируем, поэтому удалять алиасы нельзя.
+    _side_aliases = {'Button.button8', 'Button.button9', 'Button.x1', 'Button.x2'}
     for _alias in getattr(runtime, '_fallback_aliases', ()):
+     if _alias in _side_aliases:
+      continue
      runtime.bindings.pop(_alias, None)
-    runtime._fallback_aliases = []
+    runtime._fallback_aliases = [_a for _a in getattr(runtime, '_fallback_aliases', ())
+                                  if _a in _side_aliases]
     for _alias in getattr(runtime, '_keyboard_fallback_aliases', ()):
      runtime.bindings.pop(_alias, None)
     runtime._keyboard_fallback_aliases = []

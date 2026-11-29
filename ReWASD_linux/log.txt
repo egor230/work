@@ -1795,3 +1795,692 @@
 [2026-11-30 01:58:31] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
 [2026-11-30 01:58:31] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
 [2026-11-30 01:58:39] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 02:52:16] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 02:52:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:52:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:53:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:53:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:53:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:53:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:53:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:53:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:53:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 02:53:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:03:10] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 03:03:21] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 03:03:47] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 03:04:20] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:04:20] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:04:21] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:04:21] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:04:38] 'KEY_F'
+[2026-11-30 03:04:38] 'KEY_F'
+[2026-11-30 03:04:39] 'KEY_F'
+[2026-11-30 03:04:39] 'KEY_F'
+[2026-11-30 03:05:03] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:05:03] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:06:53] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:06:53] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:06:55] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:06:56] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:06:58] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:06:58] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:24] 'KEY_E'
+[2026-11-30 03:07:24] 'KEY_E'
+[2026-11-30 03:07:26] 'KEY_E'
+[2026-11-30 03:07:26] 'KEY_E'
+[2026-11-30 03:07:27] 'KEY_E'
+[2026-11-30 03:07:27] 'KEY_E'
+[2026-11-30 03:07:28] 'KEY_E'
+[2026-11-30 03:07:28] 'KEY_E'
+[2026-11-30 03:07:29] 'KEY_E'
+[2026-11-30 03:07:29] 'KEY_E'
+[2026-11-30 03:07:30] 'KEY_E'
+[2026-11-30 03:07:30] 'KEY_E'
+[2026-11-30 03:07:34] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:34] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:34] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:35] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:35] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:35] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:36] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:36] 'KEY_E'
+[2026-11-30 03:07:36] 'KEY_E'
+[2026-11-30 03:07:36] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:37] 'KEY_E'
+[2026-11-30 03:07:37] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:37] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:37] 'KEY_E'
+[2026-11-30 03:07:38] 'KEY_E'
+[2026-11-30 03:07:38] 'KEY_E'
+[2026-11-30 03:07:40] 'KEY_E'
+[2026-11-30 03:07:41] 'KEY_E'
+[2026-11-30 03:07:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:43] 'KEY_F'
+[2026-11-30 03:07:45] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:45] 'KEY_E'
+[2026-11-30 03:07:45] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:45] 'KEY_E'
+[2026-11-30 03:07:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:46] 'KEY_E'
+[2026-11-30 03:07:46] 'KEY_E'
+[2026-11-30 03:07:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:57] 'KEY_E'
+[2026-11-30 03:07:57] 'KEY_E'
+[2026-11-30 03:07:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:07:57] 'KEY_E'
+[2026-11-30 03:07:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:07:57] 'KEY_E'
+[2026-11-30 03:07:59] 'KEY_E'
+[2026-11-30 03:07:59] 'KEY_E'
+[2026-11-30 03:07:59] 'KEY_E'
+[2026-11-30 03:07:59] 'KEY_E'
+[2026-11-30 03:08:11] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 03:13:29] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:13:29] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:13:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:13:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:14:32] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:14:32] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:16:05] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 03:16:08] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 03:44:34] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 03:44:45] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:44:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:44:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:44:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:44:55] 'KEY_E'
+[2026-11-30 03:44:55] 'KEY_E'
+[2026-11-30 03:44:55] 'KEY_E'
+[2026-11-30 03:44:56] 'KEY_E'
+[2026-11-30 03:44:57] 'KEY_E'
+[2026-11-30 03:44:57] 'KEY_E'
+[2026-11-30 03:44:58] 'KEY_E'
+[2026-11-30 03:44:58] 'KEY_E'
+[2026-11-30 03:44:59] 'KEY_E'
+[2026-11-30 03:44:59] 'KEY_E'
+[2026-11-30 03:45:05] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 03:45:45] 'KEY_F'
+[2026-11-30 03:45:45] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:45:45] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:45:45] 'KEY_F'
+[2026-11-30 03:45:46] 'KEY_F'
+[2026-11-30 03:45:46] 'KEY_F'
+[2026-11-30 03:45:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:45:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:45:48] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:45:48] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 03:45:53] 'KEY_F'
+[2026-11-30 03:45:54] 'KEY_F'
+[2026-11-30 03:46:14] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 03:49:23] 'KEY_F'
+[2026-11-30 03:52:01] 'KEY_F'
+[2026-11-30 03:52:16] 'KEY_F'
+[2026-11-30 03:52:33] 'KEY_F'
+[2026-11-30 03:52:46] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:46] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:46] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:47] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:47] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 03:52:47] Mapped key-up was not emitted: 
+[2026-11-30 03:52:47] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:47] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:48] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:48] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:51] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:51] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:51] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:51] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:51] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:51] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:52] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:52] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:52:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:53:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:53:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:53:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:53:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:53:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:53:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:54:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:54:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:54:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:54:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:54:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:54:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 03:54:57] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 03:54:58] [script] execute
+[2026-11-30 03:54:59] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 03:55:01] [script] execute
+[2026-11-30 03:55:02] [script] execute
+[2026-11-30 03:55:02] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 03:55:03] [script] execute
+[2026-11-30 03:55:03] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 03:55:04] [script] execute
+[2026-11-30 03:55:05] [script] execute
+[2026-11-30 03:55:16] [script] execute
+[2026-11-30 03:55:17] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 03:55:44] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 03:56:38] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 03:56:43] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 03:56:57] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 03:59:30] [left-click] mode=double extra=1
+[2026-11-30 04:00:31] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:00:32] [left-click] mode=double extra=1
+[2026-11-30 04:00:33] [left-click] mode=double extra=1
+[2026-11-30 04:00:42] [left-click] mode=double extra=1
+[2026-11-30 04:00:42] [left-click] mode=double extra=1
+[2026-11-30 04:00:43] [left-click] mode=double extra=1
+[2026-11-30 04:00:43] [left-click] mode=double extra=1
+[2026-11-30 04:00:44] [left-click] mode=double extra=1
+[2026-11-30 04:00:48] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:01:05] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 04:01:22] [left-click] mode=double extra=1
+[2026-11-30 04:01:22] [left-click] mode=double extra=1
+[2026-11-30 04:01:22] [left-click] mode=double extra=1
+[2026-11-30 04:01:29] [left-click] mode=double extra=1
+[2026-11-30 04:01:30] [left-click] mode=double extra=1
+[2026-11-30 04:01:31] [left-click] mode=double extra=1
+[2026-11-30 04:01:32] [left-click] mode=double extra=1
+[2026-11-30 04:01:37] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:03:09] [left-click] mode=double extra=1
+[2026-11-30 04:04:07] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:04:08] [left-click] mode=double extra=1
+[2026-11-30 04:04:08] [left-click] mode=double extra=1
+[2026-11-30 04:04:10] [left-click] mode=double extra=1
+[2026-11-30 04:04:11] [left-click] mode=double extra=1
+[2026-11-30 04:04:17] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:05:26] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 04:05:36] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:05:37] [left-click] mode=double extra=1
+[2026-11-30 04:05:38] [left-click] mode=double extra=1
+[2026-11-30 04:05:39] [left-click] mode=double extra=1
+[2026-11-30 04:05:39] [left-click] mode=double extra=1
+[2026-11-30 04:05:39] [left-click] mode=double extra=1
+[2026-11-30 04:05:40] [left-click] mode=double extra=1
+[2026-11-30 04:05:51] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:07:00] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 04:07:05] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:07:06] [left-click] mode=double extra=1
+[2026-11-30 04:07:07] [left-click] mode=double extra=1
+[2026-11-30 04:07:09] [left-click] mode=double extra=1
+[2026-11-30 04:07:10] [left-click] mode=double extra=1
+[2026-11-30 04:07:12] [left-click] mode=double extra=1
+[2026-11-30 04:07:18] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:07:44] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:07:45] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:11:05] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:12:41] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:12:42] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:12:43] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:12:44] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:12:50] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:14:28] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:15:13] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:15:14] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:15:15] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:15:16] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:15:17] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:15:18] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:15:26] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:15:35] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:15:35] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:17:06] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:17:07] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:08] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:10] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:13] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:13] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:13] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:13] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:14] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:15] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:15] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:16] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:16] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:17] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:20] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:21] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:26] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:27] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:27] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:28] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:28] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:29] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:30] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:30] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:30] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:31] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:34] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:34] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:35] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:36] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:38] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:39] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:39] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:42] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:43] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:44] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:45] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:46] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:47] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:51] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:52] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:53] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:53] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:54] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:55] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:56] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:57] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:58] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:58] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:17:59] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:00] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:01] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:02] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:04] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:05] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:05] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:06] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:07] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:08] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:09] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:09] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:10] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:11] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:11] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:11] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:18:20] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:20:01] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:20] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:22:22] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:22] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:23] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:23] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:23] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:24] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:24] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:24] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:25] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:25] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:25] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:26] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:26] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:27] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:27] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:27] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:28] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:28] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:28] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:29] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:29] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:29] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:30] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:30] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:30] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:31] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:31] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:31] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:32] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:32] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:32] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:34] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:34] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:35] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:35] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:35] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:35] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:36] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:36] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:36] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:38] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:38] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:38] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:39] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:39] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:39] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:39] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:40] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:40] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:40] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:41] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:22:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:41] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:22:42] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:42] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:42] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:43] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:43] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:43] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:44] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:44] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:44] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:45] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:45] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:45] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:46] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:46] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:46] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:47] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:47] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:47] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:48] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:48] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:48] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:49] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:49] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:49] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:50] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:50] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:50] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:51] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:51] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:51] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:52] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:52] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:52] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:53] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:53] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:53] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:54] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:54] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:55] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:55] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:55] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:56] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:56] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:56] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:57] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:57] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:57] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:22:58] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:22:58] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:25:34] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:27:04] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-11-30 04:27:06] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:27:08] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:27:11] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:27:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:27:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:27:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:27:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:29:01] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:29:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:29:20] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:29:21] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:29:23] [script] execute
+[2026-11-30 04:29:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:29:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:29:58] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:30:02] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:30:03] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:30:04] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:30:07] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:30:11] [script] execute
+[2026-11-30 04:30:12] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 04:30:24] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:30:25] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:30:30] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:30:32] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:30:32] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:30:58] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:31:00] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:31:01] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:31:22] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:32:13] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:32:14] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:32:16] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:23] [script] execute
+[2026-11-30 04:33:23] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 04:33:28] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:33:28] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:33:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:34] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:35] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:38] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:53] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:54] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:55] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:56] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:33:58] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:34:01] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:34:15] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:34:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:34:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:34:38] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:34:38] [script] execute
+[2026-11-30 04:34:38] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:34:39] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 04:35:01] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:01] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:12] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:12] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:13] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:13] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:13] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:13] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:14] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:14] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:14] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:14] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:14] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:14] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:14] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:14] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:15] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:15] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:15] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:15] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:15] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:15] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:15] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:15] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:19] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:19] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:19] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:19] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:19] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:19] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:35:21] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:35:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:35:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:35:46] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:35:48] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:35:49] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:36:02] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:36:31] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:36:31] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:36:32] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:37:06] [script] execute
+[2026-11-30 04:37:06] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 04:37:28] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:37:28] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:37:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:37:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:37:32] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:37:33] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:37:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:37:38] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:37:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:37:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:37:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:37:43] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:37:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:37:51] [script] execute
+[2026-11-30 04:37:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:38:18] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:38:18] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:38:58] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:38:59] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:39:06] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:39:07] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:39:10] [script] execute
+[2026-11-30 04:39:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:39:20] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:39:22] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:39:24] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:39:24] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:39:38] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:39:40] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:39:49] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:39:50] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:40:14] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:40:17] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:40:24] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:40:24] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:40:25] [script] execute
+[2026-11-30 04:40:26] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 04:40:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:40:43] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:40:56] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:40:57] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:40:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:40:58] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:40:59] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:40:59] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:41:00] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:41:00] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:41:01] [script] execute
+[2026-11-30 04:41:01] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:41:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:41:02] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-11-30 04:41:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:41:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:41:26] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:41:27] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:41:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:41:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:41:48] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:41:48] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:41:56] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:41:58] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:41:59] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:42:05] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:42:06] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:42:31] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:42:31] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:42:36] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:42:36] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:42:39] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:42:39] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:42:58] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:42:58] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:43:00] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:43:00] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:43:05] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:43:05] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:43:07] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:09] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:43:10] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:43:25] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:27] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:33] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:43:33] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:43:34] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:36] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:41] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:42] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:44] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:45] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:47] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:48] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:49] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:43:54] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:43:55] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:43:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:43:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:44:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:44:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:44:04] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:08] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:11] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:11] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:44:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:44:16] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:18] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:20] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:44:20] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:44:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:44:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:44:24] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:44:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:44:33] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:34] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:37] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:44:38] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:44:39] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:44:49] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 04:44:49] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-11-30 04:45:06] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:45:11] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 04:45:27] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:45:29] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:45:30] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:45:35] [left-click] mode=double extra=1 via=uinput
+[2026-11-30 04:45:38] [left-click] mode=double extra=1 via=uinput

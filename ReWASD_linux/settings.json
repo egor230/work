@@ -717,7 +717,7 @@
         "RBUTTON",
         "KEY_F",
         "RBUTTON",
-        "KEY_E"
+        "KEY_F"
       ],
       "/mnt/807EB5FA7EB5E954/games/Assassins Creed IV Black Flag/AC4BFSP.exe": [
         "LBUTTON",
@@ -1365,10 +1365,10 @@
     "mouse_hold_repeat_seconds": {},
     "mouse_tuning": {
       "/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe": {
-        "sens": 110,
+        "sens": 97,
         "accel": 23,
         "click_mode": "single",
-        "y_down": 0,
+        "y_down": 2,
         "y_delay_step": 8,
         "y_delay_sec": 0.23269181687763613
       }
