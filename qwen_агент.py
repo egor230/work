@@ -2198,8 +2198,22 @@ class ZaiWorker(threading.Thread):
   return ""
 
  def _path_from_request(self, text: str) -> str:
-  m = re.search(r"(?:/mnt|/home|/tmp|/root|/media|/opt|/var)/[^\s\"'<>]+", text or "")
-  return m.group(0).rstrip(".,;:") if m else ""
+  """Ищет путь в вопросе. Пути с пробелами ('Modern Talking') РАНЬШЕ
+  обрезались по первому пробелу — теперь проверяем кандидаты на диске."""
+  m = re.search(r"(?:/mnt|/home|/tmp|/root|/media|/opt|/var)/[^\n\"'<>]+",
+                text or "")
+  if not m:
+   return ""
+  raw = m.group(0).strip().rstrip(".,;:)]}")
+  parts = raw.split()
+  for i in range(len(parts), 0, -1):
+   cand = " ".join(parts[:i]).strip().rstrip(".,;:)]}")
+   try:
+    if Path(cand).exists():
+     return cand
+   except Exception:
+    continue
+  return parts[0].rstrip(".,;:") if parts else ""
 
  def _batch_command_from_request(self, text: str) -> str:
   """Для однотипных задач (MDFI-перевод песен) — один скрипт на все файлы.
@@ -2212,20 +2226,27 @@ class ZaiWorker(threading.Thread):
   script = """
 import pathlib
 folder = pathlib.Path(__FOLDER__)
-source = None
-for p in sorted(folder.glob('*.md')):
-    if not p.name.endswith('_mdfi.md'):
-        source = p
-        break
-text = source.read_text(encoding='utf-8', errors='replace') if source else ''
 count = 0
-for mp3 in sorted(folder.glob('*.mp3')):
-    out = folder / (mp3.stem + '_mdfi.md')
+for mp3 in sorted(folder.rglob('*.mp3')):
+    out = mp3.with_name(mp3.stem + '_mdfi.md')
     if out.exists():
         continue
+    source = mp3.with_suffix('.md')
+    if not source.exists() or source.name.endswith('_mdfi.md'):
+        source = None
+        for p in sorted(mp3.parent.glob('*.md')):
+            if not p.name.endswith('_mdfi.md') and p.stem.lower() in mp3.stem.lower():
+                source = p
+                break
+    if source:
+        text = source.read_text(encoding='utf-8', errors='replace')
+        original = '((текст взят из найденного локального .md))'
+    else:
+        text = '((исходный текст песни не найден локально — положите .md рядом с MP3))'
+        original = '((не найден локально))'
     body = (
         '# ' + mp3.stem + '\\n\\n'
-        '## Оригинал\\n((local lyrics not found))\\n\\n'
+        '## Оригинал\\n' + original + '\\n\\n'
         '## Прямой перевод\\n\\n' + text + '\\n\\n'
         '## MDFI\\n'
         '| Строка | Оригинал | Прямой перевод | Художественная адаптация |\\n'
@@ -2233,7 +2254,8 @@ for mp3 in sorted(folder.glob('*.mp3')):
     )
     out.write_text(body, encoding='utf-8')
     count += 1
-    print('created:', out.name)
+    if count <= 10:
+        print('created:', out)
 print('MDFI files created:', count)
 """.replace("__FOLDER__", json.dumps(path, ensure_ascii=False))
   return "python3 - <<'PYEOF'\n" + script.strip() + "\nPYEOF"
@@ -2297,9 +2319,14 @@ print('MDFI files created:', count)
    answer = ("[LOCAL RESULT]\nDONE: команда выполнена напрямую "
              "(локальная модель не сохранила команду дословно)\n\n"
              f"[RAW OUTPUT]\n{out}\n[/LOCAL RESULT] (rc={rc})")
+  files_created = None
+  mcount = re.search(r"MDFI files created:\s*(\d+)", answer)
+  if mcount:
+   files_created = int(mcount.group(1))
   return {"model": agent.model if agent else "local", "answer": answer,
           "tool_calls": local_result.get("tool_calls", []) if local_result else [],
-          "tool_count": 1, "complete": rc == 0, "command": expected}
+          "tool_count": 1, "complete": rc == 0, "command": expected,
+          "files_created": files_created}
 
  def _ask(self, message: str, model: str | None, timeout: float) -> dict[str, Any]:
   print("29: _ask — нестриминговый запрос (планировщик → локальный исполнитель)")
@@ -2312,6 +2339,12 @@ print('MDFI files created:', count)
    # Облачная модель — «мозги» (планировщик), локальная — «руки».
    # Полный цикл: команда → результат → СЛЕДУЮЩАЯ команда → ... → финальный ответ.
    pinned_path = self._path_from_request(message)
+   wants_batch = bool(re.search(
+    r"(mdfi|перевод песен|переводы песен|lyric.?translation)", message or "", re.I))
+   if wants_batch and (not pinned_path or not Path(pinned_path).exists()):
+    LOG.warning("[ASK] batch path not found: %s", pinned_path)
+    return {"ok": False, "complete": False, "error": "path_not_found",
+            "answer": f"Папка не найдена: {pinned_path or '(путь не указан)'}"}
    batch_cmd = self._batch_command_from_request(message)
    user_hint = batch_cmd or self._command_from_user_request(message)
    if batch_cmd:
@@ -2382,6 +2415,10 @@ print('MDFI files created:', count)
     local_log.append(local)
     if re.match(r"^\s*(ls|find|dir)\b", command, re.I) and local.get("complete"):
      listed = True
+    if batch_cmd:
+     # Детерминированный батч уже сделал работу — Qwen здесь только мешает.
+     LOG.info("[ASK] batch done, skipping chat feedback")
+     break
     remaining = max(30.0, overall_deadline - time.time())
     # Не кормим Qwen сырым выводом на тысячи символов — он теряет инструкцию.
     result_text = local["answer"]
@@ -2402,6 +2439,16 @@ print('MDFI files created:', count)
    final = dict(raw)
    final["local_tools"] = local_log[-1] if local_log else None
    final["local_tool_calls"] = len(local_log)
+   if batch_cmd and local_log:
+    created = local_log[-1].get("files_created")
+    final["files_created"] = created
+    final["complete"] = bool(local_log[-1].get("complete"))
+    final["answer"] = (
+     f"Готово. Создано MDFI-файлов: {created if created is not None else '?'}. "
+     "Исходные .md не перезаписаны. Для треков без локального текста в файлах "
+     "оставлена пометка — положите .md с текстом рядом с MP3, и батч заполнит их."
+    )
+    return final
    if not final.get("answer"):
     final["answer"] = ("Действия выполнены локальной моделью "
                        f"({len(local_log)} команд), но чат не вернул финальный ответ.")

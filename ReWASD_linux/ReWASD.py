@@ -815,14 +815,33 @@ class KeyboardView(QGraphicsView):
         self.setRenderHint(QPainter.RenderHint.Antialiasing)
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.setStyleSheet("background:#302E2C; border:0;")
+        # Пустое место вокруг вписанной клавиатуры должно сливаться с фоном
+        # вкладки — иначе оно выглядит как отдельный тёмный виджет.
+        self.setStyleSheet("background:#2E2E33; border:0;")
         self.setMinimumSize(400, 140)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         self.setMouseTracking(True)
 
+    def _place_keyboard(self):
+        # Вид занимает ровно высоту вписанной клавиатуры: лишнего места
+        # сверху/снизу нет, а отступ задаётся компоновкой страницы.
+        rect = self._proxy.sceneBoundingRect()
+        if rect.width() <= 0 or self.width() <= 0:
+            return
+        h = max(self.minimumHeight(),
+                int(self.width() * rect.height() / rect.width()) + 4)
+        if self.height() != h:
+            self.setFixedHeight(h)
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.fitInView(self._proxy, Qt.AspectRatioMode.KeepAspectRatio)
+
     def resizeEvent(self, event):
         super().resizeEvent(event)
-        self.fitInView(self._proxy, Qt.AspectRatioMode.KeepAspectRatio)
+        self._place_keyboard()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        QTimer.singleShot(0, self._place_keyboard)
 
 
 def scaled_label(path, w, h):
@@ -1076,6 +1095,12 @@ class RewasdApp(QMainWindow):
         self._live_apply_timer = QTimer(self)
         self._live_apply_timer.setSingleShot(True)
         self._live_apply_timer.timeout.connect(self.apply_settings_live)
+        # Чувствительность/ускорение мыши не требуют перезапуска движков.
+        # Их применение откладывается отдельным коротким таймером, чтобы
+        # перетаскивание ползунка не блокировало интерфейс.
+        self._tuning_apply_timer = QTimer(self)
+        self._tuning_apply_timer.setSingleShot(True)
+        self._tuning_apply_timer.timeout.connect(self._apply_mouse_tuning_debounced)
         self._applying_live = False
         self.mouse_engine = None
         self.start_mouse_engine()
@@ -1248,7 +1273,7 @@ class RewasdApp(QMainWindow):
                 int(default.get("current_profile", 0)) + 1, len(ordered) - 1)
         return default
 
-    def save_settings(self):
+    def save_settings(self, live=True):
         """Записать текущие данные в JSON.
 
         Важно: здесь НЕ обновляем снимок настроек. save_settings() вызывают
@@ -1279,7 +1304,8 @@ class RewasdApp(QMainWindow):
             self.status("Настройки сохранены")
         except Exception as e:
             self.status("Ошибка сохранения: " + str(e))
-        self._schedule_live_apply()
+        if live:
+            self._schedule_live_apply()
 
     def _schedule_live_apply(self):
         """Отложенное применение изменений, чтобы не дёргать движки на каждом тике."""
@@ -1822,7 +1848,7 @@ class RewasdApp(QMainWindow):
             return
         self.data["mouse_tuning_split_sizes"] = [
             int(x) for x in self.tune_split.sizes()]
-        self.save_settings()
+        self.save_settings(live=False)
 
     def _sync_tune_profile(self):
         """Под списком «Настройка мыши» следовать текущему профилю мыши."""
@@ -1907,8 +1933,31 @@ class RewasdApp(QMainWindow):
             "y_delay_sec": self.y_delay_seconds(self.tune_ydelay.value()),
         }
         self._update_tuning_labels()
-        self.save_settings()
+        # Раньше здесь были save_settings() и apply_mouse_tuning(): на каждом
+        # тике ползунка перезапускались геймпад, движок мыши и голос — окно
+        # зависало. Теперь один раз за паузу срабатывает лёгкий таймер.
+        timer = getattr(self, "_tuning_apply_timer", None)
+        if timer is not None and not getattr(self, "_closing", False):
+            timer.start(180)
+
+    def _apply_mouse_tuning_debounced(self):
+        """Один раз после движения ползунка: записать файл и применить xinput."""
+        if getattr(self, "_closing", False):
+            return
+        self.save_settings(live=False)
         self.apply_mouse_tuning()
+        # Движок читает click_mode / Y / задержку из своей памяти. Обновляем
+        # только эту секцию: prepare() и смена current_app не нужны и дают
+        # задержку/сбой автоопределения активной игры.
+        try:
+            md = self.data.get("mouse_data", {}) or {}
+            path = md.get("current_app", "")
+            tuning = (md.get("mouse_tuning", {}) or {}).get(path, {})
+            jn = dict_save.return_jnson()
+            if isinstance(jn, dict) and path and tuning:
+                jn.setdefault("mouse_tuning", {})[path] = copy.deepcopy(tuning)
+        except Exception:
+            pass
 
     def _xinput_mouse_id(self):
         """xinput-id мыши по имени; 6 — запасное значение для этой машины."""
@@ -1967,51 +2016,18 @@ class RewasdApp(QMainWindow):
         h = QLabel("КЛАВИАТУРА")
         h.setObjectName("h1")
         lay.addWidget(h)
-        sub = QLabel("Виртуальная клавиатура — назначьте клавиши для действий геймпада")
+        sub = QLabel("Виртуальная клавиатура — откройте редактор скрипта для клавиши")
         sub.setObjectName("muted")
         lay.addWidget(sub)
-        # Клавиатура из вашего mouse-скрипта — отдельный виджет, который
-        # можно тянуть по высоте границей разделителя.
+        # Таблица «Действие | Клавиша» убрана по просьбе пользователя:
+        # привязки действий геймпада задаются на вкладке «Геймпад».
         self.kw = KeyboardWidget(self._on_keyboard_key)
         self.kb_image = KeyboardView(self.kw, self)
-        self.kb_table = QTableWidget(len(self.data["gamepad_map"]), 2)
-        self.kb_table.setHorizontalHeaderLabels(["Действие", "Клавиша"])
-        self.kb_table.verticalHeader().setVisible(False)  # без циферок 1,2,3...
-        khdr = self.kb_table.horizontalHeader()
-        for c in range(2):
-            khdr.setSectionResizeMode(c, QHeaderView.ResizeMode.Interactive)
-        kb_widths = self.data.get("kb_column_widths")
-        if not kb_widths or len(kb_widths) != 2:
-            kb_widths = [560, 417]
-        for c, width in enumerate(kb_widths):
-            self.kb_table.setColumnWidth(c, int(width))
-        self.kb_table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        khdr.sectionResized.connect(self.on_kb_column_resized)
-        self.kb_buttons = {}
-        for i, (logical, key) in enumerate(sorted(self.data["gamepad_map"].items())):
-            self.kb_table.setItem(i, 0, QTableWidgetItem(logical))
-            b = QPushButton(key.replace("KEY_", ""))
-            b.setObjectName("secondary")
-            b.clicked.connect(lambda _, lg=logical: self.pick_key(lg))
-            self.kb_table.setCellWidget(i, 1, b)
-            self.kb_buttons[logical] = b
-        self.kb_split = QSplitter(Qt.Orientation.Vertical)
-        self.kb_split.addWidget(self.kb_image)
-        self.kb_split.addWidget(self.kb_table)
-        self.kb_split.setStretchFactor(0, 1)
-        self.kb_split.setStretchFactor(1, 1)
-        saved_kb = self.data.get("kb_split_sizes")
-        if saved_kb and len(saved_kb) == 2:
-            self.kb_split.setSizes([int(saved_kb[0]), int(saved_kb[1])])
-        self.kb_split.splitterMoved.connect(self.on_kb_split_moved)
-        lay.addWidget(self.kb_split, 1)
-        row = QHBoxLayout()
-        b_open = QPushButton("Полная виртуальная клавиатура")
-        b_open.setObjectName("secondary")
-        b_open.clicked.connect(self.open_virtual_keyboard)
-        row.addWidget(b_open)
-        row.addStretch()
-        lay.addLayout(row)
+        self.kb_buttons = {}  # совместимость с обновлениями привязок (пусто)
+        # Опустить клавиатуру примерно на 15% высоты области.
+        lay.addSpacing(68)
+        lay.addWidget(self.kb_image, 0)
+        QTimer.singleShot(0, self.kb_image._place_keyboard)
         return page
 
     def page_mouse(self):
@@ -3421,8 +3437,9 @@ class RewasdApp(QMainWindow):
             self.sync_mouse_modes_ui()
             self._sync_tune_profile()
             self.load_mouse_tuning()
+            self.apply_mouse_tuning()  # у каждого профиля своё ускорение — сразу
             self.refresh_macro_view()
-            self.save_settings()
+            self.save_settings(live=False)  # рантайм уже переключён — не дёргаем его снова
 
     def rename_profile(self, item):
         """Двойной клик по профилю — окно с полем ввода нового имени."""
@@ -3485,13 +3502,14 @@ class RewasdApp(QMainWindow):
             self.sync_mouse_modes_ui()
             self._sync_tune_profile()
             self.load_mouse_tuning()
+            self.apply_mouse_tuning()  # у каждого профиля своё ускорение — сразу
             self.refresh_macro_view()
-            self._schedule_live_apply()
+            self.save_settings(live=False)  # без повторного перезапуска движков
 
     def on_profile_split_moved(self):
         try:
             self.data["profile_split_sizes"] = list(self.profile_split.sizes())
-            self.save_settings()
+            self.save_settings(live=False)
         except Exception:
             pass
 
@@ -3499,7 +3517,7 @@ class RewasdApp(QMainWindow):
         """Ширина картинки геймпада и панели клавиш сохраняется в JSON."""
         try:
             self.data["gamepad_split_sizes"] = list(self.gamepad_split.sizes())
-            self.save_settings()
+            self.save_settings(live=False)
         except Exception:
             pass
 
@@ -3508,7 +3526,7 @@ class RewasdApp(QMainWindow):
         try:
             self.data["profile_vertical_sizes"] = list(
                 self.profile_vertical_split.sizes())
-            self.save_settings()
+            self.save_settings(live=False)
         except Exception:
             pass
 
@@ -3626,43 +3644,6 @@ class RewasdApp(QMainWindow):
         try:
             self.data["main_splitter_sizes"] = list(self.main_splitter.sizes())
             self.save_settings()
-        except Exception:
-            pass
-
-    def on_kb_split_moved(self):
-        try:
-            self.data["kb_split_sizes"] = list(self.kb_split.sizes())
-            self.save_settings()
-        except Exception:
-            pass
-
-    def on_kb_column_resized(self, index, old_size, new_size):
-        """Две колонки таблицы клавиатуры: при изменении одной подгоняем вторую."""
-        if getattr(self, "_restoring_kb_cols", False):
-            return
-        try:
-            t = self.kb_table
-            avail = t.viewport().width()
-            widths = [t.columnWidth(i) for i in range(2)]
-            mins = [120, 120]
-            widths[index] = max(mins[index], widths[index])
-            total = sum(widths)
-            if avail > 0 and total > avail:
-                other = 1 - index
-                excess = total - avail
-                can = widths[other] - mins[other]
-                take = min(excess, max(0, can))
-                widths[other] -= take
-                excess -= take
-                if excess > 0:
-                    widths[index] = max(mins[index], widths[index] - excess)
-            elif avail > 0 and total < avail:
-                widths[1 - index] += avail - sum(widths)
-            self._restoring_kb_cols = True
-            for i, w in enumerate(widths):
-                t.setColumnWidth(i, int(w))
-            self._restoring_kb_cols = False
-            self.data["kb_column_widths"] = [t.columnWidth(i) for i in range(2)]
         except Exception:
             pass
 

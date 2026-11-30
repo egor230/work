@@ -2611,3 +2611,27 @@
 [2026-11-30 09:11:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
 [2026-11-30 09:11:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
 [2026-11-30 09:11:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:25:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:25:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:50:52] [profile] switch '/mnt/807EB5FA7EB5E954/games/Serious Sam Classic/Bin/SeriousSam_Custom.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 09:51:44] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Serious Sam Classic/Bin/SeriousSam_Custom.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Serious Sam Classic/Bin/SeriousSam_Custom.exe')
+[2026-11-30 09:52:05] [profile] switch '/mnt/807EB5FA7EB5E954/games/Serious Sam Classic/Bin/SeriousSam_Custom.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 09:53:27] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe')
+[2026-11-30 09:53:30] [profile] switch '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 09:53:33] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe')
+[2026-11-30 09:54:08] [profile] switch '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 09:54:10] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe')
+[2026-11-30 09:56:32] [profile] switch '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 10:09:09] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe')
+[2026-11-30 10:09:24] [profile] switch '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 10:24:29] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 10:24:34] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe')
+[2026-11-30 10:32:40] [profile] switch '/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-11-30 10:42:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 10:42:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 10:43:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 10:43:05] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 10:43:05] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 10:43:06] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 10:43:06] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 10:43:06] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-

@@ -268,10 +268,9 @@
     300
   ],
   "mouse_tuning_split_sizes": [
-    99,
-    126,
-    197,
-    264
+    162,
+    167,
+    362
   ],
   "gamepad_zoom": 1.4049280000000008,
   "gamepad_pan": [
@@ -770,7 +769,7 @@
         "W",
         "E",
         "E",
-        "EXSEL",
+        "KEY_E",
         "RBUTTON",
         "SPACE"
       ],
@@ -1320,8 +1319,16 @@
         "y_delay_sec": 0.23269181687763613
       },
       "C:/Windows/explorer.exe": {
+        "sens": 78,
+        "accel": -25,
+        "click_mode": "single",
+        "y_down": 0,
+        "y_delay_step": 5,
+        "y_delay_sec": 0.0029317331822241717
+      },
+      "/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe": {
         "sens": 100,
-        "accel": 10,
+        "accel": 29,
         "click_mode": "single",
         "y_down": 0,
         "y_delay_step": 5,
