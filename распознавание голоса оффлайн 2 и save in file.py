@@ -198,7 +198,7 @@ finally:
 ---
 def donwloader():
 # # Директория для сохранения моделей
-#  model_dir = "/mnt/807EB5FA7EB5E954/софт/виртуальная машина/linux must have/python_linux/Project/whisper_models"
+#  model_dir = "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/whisper_models"
 #  os.makedirs(model_dir, exist_ok=True)
 #
 #  # Список моделей и их URL-адреса

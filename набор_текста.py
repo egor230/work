@@ -176,7 +176,7 @@ class MyWindow(QtWidgets.QWidget):  # Определение класса гла
     def __init__(self, parent=None):  # Конструктор класса окна
       self.mic = True
       super(MyWindow, self).__init__(parent)  # Вызов конструктора базового класса
-      self.tray_icon = QSystemTrayIcon(QtGui.QIcon("/mnt/807EB5FA7EB5E954/софт/виртуальная машина/linux must have/python_linux/Project/голос.png"), self)
+      self.tray_icon = QSystemTrayIcon(QtGui.QIcon("/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/голос.png"), self)
 
       menu = QMenu()      # Создание контекстного меню для иконки в системном трее
       quit_action = QAction("Quit", self)

@@ -50,7 +50,7 @@ def start_listener():
 
 subprocess.run( ["pactl", "set-source-mute", "54", "0"], check=True)# вкл микрофон.
 # Настройка директории кэша
-cache_dir = Path("/mnt/807EB5FA7EB5E954/софт/виртуальная машина/linux must have/python_linux/Project/cache")
+cache_dir = Path("/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/cache")
 cache_dir.mkdir(parents=True, exist_ok=True)
 os.environ["XDG_CACHE_HOME"] = str(cache_dir)
 # Загрузка модели (tiny для скорости, small для качества)
@@ -365,7 +365,7 @@ finally:
 ---
 def donwloader():
 # # Директория для сохранения моделей
-#  model_dir = "/mnt/807EB5FA7EB5E954/софт/виртуальная машина/linux must have/python_linux/Project/whisper_models"
+#  model_dir = "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/whisper_models"
 #  os.makedirs(model_dir, exist_ok=True)
 #
 #  # Список моделей и их URL-адреса

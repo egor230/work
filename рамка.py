@@ -1,7 +1,6 @@
 import json, os, pyautogui, subprocess, sys, time
 from datetime import datetime
 from PIL import ImageGrab
-
 # PyQt6 импорты
 from PyQt6.QtCore import Qt, QPoint, QRect
 from PyQt6.QtGui import QPainter, QPen, QMouseEvent

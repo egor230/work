@@ -248,10 +248,10 @@
       "да, давай": "F8"
     },
     "last_pfofile": "vosk",
-    "start_startup": true,
+    "start_startup": false,
     "split_sizes": [
-      1256,
-      395
+      1264,
+      398
     ]
   },
   "macro_column_widths": [
@@ -288,8 +288,8 @@
     866
   ],
   "main_splitter_sizes": [
-    261,
-    1144
+    206,
+    1696
   ],
   "profile_split_sizes": [
     125,
@@ -1136,7 +1136,7 @@
       },
       "/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe": {
         "keys": {
-          "N": "#!/bin/bash\nxte \"keydown W\"\nsleep 0.02\nxte \"keyup W\"\nsleep 1.02\nxte \"keydown space\"\nsleep 0.02\nxte \"keyup space\"\nxte \"keyup W\""
+          "N": "#!/bin/bash\nxte \"keydown W\"\nsleep 0.4\nxte \"keydown space\"\nsleep 0.02\nxte \"keyup space\"\nsleep 0.02\nxte \"keyup W\""
         }
       },
       "/mnt/807EB5FA7EB5E954/games/Cold Fear/ColdFear_retail.exe": {
@@ -1319,8 +1319,8 @@
         "y_delay_sec": 0.23269181687763613
       },
       "C:/Windows/explorer.exe": {
-        "sens": 78,
-        "accel": -25,
+        "sens": 59,
+        "accel": -56,
         "click_mode": "single",
         "y_down": 0,
         "y_delay_step": 5,

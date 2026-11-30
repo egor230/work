@@ -131,7 +131,7 @@ exit;# Завершаем выполнение скрипта
 # Вызываем скрипт
 user = subprocess.run(['bash'], input=script, stdout=subprocess.PIPE, text=True).stdout.strip() # он возвращает имя пользователя (user)
 k=save_key()
-with open("/mnt/807EB5FA7EB5E954/софт/виртуальная машина/linux must have/python_linux/Project/words.txt", encoding="cp1251", errors='ignore') as r:
+with open("/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/words.txt", encoding="cp1251", errors='ignore') as r:
   k.save_text(r.read())
   # print(k.get_text())
 

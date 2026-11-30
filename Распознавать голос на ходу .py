@@ -29,7 +29,7 @@ def a():
   listener = keyboard.Listener(on_press=on_press, on_release=on_release)
   listener.start()
 
-cache_dir = Path("/mnt/807EB5FA7EB5E954/софт/виртуальная машина/linux must have/python_linux/Project/cache")
+cache_dir = Path("/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/cache")
 cache_dir.mkdir(parents=True, exist_ok=True)  # Создаёт или пропускает
 os.environ["XDG_CACHE_HOME"] = str(cache_dir)
 subprocess.run(["pactl", "set-source-mute", "54", "0"], check=True)  # вкл микрофон.

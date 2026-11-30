@@ -5,7 +5,7 @@ import numpy as np
 from transformers import AutoModelForCTC, AutoProcessor
 
 # Путь к директории, где хранится модель
-model_dir = "/mnt/807EB5FA7EB5E954/софт/виртуальная машина/linux must have/python_linux/Project/cache/models--t-tech--T-one/snapshots/24e33e99601ff73559a759415b57f120e9034a28"
+model_dir = "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/cache/models--t-tech--T-one/snapshots/24e33e99601ff73559a759415b57f120e9034a28"
 
 def load_audio(file_path):
  try:
