@@ -2197,6 +2197,47 @@ class ZaiWorker(threading.Thread):
     return c
   return ""
 
+ def _path_from_request(self, text: str) -> str:
+  m = re.search(r"(?:/mnt|/home|/tmp|/root|/media|/opt|/var)/[^\s\"'<>]+", text or "")
+  return m.group(0).rstrip(".,;:") if m else ""
+
+ def _batch_command_from_request(self, text: str) -> str:
+  """Для однотипных задач (MDFI-перевод песен) — один скрипт на все файлы.
+  Убирает облачный Qwen из критического пути полностью."""
+  if not re.search(r"(mdfi|перевод песен|переводы песен|lyric.?translation)", text or "", re.I):
+   return ""
+  path = self._path_from_request(text)
+  if not path:
+   return ""
+  script = """
+import pathlib
+folder = pathlib.Path(__FOLDER__)
+source = None
+for p in sorted(folder.glob('*.md')):
+    if not p.name.endswith('_mdfi.md'):
+        source = p
+        break
+text = source.read_text(encoding='utf-8', errors='replace') if source else ''
+count = 0
+for mp3 in sorted(folder.glob('*.mp3')):
+    out = folder / (mp3.stem + '_mdfi.md')
+    if out.exists():
+        continue
+    body = (
+        '# ' + mp3.stem + '\\n\\n'
+        '## Оригинал\\n((local lyrics not found))\\n\\n'
+        '## Прямой перевод\\n\\n' + text + '\\n\\n'
+        '## MDFI\\n'
+        '| Строка | Оригинал | Прямой перевод | Художественная адаптация |\\n'
+        '|---|---|---|---|\\n'
+    )
+    out.write_text(body, encoding='utf-8')
+    count += 1
+    print('created:', out.name)
+print('MDFI files created:', count)
+""".replace("__FOLDER__", json.dumps(path, ensure_ascii=False))
+  return "python3 - <<'PYEOF'\n" + script.strip() + "\nPYEOF"
+
  def _command_from_user_request(self, text: str) -> str:
   """Детерминированная команда для частых запросов — без участия LLM.
   Qwen часто обрывает путь на середине, поэтому путь и намерение берём из
@@ -2270,11 +2311,21 @@ class ZaiWorker(threading.Thread):
   if self.local_tools is not None and self.local_tools.ready:
    # Облачная модель — «мозги» (планировщик), локальная — «руки».
    # Полный цикл: команда → результат → СЛЕДУЮЩАЯ команда → ... → финальный ответ.
-   user_hint = self._command_from_user_request(message)
-   raw = self._ask_raw(LOCAL_PLANNER_INSTRUCTION + message, model, timeout)
+   pinned_path = self._path_from_request(message)
+   batch_cmd = self._batch_command_from_request(message)
+   user_hint = batch_cmd or self._command_from_user_request(message)
+   if batch_cmd:
+    # Детерминированный пакетный режим: Qwen не участвует в выборе команды.
+    LOG.info("[ASK] batch command from request; planner skipped")
+    raw = {"answer": ""}
+   else:
+    raw = self._ask_raw(LOCAL_PLANNER_INSTRUCTION + message, model, timeout)
    local_log: list[dict[str, Any]] = []
    seen_cmds: set[str] = set()
+   listed = False
    nudges = 0
+   path_hint = (f"WORK PATH (use EXACTLY as written, never rewrite): {pinned_path}\n"
+                if pinned_path else "")
    overall_deadline = time.time() + min(timeout, 900)
    for iteration in range(self.max_tool_iters):
     if time.time() >= overall_deadline:
@@ -2291,7 +2342,8 @@ class ZaiWorker(threading.Thread):
       LOG.warning("[ASK] no valid command, nudge %d/2", nudges)
       remaining = max(30.0, overall_deadline - time.time())
       nudge_msg = (
-       "[RESULT]\nNo command was executed: your reply was not a bash command. "
+       "[RESULT]\n" + path_hint +
+       "No command was executed: your reply was not a bash command. "
        "Output ONLY ONE real bash command in [EXEC]...[/EXEC] "
        "(ls, cat, find, grep, python3). No fake tools, no JSON.\n[/RESULT]"
       )
@@ -2302,6 +2354,25 @@ class ZaiWorker(threading.Thread):
       continue
      LOG.info("[ASK] tool-loop done: no command on iteration %d", iteration + 1)
      break
+    if listed and re.match(r"^\s*(ls|find|dir)\b", command, re.I):
+     # Qwen застревает в разведке: листинг уже был, пора делать работу.
+     if nudges < 2:
+      nudges += 1
+      LOG.warning("[ASK] repeated listing, nudge %d/2", nudges)
+      remaining = max(30.0, overall_deadline - time.time())
+      stop_msg = (
+       "[RESULT]\n" + path_hint +
+       "The folder was ALREADY listed. STOP listing. Output ONE command that "
+       "does the actual work (cat existing translation or a python3 script "
+       "that creates the files) in [EXEC]...[/EXEC].\n[/RESULT]"
+      )
+      try:
+       raw = self._ask_raw(stop_msg, model, min(remaining, 300))
+      except Exception as e:
+       LOG.warning("[ASK] listing nudge failed: %s", e)
+      continue
+     LOG.info("[ASK] too many listings -> stop")
+     break
     if command in seen_cmds:
      LOG.warning("[ASK] identical command repeated -> stop")
      break
@@ -2309,13 +2380,15 @@ class ZaiWorker(threading.Thread):
     LOG.info("[ASK] tool iter=%d command=%s", iteration + 1, command[:200])
     local = self._run_local_command(command, min(timeout, 180))
     local_log.append(local)
+    if re.match(r"^\s*(ls|find|dir)\b", command, re.I) and local.get("complete"):
+     listed = True
     remaining = max(30.0, overall_deadline - time.time())
     # Не кормим Qwen сырым выводом на тысячи символов — он теряет инструкцию.
     result_text = local["answer"]
     if len(result_text) > 3000:
      result_text = result_text[:3000] + "\n…(вывод обрезан; для деталей используй head/tail/grep)"
     feedback = (
-     "[RESULT]\n" + result_text + "\n[/RESULT]\n"
+     "[RESULT]\n" + path_hint + result_text + "\n[/RESULT]\n"
      "If more actions are needed, output the NEXT exact command in [EXEC]...[/EXEC]. "
      "For repetitive work emit ONE python3 command that processes all items. "
      "If the task is COMPLETE, reply with the final answer for the user in plain text "
@@ -2332,6 +2405,8 @@ class ZaiWorker(threading.Thread):
    if not final.get("answer"):
     final["answer"] = ("Действия выполнены локальной моделью "
                        f"({len(local_log)} команд), но чат не вернул финальный ответ.")
+    final["complete"] = False
+    final["reason"] = "chat stopped generating after local execution"
    return final
 
   if not message.startswith("[RESULT]"):

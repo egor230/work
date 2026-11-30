@@ -283,11 +283,55 @@ def remove_profile_keys(d, profile):  # Создаем глубокую копи
  for key in keys_to_delete:
   del d_copy[key]
  return d_copy
+def _profile_name_from_path(path):
+ # Имя для профиля, которого нет в словаре profiles (например, автоматически
+ # найденный .exe в папке игры): берём имя папки игры, а не системные папки
+ # вроде System/Bin32.
+ parts = Path(str(path)).parts
+ skip = {'system', 'bin32', 'binaries', 'bin', 'src', 'win64', 'system32',
+         'pc', 'release', 'retail'}
+ if len(parts) >= 2 and parts[-2].lower() not in skip:
+  return parts[-2]
+ if len(parts) >= 3 and parts[-3].lower() not in skip:
+  return parts[-3]
+ return Path(str(path)).stem
+
+
+def sync_paths_from_profiles(root, res):
+ # Единственный источник имён — словарь profiles (имя -> путь) в settings.json.
+ # Внутренний словарь движка paths (путь -> имя) восстанавливается в памяти,
+ # но в файл больше не пишется. Порядок берём из games_checkmark — он совпадает
+ # с порядком списка игр в окне мыши и НЕ совпадает с порядком profiles в UI.
+ if not isinstance(res, dict):
+  return res
+ pairs = root.get('profiles') if isinstance(root, dict) else None
+ by_path = {str(path): str(name) for name, path in pairs.items()} \
+           if isinstance(pairs, dict) else {}
+ check = res.get('games_checkmark')
+ order = list(check.keys()) if isinstance(check, dict) else list(by_path)
+ paths = {}
+ for raw in order:
+  path = str(raw)
+  paths[path] = by_path[path] if path in by_path else _profile_name_from_path(path)
+ res['paths'] = paths
+ return res
+
+
+def _profile_order_keys(res):
+ # Порядок профилей выводим из любого словаря, где есть пути: отдельный
+ # ключ paths больше не хранится — источник один (profiles в ReWASD).
+ for key in ('paths', 'games_checkmark', 'key_value', 'mouse_press',
+             'script_mouse', 'keyboard_script'):
+  d = res.get(key) if isinstance(res, dict) else None
+  if isinstance(d, dict) and d:
+   return list(d.keys())
+ return []
+
 def reorder_keys_in_dict(res, idx1, idx2):  # ИЗМЕНЕНО: Новая/доработанная функция (self для метода, если нужно; или статичная)
 # ИЗМЕНЕНО: Проверки на валидность
- if 'paths' not in res or not isinstance(res['paths'], dict):
+ orig_keys = _profile_order_keys(res)
+ if not orig_keys:
   return res
- orig_keys = list(res['paths'].keys())
  n = len(orig_keys)
  if not (0 <= idx1 < n and 0 <= idx2 < n and idx1 != idx2):
   return res
@@ -331,11 +375,7 @@ def profile_order_changed(old_data, new_data):
  # кнопками «Вверх/Вниз» без этой проверки не попадала в диалог сохранения.
  if not isinstance(old_data, dict) or not isinstance(new_data, dict):
   return False
- old_paths = old_data.get('paths')
- new_paths = new_data.get('paths')
- if not isinstance(old_paths, dict) or not isinstance(new_paths, dict):
-  return False
- return list(old_paths.keys()) != list(new_paths.keys())
+ return _profile_order_keys(old_data) != _profile_order_keys(new_data)
 
 def insert_profile_after(res, new_key, anchor_key):
  # Вставить новый профиль new_key в списке СРАЗУ ПОД активным anchor_key
@@ -344,12 +384,10 @@ def insert_profile_after(res, new_key, anchor_key):
  # Переставляет ключи во ВСЕХ секциях (paths, games_checkmark, key_value,
  # mouse_press, script_mouse, keyboard_script) — как reorder_keys_in_dict.
  # Если anchor_key отсутствует в paths — новый профиль остаётся в конце.
- if not isinstance(res, dict) or not isinstance(res.get('paths'), dict):
+ orig_keys = _profile_order_keys(res)
+ if not orig_keys or new_key not in orig_keys or anchor_key not in orig_keys \
+         or new_key == anchor_key:
   return res
- paths = res['paths']
- if new_key not in paths or anchor_key not in paths or new_key == anchor_key:
-  return res
- orig_keys = list(paths.keys())
  anchor_idx = orig_keys.index(anchor_key)
  new_idx = orig_keys.index(new_key)
  if new_idx < anchor_idx:  # новый уже выше якоря — двигать нечего
@@ -405,10 +443,11 @@ def ensure_additional_exe(res):
  # Гарантировать, что ключ additional_exe отражает ВСЕ пути из paths: для
  # каждого профиля — список полных путей .exe его директории (заполняется
  # только для отсутствующих ключей; сканирование при добавлении новой игры).
- if not isinstance(res, dict) or not isinstance(res.get('paths'), dict):
+ order = _profile_order_keys(res)
+ if not order:
   return res
  additional = res.setdefault('additional_exe', {})
- for profile in res['paths']:
+ for profile in order:
   if profile not in additional:
    additional[profile] = scan_profile_dir_exes(profile)
  return res
@@ -683,6 +722,24 @@ class save_dict:
      root = json.load(r, strict=False)
    except Exception:
     root = {}
+  # Дублирующий paths в файл не пишем. Изменения, сделанные в окне мыши
+  # (добавление/переименование/удаление игры), переносим в единый profiles,
+  # сохраняя порядок профилей, заданный пользователем в ReWASD.
+  engine_paths = new_data.get('paths')
+  if isinstance(engine_paths, dict) and engine_paths:
+   old_profiles = root.get('profiles')
+   old_profiles = old_profiles if isinstance(old_profiles, dict) else {}
+   merged = {}
+   for name, path in old_profiles.items():
+    path = str(path)
+    if path in engine_paths:
+     merged[str(engine_paths[path])] = path
+   for path, name in engine_paths.items():
+    path = str(path)
+    if path not in merged.values():
+     merged[str(name)] = path
+   root['profiles'] = merged
+  new_data.pop('paths', None)
   root["mouse_data"] = new_data
   json_string = json.dumps(root, ensure_ascii=False, indent=2)
   with open(self.data, "w", encoding="UTF-8") as w:
@@ -2258,12 +2315,12 @@ def is_profile_process_running(profile_path):
 def default_profile_path(store, enabled_profiles):
  """Return a valid fallback profile; prefer the explicitly named default."""
  settings = store.return_jnson()
- paths = settings.get('paths', {})
  enabled = set(enabled_profiles)
- for path, name in paths.items():
-  if path in enabled and (name == 'По умолчанию' or path == 'C:/Windows/explorer.exe'):
+ order = _profile_order_keys(settings)
+ for path in order:
+  if path in enabled and path == 'C:/Windows/explorer.exe':
    return path
- return next((path for path in paths if path in enabled), '')
+ return next((path for path in order if path in enabled), '')
 
 
 def fallback_profile_path(store, enabled_profiles):
@@ -5938,6 +5995,7 @@ class MouseSettingApp(QMainWindow, MouseSettingAppMethods):
     res = scripts_to_text(res)  # убрать отступы продолжения строк из скриптов (нормализация)
     res = ensure_additional_exe(res)  # дозаполнить ключ additional_exe (все .exe директорий путей)
     res = ensure_mouse_id_name(res)  # дозаполнить ключ id_name (стабильное имя мыши — выдерживает перенумерацию xinput-id)
+    res = sync_paths_from_profiles(root, res)  # paths восстанавливается из profiles, в файле его нет
     dict_save.save_old_data(res)
    dict_save.save_jnson(res)
   else:

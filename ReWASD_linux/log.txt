@@ -2572,3 +2572,42 @@
 [2026-11-30 05:56:37] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
 [2026-11-30 05:56:38] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
 [2026-11-30 05:56:38] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 06:02:22] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 06:03:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 06:03:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 06:14:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 06:14:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 07:43:45] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 08:29:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:29:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:29:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:29:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:32:12] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-11-30 08:32:59] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:33:01] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:44:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:44:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:44:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:44:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:44:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:44:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:46:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:46:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:46:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:46:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:46:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 08:46:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:31] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:31] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-11-30 09:11:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-

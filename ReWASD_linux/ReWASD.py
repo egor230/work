@@ -63,7 +63,7 @@ from appearance import (
 from library import (LIST_MOUSE_BUTTONS, Worker, GAMEPAD_EC, MouseSettingApp,
                      dict_save, add_text_pytq5, defaut_list_mouse_buttons,
                      cleanup_empty_script_entries, scripts_to_text,
-                     check_current_active_window)
+                     check_current_active_window, sync_paths_from_profiles)
 
 SETTINGS_FILE = HERE / "settings.json"
 LOCK_FILE = Path("/tmp/rewasd_linux_single_instance.lock")
@@ -1095,21 +1095,31 @@ class RewasdApp(QMainWindow):
 
     # ---------- данные ----------
     def load_mouse_profiles(self):
-        """Текущие профили и привязки кнопок из программы мыши пользователя.
-        Имена профилей — это ЗНАЧЕНИЯ ключа 'paths' из JSON (как в вашей программе)."""
+        """Профили и привязки: имена и пути берём из единого словаря profiles."""
         try:
             root = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"), strict=False)
             data = root.get("mouse_data", {})
-            profiles = [p for p, on in data.get("games_checkmark", {}).items() if on]
+            pairs = root.get("profiles", {})
+            if isinstance(pairs, dict):
+                path_to_name = {str(path): str(name)
+                                for name, path in pairs.items()}
+            else:  # старый формат двух массивов
+                names = list(root.get("profiles", []) or [])
+                paths = list(root.get("profile_paths", []) or [])
+                path_to_name = {
+                    str(paths[i] if i < len(paths) else ""): str(names[i])
+                    for i in range(len(names))}
+            profiles = [p for p in path_to_name
+                        if data.get("games_checkmark", {}).get(p, False)]
             if not profiles:
-                profiles = list(data.get("games_checkmark", {}).keys())
+                profiles = list(path_to_name.keys())
             current = data.get("current_app", "")
             bindings = {}
             vals = data.get("key_value", {}).get(current, [])
             for i, btn in enumerate(MOUSE_BUTTONS[:7]):
                 if i < len(vals):
-                    bindings[btn] = str(vals[i])  # включая пустые значения « » из JSON по умолчанию
-            return profiles, current, bindings, data.get("paths", {})
+                    bindings[btn] = str(vals[i])
+            return profiles, current, bindings, path_to_name
         except Exception:
             return [], "", {}, {}
 
@@ -1138,10 +1148,10 @@ class RewasdApp(QMainWindow):
         gp_names = list(gp_profiles.keys()) or ["Default"]
         gp_current = gp_last if gp_last in gp_profiles else gp_names[0]
         default = {
-            "profiles": [self.profile_display(p, mouse_paths) for p in mouse_profiles] or
+            "profiles": [mouse_paths.get(p, Path(str(p)).name)
+                         for p in mouse_profiles] or
                         ["По умолчанию", "Empty Profile (2)", "Empty Profile (3)"],
-            "profile_paths": mouse_profiles,
-            "current_profile": max(0, mouse_profiles.index(mouse_current)) if mouse_current in mouse_profiles else 0,
+                        "current_profile": max(0, mouse_profiles.index(mouse_current)) if mouse_current in mouse_profiles else 0,
             # геймпад: profiles by NAME (отдельный JSON)
             "gamepad_profile_names": gp_names,
             "gamepad_profiles": gp_profiles,
@@ -1186,6 +1196,8 @@ class RewasdApp(QMainWindow):
         # Настройки мыши по профилям (чувствительность, ускорение, клики, Y).
         md = default.setdefault("mouse_data", {})
         md.setdefault("mouse_tuning", {})
+        # Имена/пути профилей хранятся в одном словаре profiles — дубль не нужен.
+        md.pop("paths", None)
         # Миграция старых глобальных hold/repeat в массивы конкретной игры.
         game = md.get("current_app", "")
         for dest, src, fallback in (("mouse_press", "mouse_hold", False),
@@ -1218,14 +1230,22 @@ class RewasdApp(QMainWindow):
             gp["last_profile"] = cur
         # «По умолчанию» — обязательный первый профиль; восстанавливаем его,
         # если он пропал из-за старого сохранённого списка.
-        profiles = default.get("profiles", [])
+        # Единый словарь «имя профиля → путь игры». Старые два списка
+        # автоматически объединяются, ключ profile_paths удаляется.
+        profiles = default.get("profiles", {})
+        if not isinstance(profiles, dict):
+            names = list(profiles or [])
+            paths = list(default.get("profile_paths", []) or [])
+            profiles = {name: (paths[i] if i < len(paths) else "")
+                        for i, name in enumerate(names)}
+            default["profiles"] = profiles
+        default.pop("profile_paths", None)
         if "По умолчанию" not in profiles:
-            profiles.insert(0, "По умолчанию")
-            paths = default.get("profile_paths", [])
-            if paths:
-                paths.insert(0, "C:/Windows/explorer.exe")
+            ordered = {"По умолчанию": "C:/Windows/explorer.exe"}
+            ordered.update(profiles)
+            default["profiles"] = ordered
             default["current_profile"] = min(
-                int(default.get("current_profile", 0)) + 1, len(profiles) - 1)
+                int(default.get("current_profile", 0)) + 1, len(ordered) - 1)
         return default
 
     def save_settings(self):
@@ -1251,6 +1271,8 @@ class RewasdApp(QMainWindow):
                 # записать мышиный движок из своего окна.
                 if self.data.get(key) == loaded.get(key) and key in disk:
                     merged[key] = disk[key]
+            if isinstance(merged.get("mouse_data"), dict):
+                merged["mouse_data"].pop("paths", None)
             SETTINGS_FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
             # НЕ обновляем _loaded_nested: это «точка отсчёта» загрузки. Если
             # обновлять здесь, вторая сохранённая правка затрёт внешний файл.
@@ -1427,7 +1449,7 @@ class RewasdApp(QMainWindow):
         lw.addWidget(pl)
 
         self.ms_profile = QComboBox()
-        self.ms_profile.addItems(self.data["profiles"])
+        self.ms_profile.addItems(self.profile_names())
         self.ms_profile.currentIndexChanged.connect(self.on_profile_combo)
         self.ms_profile.installEventFilter(self)
 
@@ -1442,9 +1464,9 @@ class RewasdApp(QMainWindow):
 
         # Список всех профилей с перемещением вверх/вниз
         self.profile_list = QListWidget()
-        self.profile_list.addItems(self.data["profiles"])
+        self.profile_list.addItems(self.profile_names())
         self.profile_list.setCurrentRow(min(self.data.get("current_profile", 0),
-                                            len(self.data["profiles"]) - 1))
+                                            len(self.profile_names()) - 1))
         self.profile_list.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self.profile_list.setDefaultDropAction(Qt.DropAction.MoveAction)
         self.profile_list.currentRowChanged.connect(self.on_profile_list_row)
@@ -2488,7 +2510,7 @@ class RewasdApp(QMainWindow):
         folder = HERE / "Screenshot_from_games"
         try:
             folder.mkdir(exist_ok=True)
-            profiles = self.data.get("profiles", [])
+            profiles = self.profile_names()
             row = self.data.get("current_profile", 0)
             profile = profiles[row] if 0 <= row < len(profiles) else "profile"
             safe = "".join(c if (c.isalnum() or c in "-_") else "_"
@@ -2647,7 +2669,7 @@ class RewasdApp(QMainWindow):
                         del scripts[key]
             res = cleanup_empty_script_entries(res)
             scripts_to_text(res)
-            dict_save.save_jnson(res)
+            dict_save.save_jnson(self._engine_jnson(res))
             # Сначала записываем правку в settings.json, и только потом
             # синхронизируем движок — иначе он перечитал бы старый файл.
             self.data["mouse_data"] = res
@@ -2710,6 +2732,8 @@ class RewasdApp(QMainWindow):
         for key in ("mouse_data", "gamepad_data", "macro_data", "voice_data"):
             if key in root:
                 merged[key] = root[key]
+        if isinstance(merged.get("mouse_data"), dict):
+            merged["mouse_data"].pop("paths", None)
         SETTINGS_FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=2),
                                  encoding="utf-8")
         self.data = merged
@@ -3194,6 +3218,18 @@ class RewasdApp(QMainWindow):
                 and self.btn_edit_zones.isChecked():
             self.btn_edit_zones.setChecked(False)
 
+    def _engine_jnson(self, source):
+        """Восстановить внутренний paths движка из единого словаря profiles.
+
+        Движок хранит путь -> имя в памяти, но в settings.json этого дубля нет.
+        Любая передача mouse_data в движок должна проходить через helper,
+        иначе окно мыши падает с KeyError: 'paths'.
+        """
+        if isinstance(source, dict) and "paths" not in source:
+            source = copy.deepcopy(source)
+            sync_paths_from_profiles(self.data, source)
+        return source
+
     def sync_engine_settings(self, restart=True, source=None, force=None):
         """Передать движку актуальные данные и перезапустить его рантайм.
 
@@ -3204,7 +3240,7 @@ class RewasdApp(QMainWindow):
             if source is None:
                 root = self._read_all_settings()
                 source = root.get("mouse_data", {})
-            dict_save.save_jnson(source)         # память движка, а не только файл
+            dict_save.save_jnson(self._engine_jnson(source))  # память движка, а не только файл
             dict_save.set_cur_app(source.get("current_app", ""))
             if restart and self.mouse_engine is not None:
                 md = source if isinstance(source, dict) else {}
@@ -3225,9 +3261,20 @@ class RewasdApp(QMainWindow):
         except Exception:
             pass
 
+    def profile_names(self):
+        """Имена профилей в порядке списка (единый словарь name -> path)."""
+        profiles = self.data.get("profiles", {})
+        if isinstance(profiles, dict):
+            return list(profiles.keys())
+        return list(profiles or [])
+
     def _profile_path(self, row):
         """Путь игры, соответствующий профилю с этим номером."""
-        paths = self.data.get("profile_paths", [])
+        profiles = self.data.get("profiles", {})
+        if isinstance(profiles, dict):
+            paths = list(profiles.values())
+        else:
+            paths = self.data.get("profile_paths", []) or []
         if 0 <= row < len(paths):
             return str(paths[row])
         mouse = self.data.get("mouse_data", {})
@@ -3235,6 +3282,56 @@ class RewasdApp(QMainWindow):
         if 0 <= row < len(keys):
             return keys[row]
         return ""
+
+    def _profile_name_at(self, row):
+        names = self.profile_names()
+        return names[row] if 0 <= row < len(names) else ""
+
+    def _set_profile_name(self, row, name):
+        """Переименовать профиль, сохраняя порядок и путь."""
+        profiles = self.data.get("profiles", {})
+        if isinstance(profiles, dict):
+            items = list(profiles.items())
+            if 0 <= row < len(items):
+                items[row] = (name, items[row][1])
+                self.data["profiles"] = dict(items)
+        elif isinstance(profiles, list) and 0 <= row < len(profiles):
+            profiles[row] = name
+
+    def _reorder_profiles(self, names):
+        """Переставить профили по списку имён, пути переносятся вместе."""
+        profiles = self.data.get("profiles", {})
+        if isinstance(profiles, dict):
+            pairs = {n: profiles.get(n, "") for n in names}
+            self.data["profiles"] = pairs
+        elif isinstance(profiles, list):
+            paths = self.data.get("profile_paths", []) or []
+            old = list(profiles)
+            self.data["profiles"] = names
+            if len(paths) == len(old):
+                self.data["profile_paths"] = [
+                    paths[old.index(n)] if n in old else "" for n in names]
+
+    def _add_profile_entry(self, name):
+        profiles = self.data.get("profiles", {})
+        if isinstance(profiles, dict):
+            profiles[name] = ""
+        elif isinstance(profiles, list):
+            profiles.append(name)
+            self.data.setdefault("profile_paths", []).append("")
+
+    def _del_profile_entry(self, row):
+        profiles = self.data.get("profiles", {})
+        if isinstance(profiles, dict):
+            keys = list(profiles.keys())
+            if 0 <= row < len(keys):
+                keys.pop(row)
+                self.data["profiles"] = {k: profiles[k] for k in keys}
+        elif isinstance(profiles, list) and 0 <= row < len(profiles):
+            profiles.pop(row)
+            paths = self.data.get("profile_paths", [])
+            if row < len(paths):
+                paths.pop(row)
 
     @staticmethod
     def _mouse_mode_index(btn):
@@ -3284,7 +3381,7 @@ class RewasdApp(QMainWindow):
 
     def apply_mouse_profile(self, row):
         """Загрузить привязки/режимы/скрипты выбранного профиля из JSON мыши."""
-        if not (0 <= row < len(self.data.get("profiles", []))):
+        if not (0 <= row < len(self.profile_names())):
             return
         path = self._profile_path(row)
         root = self._read_all_settings()
@@ -3309,18 +3406,18 @@ class RewasdApp(QMainWindow):
         self.refresh_macro_table()
 
     def on_profile(self, row):
-        if 0 <= row < len(self.data["profiles"]):
+        if 0 <= row < len(self.profile_names()):
             self.data["current_profile"] = row
             self.sync_profile_combos(row)
             self.apply_mouse_profile(row)
 
     def on_profile_combo(self, row):
-        if 0 <= row < len(self.data["profiles"]):
+        if 0 <= row < len(self.profile_names()):
             self.data["current_profile"] = row
             self._force_ui_until = time_module.monotonic() + 5  # ручной выбор
             self.sync_profile_combos(row)
             self.apply_mouse_profile(row)
-            self.status("Профиль мыши: " + self.data["profiles"][row])
+            self.status("Профиль мыши: " + self._profile_name_at(row))
             self.sync_mouse_modes_ui()
             self._sync_tune_profile()
             self.load_mouse_tuning()
@@ -3330,14 +3427,14 @@ class RewasdApp(QMainWindow):
     def rename_profile(self, item):
         """Двойной клик по профилю — окно с полем ввода нового имени."""
         row = self.profile_list.row(item)
-        if not (0 <= row < len(self.data.get("profiles", []))):
+        if not (0 <= row < len(self.profile_names())):
             return
-        old = self.data["profiles"][row]
+        old = self._profile_name_at(row)
         name, ok = QInputDialog.getText(
             self, "Переименовать профиль", "Имя профиля:", text=old)
         if ok and name.strip() and name.strip() != old:
             name = name.strip()
-            self.data["profiles"][row] = name
+            self._set_profile_name(row, name)
             item.setText(name)
             self.refresh_profile_combos()
             self.save_settings()
@@ -3346,7 +3443,7 @@ class RewasdApp(QMainWindow):
     def rename_current_profile(self):
         """Двойной клик по выпадающему списку профиля — переименование."""
         row = self.ms_profile.currentIndex()
-        profiles = self.data.get("profiles", [])
+        profiles = self.profile_names()
         if not (0 <= row < len(profiles)):
             return
         old = profiles[row]
@@ -3354,7 +3451,7 @@ class RewasdApp(QMainWindow):
             self, "Переименовать профиль", "Имя профиля:", text=old)
         if ok and name.strip() and name.strip() != old:
             name = name.strip()
-            profiles[row] = name
+            self._set_profile_name(row, name)
             if 0 <= row < self.profile_list.count():
                 self.profile_list.item(row).setText(name)
             self.refresh_profile_combos()
@@ -3379,12 +3476,12 @@ class RewasdApp(QMainWindow):
             self.show_normal()
 
     def on_profile_list_row(self, row):
-        if 0 <= row < len(self.data["profiles"]):
+        if 0 <= row < len(self.profile_names()):
             self.data["current_profile"] = row
             self._force_ui_until = time_module.monotonic() + 5  # ручной выбор
             self.sync_profile_combos(row)
             self.apply_mouse_profile(row)
-            self.status("Профиль: " + self.data["profiles"][row])
+            self.status("Профиль: " + self._profile_name_at(row))
             self.sync_mouse_modes_ui()
             self._sync_tune_profile()
             self.load_mouse_tuning()
@@ -3419,15 +3516,9 @@ class RewasdApp(QMainWindow):
         """Порядок профилей изменён перетаскиванием — запомнить и сохранить."""
         names = [self.profile_list.item(i).text()
                  for i in range(self.profile_list.count())]
-        if names == self.data.get("profiles"):
+        if names == self.profile_names():
             return
-        old = self.data.get("profiles", [])
-        self.data["profiles"] = names
-        paths = self.data.get("profile_paths", [])
-        if len(paths) == len(old):
-            self.data["profile_paths"] = [
-                paths[old.index(n)] if n in old else p for n, p in zip(names, paths)
-            ]
+        self._reorder_profiles(names)
         row = self.profile_list.currentRow()
         self.data["current_profile"] = max(0, row)
         self.refresh_profile_combos()
@@ -3702,14 +3793,14 @@ class RewasdApp(QMainWindow):
         if combo is not None:
             combo.blockSignals(True)
             combo.clear()
-            combo.addItems(self.data["profiles"])
-            combo.setCurrentIndex(min(self.data.get("current_profile", 0), len(self.data["profiles"]) - 1))
+            combo.addItems(self.profile_names())
+            combo.setCurrentIndex(min(self.data.get("current_profile", 0), len(self.profile_names()) - 1))
             combo.blockSignals(False)
 
     def add_profile(self):
-        name = f"Empty Profile ({len(self.data['profiles']) + 1})"
-        self.data["profiles"].append(name)
-        self.data["current_profile"] = len(self.data["profiles"]) - 1
+        name = f"Empty Profile ({len(self.profile_names()) + 1})"
+        self._add_profile_entry(name)
+        self.data["current_profile"] = len(self.profile_names()) - 1
         self.profile_list.addItem(name)
         self.profile_list.setCurrentRow(self.data["current_profile"])
         self.refresh_profile_combos()
@@ -3717,10 +3808,8 @@ class RewasdApp(QMainWindow):
 
     def del_profile(self):
         row = self.data.get("current_profile", 0)
-        if len(self.data["profiles"]) > 1:
-            self.data["profiles"].pop(row)
-            if "profile_paths" in self.data and row < len(self.data["profile_paths"]):
-                self.data["profile_paths"].pop(row)
+        if len(self.profile_names()) > 1:
+            self._del_profile_entry(row)
             self.profile_list.takeItem(row)
             self.data["current_profile"] = max(0, row - 1)
             self.profile_list.setCurrentRow(self.data["current_profile"])
