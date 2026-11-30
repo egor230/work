@@ -276,8 +276,8 @@
     "last_pfofile": "vosk",
     "start_startup": true,
     "split_sizes": [
-      836,
-      263
+      1256,
+      395
     ]
   },
   "macro_column_widths": [

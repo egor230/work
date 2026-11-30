@@ -967,8 +967,10 @@ class VoiceControlThread(QThread):
         import sounddevice as sd
         from ctc_sber_gegaam_without_cuda import load_model
         cache_dir = str(VOICE_PROJECT_DIR.parent / "work" / "cache" / "gigaam")
-        self.status_sig.emit("Загрузка модели GigaAM…")
-        model = load_model("ctc", cache_dir)
+        self.status_sig.emit("Загрузка модели GigaAM v1_ctc…")
+        # v1_ctc (md5 f027f199e590a391d015aeede2e66174) быстрее, чем v3_ctc,
+        # который раньше подставлялся коротким именем "ctc".
+        model = load_model("v1_ctc", cache_dir)
         if model is None:
             raise RuntimeError("не удалось загрузить модель GigaAM")
         self.ready_sig.emit()   # можно включить кнопку «Стоп»
@@ -2266,6 +2268,10 @@ class RewasdApp(QMainWindow):
         btns.addStretch()
         lay.addLayout(btns)
 
+        self.voice_recognized_lbl = QLabel("Распознано: —")
+        self.voice_recognized_lbl.setObjectName("gold")
+        self.voice_recognized_lbl.setWordWrap(True)
+        lay.addWidget(self.voice_recognized_lbl)
         self.voice_status = QLabel("Голосовой движок остановлен")
         self.voice_status.setObjectName("muted")
         self.voice_status.setWordWrap(True)
@@ -2433,8 +2439,12 @@ class RewasdApp(QMainWindow):
         self.voice_start_btn.setText("▶ Старт")
 
     def _voice_status(self, msg):
-        self.voice_status.setText(str(msg))
-        self.status(str(msg))
+        msg = str(msg)
+        if msg.startswith("Распознано:"):
+            # Показываем, как движок понял фразу, прямо на вкладке.
+            self.voice_recognized_lbl.setText(msg)
+        self.voice_status.setText(msg)
+        self.status(msg)
 
     def stop_voice(self):
         thread = getattr(self, "voice_thread", None)

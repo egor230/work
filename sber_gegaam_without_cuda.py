@@ -78,6 +78,7 @@ class SpecScaler(nn.Module):
 	"""Логарифмическое масштабирование спектрограммы для стабильности вычислений"""
 
 	def forward(self, x: Tensor) -> Tensor:
+		"""Логарифм нормированной энергии спектра (log-мел)."""
 		return torch.log(torch.clamp(x, min=1e-9, max=1e9))
 
 
@@ -85,6 +86,7 @@ class FeatureExtractor(nn.Module):
 	"""Извлечение Mel-спектрограммы из аудио"""
 
 	def __init__(self, sample_rate: int, features: int, hop_length=None, win_length=None, n_fft=None, center=None, **kwargs):
+		"""Создание извлекателя акустических признаков."""
 		super().__init__()
 		self.hop_length = hop_length if hop_length is not None else kwargs.get("hop_length", sample_rate // 100)
 		self.win_length = win_length if win_length is not None else kwargs.get("win_length", sample_rate // 40)
@@ -116,6 +118,7 @@ class FeatureExtractor(nn.Module):
 			return torch.div(input_lengths - self.win_length, self.hop_length, rounding_mode="floor").add(1).long()
 
 	def forward(self, input_signal: Tensor, length: Tensor) -> Tuple[Tensor, Tensor]:
+		"""Аудио → признаки + их длины."""
 		return self.featurizer(input_signal), self.out_len(length)
 
 
@@ -123,12 +126,14 @@ class CTCHead(nn.Module):
 	"""Голова CTC для распознавания речи"""
 
 	def __init__(self, feat_in: int, num_classes: int):
+		"""Линейный слой CTC: признаки → logits символов."""
 		super().__init__()
 		self.decoder_layers = torch.nn.Sequential(
 			torch.nn.Conv1d(feat_in, num_classes, kernel_size=1)
 		)
 
 	def forward(self, encoder_output: Tensor) -> Tensor:
+		"""Признаки энкодера → log-вероятности символов."""
 		return torch.nn.functional.log_softmax(
 			self.decoder_layers(encoder_output).transpose(1, 2),
 			dim=-1
@@ -139,6 +144,7 @@ class RNNTJoint(nn.Module):
 	"""Joint сеть для RNN-T архитектуры"""
 
 	def __init__(self, enc_hidden: int, pred_hidden: int, joint_hidden: int, num_classes: int):
+		"""Joint-сеть RNN-T: объединение аудио и истории токенов."""
 		super().__init__()
 		self.enc_hidden = enc_hidden
 		self.pred_hidden = pred_hidden
@@ -156,6 +162,7 @@ class RNNTJoint(nn.Module):
 		return torch.log_softmax(self.joint_net(enc + pred), dim=-1)
 
 	def forward(self, enc: Tensor, dec: Tensor) -> Tensor:
+		"""Признаки энкодера + декодера → logits."""
 		return self.joint(enc.transpose(1, 2), dec.transpose(1, 2))
 
 
@@ -163,6 +170,7 @@ class RNNTDecoder(nn.Module):
 	"""Декодер для RNN-T архитектуры"""
 
 	def __init__(self, pred_hidden: int, pred_rnn_layers: int, num_classes: int):
+		"""LSTM-предсказатель следующего токена."""
 		super().__init__()
 		self.blank_id = num_classes - 1
 		self.pred_hidden = pred_hidden
@@ -179,6 +187,7 @@ class RNNTDecoder(nn.Module):
 		return g.transpose(0, 1), hid
 
 	def forward(self, x: Tensor, h: Tensor, c: Tensor) -> Tuple[Tensor, Tensor, Tensor]:
+		"""Прямой проход LSTM по истории токенов."""
 		emb = self.embed(x)
 		g, (h, c) = self.lstm(emb.transpose(0, 1), (h, c))
 		return g.transpose(0, 1), h, c
@@ -188,6 +197,7 @@ class RNNTHead(nn.Module):
 	"""Объединяет декодер и joint сеть RNN-T"""
 
 	def __init__(self, decoder: Dict[str, int], joint: Dict[str, int]):
+		"""Голова RNN-T: декодер + joint в одном модуле."""
 		super().__init__()
 		self.decoder = RNNTDecoder(**decoder)
 		self.joint = RNNTJoint(**joint)
@@ -197,6 +207,7 @@ class Tokenizer:
 	"""Токенизатор для преобразования текста в ID и обратно"""
 
 	def __init__(self, vocab: List[str], model_path: Optional[str] = None):
+		"""Символьный токенизатор (CTC) или SentencePiece (BPE)."""
 		self.charwise = model_path is None
 		if self.charwise:
 			self.vocab = vocab
@@ -205,11 +216,13 @@ class Tokenizer:
 			self.model.load(model_path)
 
 	def decode(self, tokens: List[int]) -> str:
+		"""ID токенов → текст."""
 		if self.charwise:
 			return "".join(self.vocab[tok] for tok in tokens)
 		return self.model.decode(tokens)
 
 	def __len__(self):
+		"""Размер словаря (blank добавляется снаружи)."""
 		return len(self.vocab) if self.charwise else len(self.model)
 
 
@@ -217,11 +230,13 @@ class CTCGreedyDecoding:
 	"""Жадное декодирование для CTC моделей"""
 
 	def __init__(self, vocabulary: List[str], model_path: Optional[str] = None):
+		"""Жадный CTC-декодер со словарём."""
 		self.tokenizer = Tokenizer(vocabulary, model_path)
 		self.blank_id = len(self.tokenizer)
 
 	@torch.inference_mode()
 	def decode(self, head: CTCHead, encoded: Tensor, lengths: Tensor) -> List[str]:
+		"""CTC: argmax, удалить blank и повторы → текст."""
 		log_probs = head(encoder_output=encoded)
 		b, _, c = log_probs.shape
 
@@ -243,11 +258,13 @@ class RNNTGreedyDecoding:
 	"""Жадное декодирование для RNN-T моделей"""
 
 	def __init__(self, vocabulary: List[str], model_path: Optional[str] = None, max_symbols_per_step: int = 30):
+		"""Жадный RNN-T-декодер с лимитом символов на кадр."""
 		self.tokenizer = Tokenizer(vocabulary, model_path)
 		self.blank_id = len(self.tokenizer)
 		self.max_symbols = 50
 
 	def _greedy_decode(self, head: RNNTHead, x: Tensor, seqlen: Tensor) -> str:
+		"""Пошаговая выдача токенов, пока не blank и не порог 0.4."""
 		hyp: List[int] = []
 		dec_state: Optional[Tensor] = None
 		last_label: Optional[Tensor] = None
@@ -275,6 +292,7 @@ class RNNTGreedyDecoding:
 
 	@torch.inference_mode()
 	def decode(self, head: RNNTHead, encoded: Tensor, enc_len: Tensor) -> List[str]:
+		"""Прогон жадного RNN-T по каждому примеру батча."""
 		b = encoded.shape[0]
 		pred_texts = []
 		encoded = encoded.transpose(1, 2)
@@ -291,6 +309,7 @@ class StridingSubsampling(nn.Module):
 
 	def __init__(self, subsampling: str, kernel_size: int, subsampling_factor: int,
 	             feat_in: int, feat_out: int, conv_channels: int):
+		"""Свёрточное понижение частоты кадров."""
 		super().__init__()
 		self.subsampling_type = subsampling
 		assert self.subsampling_type in ["conv1d", "conv2d"]
@@ -330,6 +349,7 @@ class StridingSubsampling(nn.Module):
 		return lengths.to(dtype=torch.int)
 
 	def forward(self, x: Tensor, lengths: Tensor) -> Tuple[Tensor, Tensor]:
+		"""Признаки → более короткая последовательность + длины."""
 		if self.subsampling_type == "conv2d":
 			x = self.conv(x.unsqueeze(1))
 			b, _, t, _ = x.size()
@@ -344,6 +364,7 @@ class MultiHeadAttention(nn.Module, ABC):
 	"""Базовый класс для механизма внимания"""
 
 	def __init__(self, n_head: int, n_feat: int):
+		"""Базовый multi-head attention без позиций."""
 		super().__init__()
 		assert n_feat % n_head == 0
 		self.d_k = n_feat // n_head
@@ -355,6 +376,7 @@ class MultiHeadAttention(nn.Module, ABC):
 		self.linear_out = nn.Linear(n_feat, n_feat)
 
 	def forward_qkv(self, query: Tensor, key: Tensor, value: Tensor) -> Tuple[Tensor, Tensor, Tensor]:
+		"""Проекции Q/K/V и разбиение по головам."""
 		b = query.size(0)
 		q = self.linear_q(query).view(b, -1, self.h, self.d_k)
 		k = self.linear_k(key).view(b, -1, self.h, self.d_k)
@@ -363,6 +385,7 @@ class MultiHeadAttention(nn.Module, ABC):
 		return q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2)
 
 	def forward_attention(self, value: Tensor, scores: Tensor, mask: Optional[Tensor]) -> Tensor:
+		"""Softmax по scores и взвешенная сумма V."""
 		b = value.size(0)
 
 		if mask is not None:
@@ -382,6 +405,7 @@ class RelPositionMultiHeadAttention(MultiHeadAttention):
 	"""Attention с относительными позиционными эмбеддингами"""
 
 	def __init__(self, n_head: int, n_feat: int):
+		"""Attention с относительными позициями (Conformer)."""
 		super().__init__(n_head, n_feat)
 		self.linear_pos = nn.Linear(n_feat, n_feat, bias=False)
 		self.pos_bias_u = nn.Parameter(torch.FloatTensor(self.h, self.d_k))
@@ -395,6 +419,7 @@ class RelPositionMultiHeadAttention(MultiHeadAttention):
 		return x[:, :, 1:].view(b, h, qlen, pos_len)
 
 	def forward(self, query: Tensor, key: Tensor, value: Tensor, pos_emb: Tensor, mask: Optional[Tensor] = None) -> Tensor:
+		"""Q/K/V с относительными позиционными векторами."""
 		q, k, v = self.forward_qkv(query, key, value)
 		q = q.transpose(1, 2)
 
@@ -417,6 +442,7 @@ class RotaryPositionMultiHeadAttention(MultiHeadAttention):
 	"""Attention с rotary позиционными эмбеддингами"""
 
 	def forward(self, query: Tensor, key: Tensor, value: Tensor, pos_emb: List[Tensor], mask: Optional[Tensor] = None) -> Tensor:
+		"""Attention с поворотом Q/K через RoPE."""
 		b, t, _ = value.size()
 
 		query = query.transpose(0, 1).view(t, b, self.h, self.d_k)
@@ -441,12 +467,14 @@ class PositionalEncoding(nn.Module, ABC):
 	"""Абстрактный класс для позиционного кодирования"""
 
 	def __init__(self, dim: int, base: int):
+		"""Базовый генератор позиционных таблиц."""
 		super().__init__()
 		self.dim = dim
 		self.base = base
 
 	@abstractmethod
 	def create_pe(self, length: int, device: torch.device) -> Optional[Tensor]:
+		"""Заглушка: таблица строится в extend_pe."""
 		pass
 
 	def extend_pe(self, length: int, device: torch.device):
@@ -464,6 +492,7 @@ class RelPositionalEmbedding(PositionalEncoding):
 	"""Относительные позиционные эмбеддинги"""
 
 	def create_pe(self, length: int, device: torch.device) -> Optional[Tensor]:
+		"""Таблица относительных позиций длиной 2L-1."""
 		if hasattr(self, "pe") and self.pe.shape[1] >= 2 * length - 1:
 			return None
 
@@ -478,6 +507,7 @@ class RelPositionalEmbedding(PositionalEncoding):
 		return pe.unsqueeze(0)
 
 	def forward(self, x: torch.Tensor) -> Tuple[Tensor, Tensor]:
+		"""Нарезка таблицы под длину входа."""
 		input_len = x.size(1)
 		center_pos = self.pe.size(1) // 2 + 1
 		start_pos = center_pos - input_len
@@ -490,6 +520,7 @@ class RotaryPositionalEmbedding(PositionalEncoding):
 	"""Rotary позиционные эмбеддинги"""
 
 	def create_pe(self, length: int, device: torch.device) -> Optional[Tensor]:
+		"""Таблица cos/sin для RoPE."""
 		if hasattr(self, "pe") and self.pe.size(0) >= 2 * length:
 			return None
 
@@ -503,6 +534,7 @@ class RotaryPositionalEmbedding(PositionalEncoding):
 		return torch.cat([emb.cos()[:, None, None, :], emb.sin()[:, None, None, :]])
 
 	def forward(self, x: torch.Tensor) -> Tuple[Tensor, List[Tensor]]:
+		"""cos/sin под текущую длину последовательности."""
 		cos_emb = self.pe[0: x.shape[1]]
 		half_pe = self.pe.shape[0] // 2
 		sin_emb = self.pe[half_pe: half_pe + x.shape[1]]
@@ -513,6 +545,7 @@ class ConformerConvolution(nn.Module):
 	"""Сверточный модуль Conformer"""
 
 	def __init__(self, d_model: int, kernel_size: int, norm_type: str):
+		"""Depthwise-свёртка Conformer (pointwise → conv → norm)."""
 		super().__init__()
 		assert (kernel_size - 1) % 2 == 0
 		assert norm_type in ["batch_norm", "layer_norm"]
@@ -526,6 +559,7 @@ class ConformerConvolution(nn.Module):
 		self.pointwise_conv2 = nn.Conv1d(d_model, d_model, kernel_size=1)
 
 	def forward(self, x: Tensor, pad_mask: Optional[Tensor] = None) -> Tensor:
+		"""Свёртка с учётом маски паддинга."""
 		x = x.transpose(1, 2)
 		x = self.pointwise_conv1(x)
 		x = nn.functional.glu(x, dim=1)
@@ -549,12 +583,14 @@ class ConformerFeedForward(nn.Module):
 	"""FeedForward слой Conformer"""
 
 	def __init__(self, d_model: int, d_ff: int, use_bias=True):
+		"""Двухслойная FFN (d_model → d_ff → d_model)."""
 		super().__init__()
 		self.linear1 = nn.Linear(d_model, d_ff, bias=use_bias)
 		self.activation = nn.SiLU()
 		self.linear2 = nn.Linear(d_ff, d_model, bias=use_bias)
 
 	def forward(self, x: Tensor) -> Tensor:
+		"""Прямой проход FFN."""
 		return self.linear2(self.activation(self.linear1(x)))
 
 
@@ -564,6 +600,7 @@ class ConformerLayer(nn.Module):
 	def __init__(self, d_model: int, d_ff: int, self_attention_model: str,
 	             n_heads: int = 16, conv_norm_type: str = "batch_norm",
 	             conv_kernel_size: int = 31):
+		"""Слой Conformer: FFN → attention → conv → FFN."""
 		super().__init__()
 		self.fc_factor = 0.5
 
@@ -586,6 +623,7 @@ class ConformerLayer(nn.Module):
 
 	def forward(self, x: Tensor, pos_emb: Union[Tensor, List[Tensor]],
 	            att_mask: Optional[Tensor] = None, pad_mask: Optional[Tensor] = None) -> Tensor:
+		"""Один блок Conformer с residual-соединениями."""
 		residual = x
 
 		x = self.norm_feed_forward1(x)
@@ -615,6 +653,7 @@ class ConformerEncoder(nn.Module):
 	             self_attention_model: str = "rotary", n_heads: int = 16,
 	             pos_emb_max_len: int = 5000, conv_kernel_size: int = 31,
 	             subsampling=None, subs_kernel_size=None, conv_norm_type=None, **kwargs):
+		"""Энкодер Conformer: слои + позиции + subsampling."""
 		super().__init__()
 		self.feat_in = feat_in
 		assert self_attention_model in ["rotary", "rel_pos"], f"Not supported attn = {self_attention_model}"
@@ -642,6 +681,7 @@ class ConformerEncoder(nn.Module):
 			self.layers.append(layer)
 
 	def forward(self, audio_signal: Tensor, length: Tensor) -> Tuple[Tensor, Tensor]:
+		"""Аудио → последовательность признаков."""
 		if not hasattr(self.pos_enc, "pe"):
 			self.pos_enc.extend_pe(self.pos_emb_max_len, audio_signal.device)
 
@@ -673,6 +713,7 @@ class ConformerEncoder(nn.Module):
 
 class SwishL(nn.Module):
 	def forward(self, x: Tensor) -> Tensor:
+		"""Активация Swish (левая ветка Zapformer)."""
 		return (
 			F.silu(0.639521598815918 * x - 2.087040662765503)
 			- 0.021007252857089043 * x
@@ -682,6 +723,7 @@ class SwishL(nn.Module):
 
 class SwishR(nn.Module):
 	def forward(self, x: Tensor) -> Tensor:
+		"""Активация Swish (правая ветка Zapformer)."""
 		return (
 			F.silu(0.683202862739563 * x - 0.31602001190185547)
 			- 0.012898006476461887 * x
@@ -690,6 +732,7 @@ class SwishR(nn.Module):
 
 
 def _zap_activation(name, variant="r"):
+	"""Выбор функции активации Zapformer по имени."""
 	if name.lower() == "silu":
 		return nn.SiLU()
 	return SwishL() if variant == "l" else SwishR()
@@ -697,34 +740,40 @@ def _zap_activation(name, variant="r"):
 
 class RMSNormTorch(nn.Module):
 	def __init__(self, dim: int, eps: float = 1e-06):
+		"""Нормализация RMS (вариант LayerNorm)."""
 		super().__init__()
 		self.eps = eps
 		self.weight = nn.Parameter(torch.ones(dim))
 
 	def forward(self, x: Tensor) -> Tensor:
+		"""Нормировка входа по среднеквадрату."""
 		variance = (x * x).mean(dim=-1, keepdim=True)
 		return x * torch.rsqrt(variance + self.eps) * self.weight
 
 
 class RmsNorm(nn.Module):
 	def __init__(self):
+		"""Альтернативная реализация RMSNorm."""
 		super().__init__()
 		self.scale = nn.Parameter(torch.tensor(0.2))
 		self.eps = nn.Parameter(torch.tensor(0.1))
 
 	def forward(self, x: Tensor) -> Tensor:
+		"""Нормировка входа с epsilon."""
 		x_sq = torch.mean(x * x, dim=-1, keepdim=True) + self.eps * self.eps
 		return x * (self.scale / x_sq.sqrt())
 
 
 class OrthogonalLinear(nn.Module):
 	def __init__(self, in_channels: int, out_channels: int, weight_rms: float = 0.3):
+		"""Линейный слой с масштабированием весов."""
 		super().__init__()
 		self.weight = nn.Parameter(torch.empty(out_channels, in_channels))
 		nn.init.normal_(self.weight, std=weight_rms)
 		self.weight_scale = in_channels ** (-0.5) / weight_rms
 
 	def forward(self, x: Tensor, transpose: bool = False) -> Tensor:
+		"""Линейное преобразование с масштабированными весами."""
 		weight = self.weight * self.weight_scale
 		if transpose:
 			weight = weight.t()
@@ -733,6 +782,7 @@ class OrthogonalLinear(nn.Module):
 
 class ActivationAndLinear(nn.Module):
 	def __init__(self, in_channels: int, out_channels: int, activation="swish"):
+		"""Активация + линейный слой."""
 		super().__init__()
 		self.weight = nn.Parameter(torch.empty(out_channels, in_channels))
 		self.bias = nn.Parameter(torch.empty(out_channels))
@@ -741,11 +791,13 @@ class ActivationAndLinear(nn.Module):
 		self.activation = _zap_activation(activation)
 
 	def forward(self, x: Tensor) -> Tensor:
+		"""Активация входа, затем линейное преобразование."""
 		return F.linear(self.activation(x), self.weight, self.bias)
 
 
 class RoPETable(nn.Module):
 	def __init__(self, dim: int, max_seq_len: int, base: float = 10000.0):
+		"""Кэш таблиц cos/sin для RoPE."""
 		super().__init__()
 		inv_freq = 1.0 / base ** (torch.arange(0, dim, 2, dtype=torch.float32) / dim)
 		t = torch.arange(max_seq_len, dtype=torch.float32)
@@ -756,13 +808,16 @@ class RoPETable(nn.Module):
 
 	@staticmethod
 	def key(dim: int, max_seq_len: int, base: float = 10000.0) -> str:
+		"""Ключ кэша по размерности и длине."""
 		return f"ed{dim}_S{max_seq_len}_b{int(base)}"
 
 	def forward(self, positions: Tensor) -> Tuple[Tensor, Tensor]:
+		"""cos/sin для переданных позиций."""
 		return self.cos.index_select(2, positions), self.sin.index_select(2, positions)
 
 
 def apply_rope(x: Tensor, cos: Tensor, sin: Tensor) -> Tensor:
+	"""Поворот Q/K пар координат (Rotary Position Embedding)."""
 	b, h, s, d = x.shape
 	pair = x.reshape(b, h, s, d // 2, 2)
 	x0, x1 = pair[..., 0], pair[..., 1]
@@ -770,6 +825,7 @@ def apply_rope(x: Tensor, cos: Tensor, sin: Tensor) -> Tensor:
 
 
 def _zap_tuple(value, count=None):
+	"""Приведение значения к кортежу нужной длины."""
 	values = (
 		tuple(map(int, value.split(",")))
 		if isinstance(value, str)
@@ -781,6 +837,7 @@ def _zap_tuple(value, count=None):
 
 
 def _zapformer_conv2d(x, layer, padding=None):
+	"""Свёртка Zapformer с учётом causal/chunk маски."""
 	if padding is None:
 		return layer(x)
 	return F.conv2d(x, layer.weight, layer.bias, layer.stride, padding, groups=layer.groups)
@@ -788,6 +845,7 @@ def _zapformer_conv2d(x, layer, padding=None):
 
 class ZapformerConvNeXt(nn.Module):
 	def __init__(self, channels, causal, activation="swish"):
+		"""ConvNeXt-блок Zapformer (depthwise + pointwise)."""
 		super().__init__()
 		self.causal = causal
 		kernel = 3 if causal else 7
@@ -797,6 +855,7 @@ class ZapformerConvNeXt(nn.Module):
 		self.pointwise_conv2 = nn.Conv2d(channels * 3, channels, 1)
 
 	def forward(self, x):
+		"""ConvNeXt-блок с residual-соединением."""
 		residual = x
 		if self.causal:
 			x = F.pad(x, (1, 1, 2, 0))
@@ -807,6 +866,7 @@ class ZapformerConvNeXt(nn.Module):
 
 class ZapformerFrontend(nn.Module):
 	def __init__(self, feat_in, dim, channels, causal, activation="swish"):
+		"""Входная свёртка/subsampling Zapformer."""
 		super().__init__()
 		self.causal = causal
 		c1, c2, c3 = channels
@@ -819,6 +879,7 @@ class ZapformerFrontend(nn.Module):
 		self.out = nn.Linear(c3 * (((feat_in - 1) // 2 - 1) // 2), dim)
 
 	def forward(self, x, lengths, state=None):
+		"""Аудио → кадры + маска валидных позиций."""
 		valid = torch.arange(x.shape[1], device=x.device)[None] < lengths[:, None]
 		x = (x * valid.unsqueeze(-1)).unsqueeze(1)
 		for i, conv in enumerate((self.conv1, self.conv2, self.conv3)):
@@ -835,6 +896,7 @@ class ZapformerFrontend(nn.Module):
 
 class ZapformerAttention(nn.Module):
 	def __init__(self, dim, heads, qdim, vdim, dropout):
+		"""Attention Zapformer с RoPE и масками."""
 		super().__init__()
 		self.heads, self.qdim, self.vdim = heads, qdim, vdim
 		self.in_norm = RMSNormTorch(dim)
@@ -844,6 +906,7 @@ class ZapformerAttention(nn.Module):
 		self.dropout = dropout
 
 	def forward(self, x_qk, x_vg, cos, sin, mask, offset=0):
+		"""Внимание с учётом cos/sin и масок чанков."""
 		b, t, _ = x_qk.shape
 		q, k = self.qk_in_proj(self.in_norm(x_qk)).chunk(2, -1)
 		q, k = [
@@ -870,6 +933,7 @@ class ZapformerAttention(nn.Module):
 
 class ZapformerFeedForward(nn.Module):
 	def __init__(self, dim, multiple, activation="swish"):
+		"""FFN Zapformer (in_proj → активация → out_proj)."""
 		super().__init__()
 		self.in_proj = nn.Linear(dim, dim * multiple)
 		self.activation = _zap_activation(activation)
@@ -877,11 +941,13 @@ class ZapformerFeedForward(nn.Module):
 		self.out_proj = nn.Linear(dim * multiple, dim)
 
 	def forward(self, x):
+		"""Прямой проход FFN Zapformer."""
 		return self.out_proj(self.activation_dropout(self.activation(self.in_proj(x))))
 
 
 class ZapformerConvolution(nn.Module):
 	def __init__(self, dim, kernel, chunk, activation="swish"):
+		"""Свёртка Zapformer с chunk/causal маской."""
 		super().__init__()
 		self.chunk, self.context = chunk, (kernel - 1) // 2
 		self.in_proj = nn.Linear(dim, 2 * dim)
@@ -891,6 +957,7 @@ class ZapformerConvolution(nn.Module):
 		self.out_proj = ActivationAndLinear(dim, dim, activation)
 
 	def forward(self, x, valid, context, chunk_size=None):
+		"""Свёртка с гейтом и маской будущего."""
 		x, gate = self.in_proj(x).chunk(2, -1)
 		x = x * valid.unsqueeze(-1)
 		accum = x.float()
@@ -908,6 +975,7 @@ class ZapformerConvolution(nn.Module):
 
 class ZapformerLayer(nn.Module):
 	def __init__(self, dim, heads, qdim, vdim, multiple, kernel, chunk, dropout, activation="swish"):
+		"""Один слой Zapformer (attention + conv + FFN)."""
 		super().__init__()
 		self.feed_forward1 = ZapformerFeedForward(dim, multiple, activation)
 		self.feed_forward2 = ZapformerFeedForward(dim, multiple, activation) if kernel > 0 else None
@@ -917,6 +985,7 @@ class ZapformerLayer(nn.Module):
 		self.dropout = dropout
 
 	def forward(self, x, cos, sin, valid, allowed, chunk_size=None):
+		"""Прямой проход слоя Zapformer."""
 		residual = x
 		qk = x
 		x = x + F.dropout(self.feed_forward1(x), self.dropout, self.training)
@@ -935,6 +1004,7 @@ class ZapformerLayer(nn.Module):
 
 class ZapformerStack(nn.Module):
 	def __init__(self, input_dim, dim, layers, heads, qdim, vdim, multiple, kernel, chunk, dropout, rope_bank, activation="swish"):
+		"""Стек слоёв Zapformer."""
 		super().__init__()
 		self.proj = OrthogonalLinear(input_dim, dim)
 		self.layers = nn.ModuleList(
@@ -945,6 +1015,7 @@ class ZapformerStack(nn.Module):
 		self.rope_bank = rope_bank
 
 	def forward(self, x, cos, sin, valid, allowed, layer_hook=None, chunk_size=None):
+		"""Прогон через все слои стека."""
 		residual = x
 		x = self.proj(x)
 		bypass = self.residual_scales[0] * x
@@ -984,6 +1055,7 @@ class ZapformerEncoder(nn.Module):
 		dual_mode=False,
 		activation="swish",
 	):
+		"""Энкодер Zapformer: frontend + стек + языковые вставки."""
 		super().__init__()
 		if flash_attn:
 			raise NotImplementedError("flash_attn не поддерживается Zipformer/Zapformer")
@@ -1051,13 +1123,16 @@ class ZapformerEncoder(nn.Module):
 
 	@property
 	def frontend(self):
+		"""Возвращает входной frontend (subsampling)."""
 		return self.encoder_embed
 
 	@property
 	def subsampling_factor(self):
+		"""Коэффициент сокращения длины последовательности."""
 		return self.encoder_embed.subsampling_factor
 
 	def _allowed(self, size, device, chunk, window_size):
+		"""Маска доступных ключей при чанковании."""
 		q = torch.arange(size, device=device)[:, None]
 		k = q.T
 		if chunk <= 0:
@@ -1065,6 +1140,7 @@ class ZapformerEncoder(nn.Module):
 		return self._attention_mask(q, k, chunk, window_size)
 
 	def _attention_mask(self, q, k, chunk, window_size=None):
+		"""Маска attention с окном прошлого и чанками."""
 		qc, kc = q // chunk, k // chunk
 		allowed = qc == kc
 		for left, right, query, key in (
@@ -1078,6 +1154,7 @@ class ZapformerEncoder(nn.Module):
 		return allowed
 
 	def forward(self, audio_signal, length, chunk_size=None, lang_embedding=None, left_context=32):
+		"""Аудио → признаки; supports streaming и язык."""
 		chunk = chunk_size
 		if chunk is None:
 			chunk = -1
@@ -1108,6 +1185,7 @@ class ZapformerEncoder(nn.Module):
 
 class LanguageEmbedding(nn.Module):
 	def __init__(self, cfg):
+		"""Эмбеддинг языковой метки."""
 		super().__init__()
 		self.languages = tuple(cfg["languages"])
 		self.slots = {code: i + 1 for i, code in enumerate(self.languages)}
@@ -1120,6 +1198,7 @@ class LanguageEmbedding(nn.Module):
 			nn.init.normal_(self.weight, std=cfg.get("init_std", 0.02))
 
 	def _vector(self, tag):
+		"""Язык (строка/ID) → числовой вектор."""
 		if not isinstance(tag, dict):
 			values = json.loads(tag) if isinstance(tag, str) and tag.startswith("[") else ([tag] if isinstance(tag, str) else tag)
 			tag = {code: 1.0 for value in values for code in value.strip().lower().split("-")}
@@ -1130,6 +1209,7 @@ class LanguageEmbedding(nn.Module):
 		return vector / vector.sum()
 
 	def forward(self, language, batch_size=1):
+		"""Язык → вектор для conditioning."""
 		language = self.default if language is None else language
 		tags = [language] * batch_size if isinstance(language, (str, dict)) else language
 		vectors = torch.stack([self._vector(tag) for tag in tags])
@@ -1138,6 +1218,7 @@ class LanguageEmbedding(nn.Module):
 
 class LanguageFiLM(nn.Module):
 	def __init__(self, widths, embedding_dim, cfg):
+		"""FiLM-модуляция признаков по языку."""
 		super().__init__()
 		every = cfg.get("every_n", 4)
 		placement = cfg.get("placement", "every_n")
@@ -1154,6 +1235,7 @@ class LanguageFiLM(nn.Module):
 			nn.init.zeros_(projection.bias)
 
 	def forward(self, hidden, index, embedding):
+		"""Масштаб и сдвиг признаков после заданного блока."""
 		if str(index) not in self.projections:
 			return hidden
 		gamma, beta = self.projections[str(index)](embedding.to(hidden.dtype)).unsqueeze(1).chunk(2, -1)
@@ -1162,6 +1244,7 @@ class LanguageFiLM(nn.Module):
 
 class LanguageLateFusion(nn.Module):
 	def __init__(self, width, embedding_dim, cfg):
+		"""Поправка к признакам перед декодером по языку."""
 		super().__init__()
 		hidden = cfg.get("hidden", 2048)
 		self.kernel = nn.Sequential(
@@ -1174,6 +1257,7 @@ class LanguageLateFusion(nn.Module):
 		nn.init.zeros_(self.kernel[-1].bias)
 
 	def forward(self, encoded, embedding):
+		"""Позднее объединение языковой информации с признаками."""
 		with torch.autocast(device_type=encoded.device.type, enabled=False):
 			encoded = encoded.float()
 			frames = encoded.transpose(1, 2)
@@ -1373,6 +1457,7 @@ class GigaAM(nn.Module):
 	"""Базовый класс для моделей GigaAM"""
 
 	def __init__(self, cfg: omegaconf.DictConfig):
+		"""Базовая модель: признаки + энкодер (SSL)."""
 		super().__init__()
 		self.cfg = cfg
 		self.language_fusion = None
@@ -1459,6 +1544,7 @@ class GigaAM(nn.Module):
 class GigaAMASR(GigaAM):
 	"""Модель для распознавания речи"""
 	def __init__(self, cfg: omegaconf.DictConfig):
+		"""ASR-модель с одной головой (CTC или RNN-T)."""
 		super().__init__(cfg)
 
 		if "ctc" in cfg.model_name:
@@ -1516,6 +1602,7 @@ class GigaAMDualASR(GigaAM):
 	"""
 
 	def __init__(self, cfg: omegaconf.DictConfig):
+		"""ASR с двумя головами raw/e2e на одном энкодере."""
 		super().__init__(cfg)
 		self.heads = nn.ModuleDict()
 		for name in ("e2e", "raw"):
@@ -1542,6 +1629,7 @@ class GigaAMDualASR(GigaAM):
 				)
 
 	def _initialize_language_conditioning(self, cfg):
+		"""Создание языковых модулей FiLM/late fusion."""
 		conditioning = cfg.get("language_conditioning")
 		if not conditioning:
 			return
@@ -1566,12 +1654,14 @@ class GigaAMDualASR(GigaAM):
 			)
 
 	def encode_language(self, language, batch_size):
+		"""Кодирование языковой метки в вектор."""
 		if self.language_embedding is None:
 			return None
 		language = self.default_language if language is None else language
 		return self.language_embedding(language, batch_size)
 
 	def _decode_all(self, encoded, encoded_len):
+		"""Декодирование обеих голов в словарь raw/e2e."""
 		return {
 			name: self.decodings[name].decode(self.heads[name], encoded, encoded_len)[0]
 			for name in self.heads
