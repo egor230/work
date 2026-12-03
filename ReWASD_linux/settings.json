@@ -4,8 +4,8 @@
     "Alien Isolation": "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe",
     "Outlast Whistleblower": "/mnt/807EB5FA7EB5E954/games/Outlast Whistleblower/Binaries/Win64/OLGame.exe",
     "Crysis2": "/mnt/807EB5FA7EB5E954/games/Crysis 2/bin32/Crysis2.exe",
-    " Entropy Zero 2": "/mnt/807EB5FA7EB5E954/games/Entropy Zero 2/hl2.exe",
     "FarCry": "/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe",
+    " Entropy Zero 2": "/mnt/807EB5FA7EB5E954/games/Entropy Zero 2/hl2.exe",
     "Assassins Creed IV Black Flag": "/mnt/807EB5FA7EB5E954/games/Assassins Creed IV Black Flag/AC4BFSP.exe",
     "Tomb Raider": "/mnt/807EB5FA7EB5E954/games/Tomb Raider Game of The Year Edition/TombRaider.exe",
     "Portal 2 community edition": "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition/portal2.exe",
@@ -278,13 +278,13 @@
     64.110056472736
   ],
   "window_size": [
-    1907,
+    1914,
     866
   ],
   "window_geometry": [
-    13,
+    6,
     106,
-    1907,
+    1914,
     866
   ],
   "main_splitter_sizes": [
@@ -1314,7 +1314,7 @@
         "sens": 97,
         "accel": 23,
         "click_mode": "single",
-        "y_down": 2,
+        "y_down": 0,
         "y_delay_step": 8,
         "y_delay_sec": 0.23269181687763613
       },

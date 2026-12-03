@@ -386,7 +386,7 @@ class VoiceThread(QThread):
       mean_amp = np.mean(np.abs(audio_chunk)) * 100
       mean_amp = math.ceil(mean_amp)
      
-      if mean_amp > 4:
+      if mean_amp > 5:
        last_speech_time = time.time()
       else:
        if time.time() - last_speech_time > 3.3:
@@ -481,12 +481,12 @@ class VoiceThread(QThread):
       aria_label = self.button.get_attribute(self.alisa) or ""
       filter_elem = oknyx_core.get_attribute("data-testid") or ""
       classes = oknyx_core.get_attribute("class") or ""
-      print(filter_elem)
+      # print(filter_elem)
       # print(classes)
       self.message, counts1 = self.get_user_message(self.counts)
       if classes1 != classes:
        classes1=classes
-       # print(classes)
+       print(classes)
        circles = oknyx_core.find_elements(By.CSS_SELECTOR, ".StandaloneOknyxCore-ListeningCircle")
        circles1 = any(c.value_of_css_property("display") != "none" for c in circles)
 
@@ -497,7 +497,7 @@ class VoiceThread(QThread):
        time.sleep(3)
        self.driver.execute_script("arguments[0].click();", self.button)
        time.sleep(3)
-      if "su" in filter_elem or "ex" in classes and "сл" in aria_label.lower():
+      if "su" in filter_elem or "in" in classes and "сл" in aria_label.lower():
        self.driver.execute_script("arguments[0].click();", self.button)
       if "lis" in classes and "стоп" in aria_label.lower() and self.message:
        self.show_message(self.message, self.mic)

@@ -1,3 +1,5 @@
+#!/bin/sh
+"exec" "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/Project/myvenv/bin/python" "$0" "$@"
 import json, os, pyautogui, subprocess, sys, time
 from datetime import datetime
 from PIL import ImageGrab

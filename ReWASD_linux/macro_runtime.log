@@ -1902,3 +1902,156 @@
 2026-12-01T01:59:48.619 WATCH: у профиля нет скриншота
 2026-12-01T02:02:32.616 ACTIVE GAME: C:/Windows/explorer.exe
 2026-12-01T02:02:32.619 WATCH: у профиля нет скриншота
+2026-12-01T02:16:53.375 WATCH: у профиля нет скриншота
+2026-12-01T02:16:55.458 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T02:16:55.652 WATCH: у профиля нет скриншота
+2026-12-01T05:00:33.364 WATCH: у профиля нет скриншота
+2026-12-01T05:00:33.387 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-01T05:00:33.390 WATCH: у профиля нет скриншота
+2026-12-01T05:01:51.029 WATCH: у профиля нет скриншота
+2026-12-01T05:01:51.307 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:01:51.310 WATCH: у профиля нет скриншота
+2026-12-01T05:02:17.307 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-01T05:02:17.312 WATCH: у профиля нет скриншота
+2026-12-01T05:04:01.308 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:04:01.313 WATCH: у профиля нет скриншота
+2026-12-01T05:05:09.308 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-01T05:05:09.319 WATCH: у профиля нет скриншота
+2026-12-01T05:06:09.308 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:06:09.313 WATCH: у профиля нет скриншота
+2026-12-01T05:06:41.615 WATCH: у профиля нет скриншота
+2026-12-01T05:06:43.307 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classic/Bin/SeriousSam_Custom.exe
+2026-12-01T05:06:43.312 WATCH: у профиля нет скриншота
+2026-12-01T05:06:44.970 WATCH: у профиля нет скриншота
+2026-12-01T05:06:45.307 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-01T05:06:45.312 WATCH: у профиля нет скриншота
+2026-12-01T05:09:55.309 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:09:55.315 WATCH: у профиля нет скриншота
+2026-12-01T05:10:13.309 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-01T05:10:13.313 WATCH: у профиля нет скриншота
+2026-12-01T05:11:27.307 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:11:27.312 WATCH: у профиля нет скриншота
+2026-12-01T05:11:49.309 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-01T05:11:49.321 WATCH: у профиля нет скриншота
+2026-12-01T05:13:47.306 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:13:47.310 WATCH: у профиля нет скриншота
+2026-12-01T05:14:09.950 WATCH: у профиля нет скриншота
+2026-12-01T05:14:57.245 WATCH: у профиля нет скриншота
+2026-12-01T05:14:59.308 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:14:59.311 WATCH: у профиля нет скриншота
+2026-12-01T05:20:27.324 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe
+2026-12-01T05:20:27.400 WATCH started
+2026-12-01T05:20:30.117 START profile=/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe shot=/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png
+2026-12-01T05:20:30.255 TEMPLATE ready 305x44 crops=3
+2026-12-01T05:20:31.627 SCAN best=0.374 at=1141,961 frame=1920x1080
+2026-12-01T05:20:37.091 SCAN best=0.364 at=1333,449 frame=1920x1080
+2026-12-01T05:20:42.303 SCAN best=0.352 at=103,819 frame=1920x1080
+2026-12-01T05:20:47.308 SCAN best=0.351 at=103,819 frame=1920x1080
+2026-12-01T05:20:53.089 SCAN best=0.386 at=843,909 frame=1920x1080
+2026-12-01T05:20:59.260 SCAN best=0.410 at=322,946 frame=1920x1080
+2026-12-01T05:21:04.646 SCAN best=0.391 at=509,909 frame=1920x1080
+2026-12-01T05:21:10.557 SCAN best=0.251 at=1620,1000 frame=1920x1080
+2026-12-01T05:21:17.272 SCAN best=0.411 at=52,304 frame=1920x1080
+2026-12-01T05:21:19.219 FOUND score=0.970 at=865,648
+2026-12-01T05:21:19.220 SCRIPT started
+2026-12-01T05:21:22.888 SCAN best=0.415 at=702,202 frame=1920x1080
+2026-12-01T05:21:29.545 SCAN best=0.396 at=1541,184 frame=1920x1080
+2026-12-01T05:21:36.372 SCAN best=0.414 at=1370,797 frame=1920x1080
+2026-12-01T05:21:42.739 SCAN best=0.380 at=116,901 frame=1920x1080
+2026-12-01T05:21:48.254 SCAN best=0.409 at=781,567 frame=1920x1080
+2026-12-01T05:21:53.951 SCAN best=0.395 at=890,79 frame=1920x1080
+2026-12-01T05:21:59.714 SCAN best=0.441 at=1493,107 frame=1920x1080
+2026-12-01T05:22:05.769 SCAN best=0.435 at=1193,423 frame=1920x1080
+2026-12-01T05:22:11.128 SCAN best=0.428 at=1659,315 frame=1920x1080
+2026-12-01T05:22:16.884 SCAN best=0.414 at=431,307 frame=1920x1080
+2026-12-01T05:22:22.797 SCAN best=0.361 at=1505,100 frame=1920x1080
+2026-12-01T05:22:28.760 SCAN best=0.387 at=118,901 frame=1920x1080
+2026-12-01T05:22:34.645 SCAN best=0.452 at=1243,288 frame=1920x1080
+2026-12-01T05:22:40.553 SCAN best=0.363 at=870,129 frame=1920x1080
+2026-12-01T05:22:46.585 SCAN best=0.331 at=767,481 frame=1920x1080
+2026-12-01T05:22:52.681 SCAN best=0.359 at=290,104 frame=1920x1080
+2026-12-01T05:22:58.166 SCAN best=0.365 at=939,108 frame=1920x1080
+2026-12-01T05:23:04.786 SCAN best=0.409 at=696,71 frame=1920x1080
+2026-12-01T05:23:11.295 SCAN best=0.373 at=389,161 frame=1920x1080
+2026-12-01T05:23:17.865 SCAN best=0.344 at=304,50 frame=1920x1080
+2026-12-01T05:23:22.885 SCAN best=0.322 at=193,926 frame=1920x1080
+2026-12-01T05:23:28.389 SCAN best=0.322 at=193,926 frame=1920x1080
+2026-12-01T05:23:34.840 SCAN best=0.319 at=61,861 frame=1920x1080
+2026-12-01T05:23:37.308 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:23:37.308 STOP watcher
+2026-12-01T05:23:38.169 LOOP END
+2026-12-01T05:23:38.172 WATCH: у профиля нет скриншота
+2026-12-01T05:41:43.307 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Grand Theft Auto V/GTAVLauncher.exe
+2026-12-01T05:41:43.326 WATCH: у профиля нет скриншота
+2026-12-01T05:41:49.344 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:41:49.372 WATCH: у профиля нет скриншота
+2026-12-01T05:42:11.308 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Grand Theft Auto V/GTAVLauncher.exe
+2026-12-01T05:42:11.368 WATCH: у профиля нет скриншота
+2026-12-01T05:42:35.307 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:42:35.310 WATCH: у профиля нет скриншота
+2026-12-01T05:42:41.424 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Grand Theft Auto V/GTAVLauncher.exe
+2026-12-01T05:42:41.503 WATCH: у профиля нет скриншота
+2026-12-01T05:43:17.389 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:43:17.393 WATCH: у профиля нет скриншота
+2026-12-01T05:44:29.309 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Grand Theft Auto V/GTAVLauncher.exe
+2026-12-01T05:44:29.386 WATCH: у профиля нет скриншота
+2026-12-01T05:44:59.308 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:44:59.313 WATCH: у профиля нет скриншота
+2026-12-01T05:56:15.104 WATCH: у профиля нет скриншота
+2026-12-01T05:56:17.038 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T05:56:17.234 WATCH: у профиля нет скриншота
+2026-12-01T21:14:26.820 WATCH: у профиля нет скриншота
+2026-12-01T21:14:28.902 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-01T21:14:29.081 WATCH: у профиля нет скриншота
+2026-12-02T03:57:58.719 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe
+2026-12-02T03:57:58.750 WATCH: у профиля нет скриншота
+2026-12-02T03:59:26.717 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-02T03:59:26.724 WATCH: у профиля нет скриншота
+2026-12-02T03:59:34.905 WATCH: у профиля нет скриншота
+2026-12-02T03:59:34.916 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Entropy Zero 2/hl2.exe
+2026-12-02T03:59:34.923 WATCH: у профиля нет скриншота
+2026-12-02T03:59:37.676 WATCH: у профиля нет скриншота
+2026-12-02T03:59:38.716 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe
+2026-12-02T03:59:38.722 WATCH: у профиля нет скриншота
+2026-12-02T04:00:09.007 WATCH: у профиля нет скриншота
+2026-12-02T04:00:09.017 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-02T04:00:09.024 WATCH: у профиля нет скриншота
+2026-12-02T04:00:25.221 WATCH: у профиля нет скриншота
+2026-12-02T04:00:27.216 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe
+2026-12-02T04:00:27.221 WATCH: у профиля нет скриншота
+2026-12-02T04:09:01.215 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-02T04:09:01.218 WATCH: у профиля нет скриншота
+2026-12-02T04:10:27.215 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Entropy Zero 2/hl2.exe
+2026-12-02T04:10:27.218 WATCH: у профиля нет скриншота
+2026-12-02T04:11:13.214 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-02T04:11:13.218 WATCH: у профиля нет скриншота
+2026-12-02T07:06:57.249 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Outlast Whistleblower/Binaries/Win64/OLGame.exe
+2026-12-02T07:06:57.454 WATCH: у профиля нет скриншота
+2026-12-02T07:06:59.214 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-02T07:06:59.218 WATCH: у профиля нет скриншота
+2026-12-02T07:07:49.215 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Outlast Whistleblower/Binaries/Win64/OLGame.exe
+2026-12-02T07:07:49.218 WATCH: у профиля нет скриншота
+2026-12-02T07:10:41.216 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-02T07:10:41.219 WATCH: у профиля нет скриншота
+2026-12-02T21:32:20.041 WATCH: у профиля нет скриншота
+2026-12-02T21:32:22.103 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-02T21:32:22.789 WATCH: у профиля нет скриншота
+2026-12-03T06:30:05.139 WATCH: у профиля нет скриншота
+2026-12-03T06:30:07.182 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-03T06:30:07.377 WATCH: у профиля нет скриншота
+2026-12-03T07:57:17.177 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-03T07:57:17.199 WATCH: у профиля нет скриншота
+2026-12-03T07:59:11.176 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-03T07:59:11.181 WATCH: у профиля нет скриншота
+2026-12-03T08:01:11.177 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-03T08:01:11.183 WATCH: у профиля нет скриншота
+2026-12-03T08:02:05.176 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-03T08:02:05.181 WATCH: у профиля нет скриншота
+2026-12-03T08:02:41.176 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-03T08:02:41.182 WATCH: у профиля нет скриншота
+2026-12-03T08:03:13.177 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-03T08:03:13.181 WATCH: у профиля нет скриншота
+2026-12-03T08:03:45.178 ACTIVE GAME: /mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe
+2026-12-03T08:03:45.185 WATCH: у профиля нет скриншота
+2026-12-03T08:16:27.176 ACTIVE GAME: C:/Windows/explorer.exe
+2026-12-03T08:16:27.179 WATCH: у профиля нет скриншота
