@@ -1,4 +1,4 @@
-import hashlib, json, logging, math, os, urllib.request, warnings, numpy as np, onnxruntime as rt, torch, torch.nn.functional as F, torchaudio, torchaudio.functional as taF, omegaconf
+import hashlib, json, logging, math, os, urllib.request, warnings, numpy as np, torch, torch.nn.functional as F, torchaudio, torchaudio.functional as taF, omegaconf
 from abc import ABC, abstractmethod
 from pathlib import Path
 from subprocess import CalledProcessError, run
@@ -10,7 +10,15 @@ from tqdm import tqdm
 
 # Константы
 SAMPLE_RATE = 16000
-LONGFORM_THRESHOLD = 35 * SAMPLE_RATE
+# Порог, после которого аудио уходит в longform-ветку (нарезка через
+# pyannote VAD). Эта ветка в текущем окружении сломана: pyannote 4.x +
+# torchmetrics 1.9 дают ImportError ("cannot import name 'auroc'"), плюс не
+# задан HF_TOKEN — поэтому ЛЮБОЙ кусок длиннее порога теряется целиком.
+# 35 с было слишком мало: с хвостовой тишиной это ~33 с речи, и монолог без
+# пауз перерастал порог — пропадал конец. 120 с покрывает обычные монологи;
+# при необходимости можно поднять до 300 с переменной окружения
+# GIGAAM_LONGFORM_SEC (v4 Zapformer справляется, но дольше считает).
+LONGFORM_THRESHOLD = int(float(os.environ.get("GIGAAM_LONGFORM_SEC", 120)) * SAMPLE_RATE)
 DTYPE = np.float32
 MAX_LETTERS_PER_FRAME = 3
 _URL_DIR = "https://cdn.chatwm.opensmodel.sberdevices.ru/GigaAM"
@@ -1345,102 +1353,6 @@ def segment_audio_file(wav_input: Union[np.ndarray, Tensor], sr: int,
 	return segments, boundaries
 
 
-def infer_onnx(wav_input: Union[str, np.ndarray, Tensor], model_cfg: omegaconf.DictConfig,
-               sessions: List[rt.InferenceSession], preprocessor: Optional[FeatureExtractor] = None,
-               tokenizer: Optional[Tokenizer] = None, sample_rate: int = 16000) -> Union[str, np.ndarray]:
-	"""Инференс через ONNX Runtime (быстрее для CPU)"""
-	model_name = model_cfg.model_name
-
-	if preprocessor is None:
-		preprocessor = FeatureExtractor(sample_rate=16000,
-		                                features=model_cfg.preprocessor.features)
-
-	if tokenizer is None and ("ctc" in model_name or "rnnt" in model_name):
-		tokenizer = Tokenizer(model_cfg.decoding.vocabulary,
-		                      model_cfg.decoding.get("model_path"))
-
-	input_signal = load_audio(wav_input, sample_rate=sample_rate)
-	input_signal = preprocessor(input_signal.unsqueeze(0), torch.tensor([input_signal.shape[-1]]))[0].numpy()
-
-	enc_sess = sessions[0]
-	enc_inputs = {node.name: data for (node, data) in zip(
-		enc_sess.get_inputs(),
-		[input_signal.astype(DTYPE), [input_signal.shape[-1]]]
-	)}
-	enc_features = enc_sess.run([node.name for node in enc_sess.get_outputs()], enc_inputs)[0]
-
-	if "emo" in model_name or "ssl" in model_name:
-		return enc_features
-
-	blank_idx = len(tokenizer)
-	token_ids = []
-	prev_token = blank_idx
-
-	if "ctc" in model_name:
-		prev_tok = blank_idx
-		for tok in enc_features.argmax(-1).squeeze().tolist():
-			if (tok != prev_tok or prev_tok == blank_idx) and tok != blank_idx:
-				token_ids.append(tok)
-			prev_tok = tok
-	else:
-		pred_states = [
-			np.zeros(shape=(1, 1, model_cfg.head.decoder.pred_hidden), dtype=DTYPE),
-			np.zeros(shape=(1, 1, model_cfg.head.decoder.pred_hidden), dtype=DTYPE)
-		]
-		pred_sess, joint_sess = sessions[1:]
-
-		for j in range(enc_features.shape[-1]):
-			emitted_letters = 0
-			while emitted_letters < MAX_LETTERS_PER_FRAME:
-				pred_inputs = {node.name: data for (node, data) in zip(
-					pred_sess.get_inputs(),
-					[np.array([[prev_token]])] + pred_states
-				)}
-				pred_outputs = pred_sess.run([node.name for node in pred_sess.get_outputs()], pred_inputs)
-
-				joint_inputs = {node.name: data for node, data in zip(
-					joint_sess.get_inputs(),
-					[enc_features[:, :, [j]], pred_outputs[0].swapaxes(1, 2)]
-				)}
-				log_probs = joint_sess.run([node.name for node in joint_sess.get_outputs()], joint_inputs)
-
-				token = log_probs[0].argmax(-1)[0][0]
-				if token != blank_idx:
-					prev_token = int(token)
-					pred_states = pred_outputs[1:]
-					token_ids.append(int(token))
-					emitted_letters += 1
-				else:
-					break
-	return tokenizer.decode(token_ids)
-
-
-def load_onnx(onnx_dir: str, model_version: str) -> Tuple[List[rt.InferenceSession], Union[omegaconf.DictConfig, omegaconf.ListConfig]]:
-	"""Загружает ONNX модель для быстрого CPU инференса"""
-	opts = rt.SessionOptions()
-	opts.intra_op_num_threads = 16
-	opts.execution_mode = rt.ExecutionMode.ORT_SEQUENTIAL
-	opts.log_severity_level = 3
-
-	model_cfg = omegaconf.OmegaConf.load(f"{onnx_dir}/{model_version}.yaml")
-
-	if "rnnt" not in model_version and "ssl" not in model_version:
-		model_path = f"{onnx_dir}/{model_version}.onnx"
-		sessions = [rt.InferenceSession(model_path, providers=["CPUExecutionProvider"], sess_options=opts)]
-	elif "ssl" in model_version:
-		pth = f"{onnx_dir}/{model_version}"
-		enc_sess = rt.InferenceSession(f"{pth}_encoder.onnx", providers=["CPUExecutionProvider"], sess_options=opts)
-		sessions = [enc_sess]
-	else:
-		pth = f"{onnx_dir}/{model_version}"
-		enc_sess = rt.InferenceSession(f"{pth}_encoder.onnx", providers=["CPUExecutionProvider"], sess_options=opts)
-		pred_sess = rt.InferenceSession(f"{pth}_decoder.onnx", providers=["CPUExecutionProvider"], sess_options=opts)
-		joint_sess = rt.InferenceSession(f"{pth}_joint.onnx", providers=["CPUExecutionProvider"], sess_options=opts)
-		sessions = [enc_sess, pred_sess, joint_sess]
-
-	return sessions, model_cfg
-
-
 def rtt_half(x: Tensor) -> Tensor:
 	"""Rotary преобразование для половины вектора"""
 	x1, x2 = x[..., : x.shape[-1] // 2], x[..., x.shape[-1] // 2:]
@@ -1831,26 +1743,26 @@ def load_model(model_name: str, download_root: Optional[str] = None,
 
 	device_obj = torch.device("cpu")
 
-	if not check_model_exists(model_name, download_root) or force_download:
-		_download_model(model_name, download_root, force_download)
-
+	# Качаем только если файла нет (или запрошен форс), и хэшируем чекпоинт
+	# ровно один раз: раньше check_model_exists + проверка ниже читали весь
+	# файл дважды при каждом старте (и force_download качал модель дважды).
 	model_name, model_path = _download_model(model_name, download_root, force_download)
 	tokenizer_path = _download_tokenizer(model_name, download_root, force_download)
 
-	if os.path.exists(model_path):
-		actual_hash = hashlib.md5(open(model_path, "rb").read()).hexdigest()
-		expected_hash = _MODEL_HASHES.get(model_name)
-		if expected_hash and actual_hash != expected_hash:
-			if force_download:
-				logging.warning(f"Model hash mismatch: expected {expected_hash}, got {actual_hash}. Re-downloading...")
-				os.remove(model_path)
-				model_name, model_path = _download_model(model_name, download_root, True)
-			else:
-				raise RuntimeError(
-					f"Model checksum failed for {model_name}. "
-					f"Expected {expected_hash}, got {actual_hash}. "
-					f"Please delete {model_path} and reload the model, "
-					f"or use force_download=True to re-download automatically.")
+	expected_hash = _MODEL_HASHES.get(model_name)
+	actual_hash = hashlib.md5(open(model_path, "rb").read()).hexdigest() if os.path.exists(model_path) else None
+
+	if expected_hash and actual_hash != expected_hash:
+		if force_download and actual_hash is not None:
+			logging.warning(f"Model hash mismatch: expected {expected_hash}, got {actual_hash}. Re-downloading...")
+			os.remove(model_path)
+			model_name, model_path = _download_model(model_name, download_root, True)
+		else:
+			raise RuntimeError(
+				f"Model checksum failed for {model_name}. "
+				f"Expected {expected_hash}, got {actual_hash}. "
+				f"Please delete {model_path} and reload the model, "
+				f"or use force_download=True to re-download automatically.")
 
 	if not os.path.exists(model_path):
 		raise FileNotFoundError(f"Model file not found: {model_path}. Please check the download directory.")

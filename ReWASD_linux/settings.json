@@ -8,14 +8,15 @@
     " Entropy Zero 2": "/mnt/807EB5FA7EB5E954/games/Entropy Zero 2/hl2.exe",
     "Assassins Creed IV Black Flag": "/mnt/807EB5FA7EB5E954/games/Assassins Creed IV Black Flag/AC4BFSP.exe",
     "Tomb Raider": "/mnt/807EB5FA7EB5E954/games/Tomb Raider Game of The Year Edition/TombRaider.exe",
-    "Portal 2 community edition": "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition/portal2.exe",
     "GTA V": "/mnt/807EB5FA7EB5E954/games/Grand Theft Auto V/GTAVLauncher.exe",
     "Silent Downpour": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/total_commander.exe",
     "Splinter Cell Blacklist": "/mnt/807EB5FA7EB5E954/games/Splinter Cell - Blacklist/src/SYSTEM/Blacklist_DX11_game.exe",
     "mafia 2": "/mnt/807EB5FA7EB5E954/games/Mafia II/pc/mafia2.exe",
+    "Portal 2 community edition": "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition/portal2.exe",
     "Portal Reloaded": "/mnt/807EB5FA7EB5E954/games/Portal Reloaded/Play Portal 2.exe",
-    "Oblivion": "/mnt/807EB5FA7EB5E954/games/Oblivion Gold/Oblivion.exe",
+    "portal 2 mappack": "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe",
     "Portal Stories Mel": "/mnt/807EB5FA7EB5E954/games/Portal Stories Mel/portal2.exe",
+    "Oblivion": "/mnt/807EB5FA7EB5E954/games/Oblivion Gold/Oblivion.exe",
     "Quantum Break": "/mnt/807EB5FA7EB5E954/games/Quantum Break/dx11/QuantumBreak.exe",
     "Serious Sam": "/mnt/807EB5FA7EB5E954/games/Serious Sam Classic/Bin/SeriousSam_Custom.exe",
     "Serious Sam Revolution": "/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe",
@@ -288,7 +289,7 @@
     866
   ],
   "main_splitter_sizes": [
-    206,
+    213,
     1696
   ],
   "profile_split_sizes": [
@@ -590,7 +591,8 @@
       "/mnt/807EB5FA7EB5E954/games/Deus Ex HRDC/DXHRDC.exe": true,
       "/mnt/807EB5FA7EB5E954/games/Medal of Honor Allied Assault Breakthrough/MOHAA.EXE": true,
       "/mnt/807EB5FA7EB5E954/games/Dark Messiah of Might and Magic/MM.EXE": true,
-      "/mnt/807EB5FA7EB5E954/games/Need for Speed - Most Wanted/speed.exe": true
+      "/mnt/807EB5FA7EB5E954/games/Need for Speed - Most Wanted/speed.exe": true,
+      "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": true
     },
     "key_value": {
       "C:/Windows/explorer.exe": [
@@ -741,7 +743,7 @@
         "LBUTTON",
         "W",
         "SPACE",
-        "SPACE",
+        "KEY_F",
         "F",
         "RBUTTON",
         "E"
@@ -817,6 +819,15 @@
         " ",
         "W",
         "SCROLL_DOWN"
+      ],
+      "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": [
+        "F",
+        "W",
+        "WHEEL_MOUSE_BUTTON",
+        "SPACE",
+        "F",
+        "RBUTTON",
+        "E"
       ]
     },
     "mouse_press": {
@@ -1044,6 +1055,15 @@
         false,
         false,
         false
+      ],
+      "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
       ]
     },
     "id": 6,
@@ -1080,6 +1100,9 @@
       },
       "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": {
         "XBUTTON2": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown F\"\nsleep 0.5\nxte \"keyup F\"\nxte \"keydown R\"\nsleep 0.5\nxte \"keyup R\""
+      },
+      "/mnt/807EB5FA7EB5E954/games/Mafia II/pc/mafia2.exe": {
+        "XBUTTON2": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown R\"\nsleep 0.5\nxte \"keyup R\"\nxte \"keydown F\"\nsleep 0.5\nxte \"keyup F\""
       }
     },
     "keyboard_script": {
@@ -1304,11 +1327,34 @@
       ],
       "/mnt/807EB5FA7EB5E954/games/Need for Speed - Most Wanted/speed.exe": [
         "/mnt/807EB5FA7EB5E954/games/Need for Speed - Most Wanted/speed.exe"
+      ],
+      "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": [
+        "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe"
       ]
     },
     "id_name": "USB OPTICAL MOUSE",
-    "mouse_repeat": {},
-    "mouse_hold_repeat_seconds": {},
+    "mouse_repeat": {
+      "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "mouse_hold_repeat_seconds": {
+      "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
     "mouse_tuning": {
       "/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe": {
         "sens": 97,
@@ -1328,7 +1374,7 @@
       },
       "/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe": {
         "sens": 100,
-        "accel": 29,
+        "accel": -16,
         "click_mode": "single",
         "y_down": 0,
         "y_delay_step": 5,

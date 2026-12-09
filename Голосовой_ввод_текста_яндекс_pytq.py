@@ -486,7 +486,7 @@ class VoiceThread(QThread):
       self.message, counts1 = self.get_user_message(self.counts)
       if classes1 != classes:
        classes1=classes
-       print(classes)
+       # print(classes)
        circles = oknyx_core.find_elements(By.CSS_SELECTOR, ".StandaloneOknyxCore-ListeningCircle")
        circles1 = any(c.value_of_css_property("display") != "none" for c in circles)
 

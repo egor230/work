@@ -894,6 +894,46 @@ class KeySelectDialog(QDialog):
         self.accept()
 
 
+class ProfileListWidget(QListWidget):
+    """Список профилей: переименование двумя способами.
+
+    1) двойной клик левой кнопкой по профилю;
+    2) клик правой кнопкой по профилю.
+    В обоих случаях открывается отдельное окно «Переименовать профиль».
+    Редактирование внутри ячейки отключено в месте создания.
+    """
+    rename_requested = pyqtSignal(object)   # QListWidgetItem
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+
+    def _item_at(self, event):
+        try:
+            pos = event.position().toPoint() if hasattr(event, "position") else event.pos()
+        except Exception:
+            return None
+        return self.itemAt(pos)
+
+    def mouseDoubleClickEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            item = self._item_at(event)
+            if item is not None:
+                self.setCurrentRow(self.row(item))
+                self.rename_requested.emit(item)
+                event.accept()
+                return
+        super().mouseDoubleClickEvent(event)
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.RightButton:
+            item = self._item_at(event)
+            if item is not None:
+                event.accept()
+                QTimer.singleShot(0, lambda it=item: self.rename_requested.emit(it))
+                return
+        super().mousePressEvent(event)
+
+
 class VoiceControlThread(QThread):
     """Голосовое управление из pytq6 volce game contol.py.
 
@@ -1489,14 +1529,22 @@ class RewasdApp(QMainWindow):
         pbl.addWidget(self.profile_split)
 
         # Список всех профилей с перемещением вверх/вниз
-        self.profile_list = QListWidget()
+        self.profile_list = ProfileListWidget()
         self.profile_list.addItems(self.profile_names())
         self.profile_list.setCurrentRow(min(self.data.get("current_profile", 0),
                                             len(self.profile_names()) - 1))
         self.profile_list.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
         self.profile_list.setDefaultDropAction(Qt.DropAction.MoveAction)
+        self.profile_list.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.profile_list.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
         self.profile_list.currentRowChanged.connect(self.on_profile_list_row)
+        self.profile_list.rename_requested.connect(self.rename_profile)
+        # запасной путь Qt: если система сама пришлёт itemDoubleClicked
         self.profile_list.itemDoubleClicked.connect(self.rename_profile)
+        from PyQt6.QtGui import QShortcut, QKeySequence
+        _f2 = QShortcut(QKeySequence(Qt.Key.Key_F2), self.profile_list)
+        _f2.activated.connect(
+            lambda: self.rename_profile(self.profile_list.currentItem()))
         self.profile_list.model().rowsMoved.connect(self.on_profiles_reordered)
         pbl.addWidget(self.profile_list, 1)
 
@@ -3442,19 +3490,53 @@ class RewasdApp(QMainWindow):
             self.save_settings(live=False)  # рантайм уже переключён — не дёргаем его снова
 
     def rename_profile(self, item):
-        """Двойной клик по профилю — окно с полем ввода нового имени."""
+        """Двойной клик / F2 по профилю — окно ввода нового имени."""
+        if item is None:
+            return
         row = self.profile_list.row(item)
         if not (0 <= row < len(self.profile_names())):
             return
+        # Двойной клик на переименование имеет приоритет над переключением.
+        timer = getattr(self, "_profile_row_timer", None)
+        if timer is not None:
+            timer.stop()
+        # Даём Qt сначала обработать сам клик, потом показываем окно поверх.
+        QTimer.singleShot(0, lambda: self._rename_profile_dialog(row))
+
+    def _rename_profile_dialog(self, row):
+        timer = getattr(self, "_profile_row_timer", None)
+        if timer is not None:
+            timer.stop()   # переименование имеет приоритет над переключением
+        if not (0 <= row < len(self.profile_names())):
+            return
         old = self._profile_name_at(row)
-        name, ok = QInputDialog.getText(
-            self, "Переименовать профиль", "Имя профиля:", text=old)
+        dlg = QInputDialog(self)
+        dlg.setWindowTitle("Переименовать профиль")
+        dlg.setLabelText("Новое имя профиля:")
+        dlg.setTextValue(old)
+        dlg.setModal(True)
+        dlg.setWindowModality(Qt.WindowModality.ApplicationModal)
+        dlg.resize(360, 120)
+        dlg.show()
+        dlg.raise_()
+        dlg.activateWindow()
+        ok = dlg.exec() == QDialog.DialogCode.Accepted
+        name = dlg.textValue()
         if ok and name.strip() and name.strip() != old:
             name = name.strip()
+            # Имена профилей уникальны: два ключа с одним именем слились бы.
+            taken = [n for i, n in enumerate(self.profile_names()) if i != row]
+            if name in taken:
+                self.status("Профиль с таким именем уже есть: " + name)
+                return
             self._set_profile_name(row, name)
-            item.setText(name)
+            if 0 <= row < self.profile_list.count():
+                self.profile_list.item(row).setText(name)
             self.refresh_profile_combos()
-            self.save_settings()
+            self.save_settings(live=False)
+            # Имя профиля изменилось, путь нет — обновляем paths в памяти
+            # движка без перезапуска рантайма.
+            self.sync_engine_settings(restart=False)
             self.status("Профиль переименован: " + name)
 
     def rename_current_profile(self):
@@ -3463,17 +3545,7 @@ class RewasdApp(QMainWindow):
         profiles = self.profile_names()
         if not (0 <= row < len(profiles)):
             return
-        old = profiles[row]
-        name, ok = QInputDialog.getText(
-            self, "Переименовать профиль", "Имя профиля:", text=old)
-        if ok and name.strip() and name.strip() != old:
-            name = name.strip()
-            self._set_profile_name(row, name)
-            if 0 <= row < self.profile_list.count():
-                self.profile_list.item(row).setText(name)
-            self.refresh_profile_combos()
-            self.save_settings()
-            self.status("Профиль переименован: " + name)
+        QTimer.singleShot(0, lambda: self._rename_profile_dialog(row))
 
     def show_normal(self):
         """Показать окно из трея."""
@@ -3493,6 +3565,29 @@ class RewasdApp(QMainWindow):
             self.show_normal()
 
     def on_profile_list_row(self, row):
+        """Отложить переключение профиля, чтобы двойной клик мог вызвать
+        переименование. Первый клик иначе блокировал event loop тяжёлым
+        `apply_mouse_profile`, и Qt не успевал обработать второй клик."""
+        if not (0 <= row < len(self.profile_names())):
+            return
+        timer = getattr(self, "_profile_row_timer", None)
+        if timer is None:
+            self._profile_row_timer = QTimer(self)
+            self._profile_row_timer.setSingleShot(True)
+            self._profile_row_timer.timeout.connect(
+                lambda: self._apply_profile_list_row(getattr(self, "_profile_row_pending", -1)))
+            timer = self._profile_row_timer
+        self._profile_row_pending = row
+        try:
+            from PyQt6.QtWidgets import QApplication
+            delay = max(250, int(QApplication.doubleClickInterval()))
+        except Exception:
+            delay = 300
+        timer.stop(); timer.start(delay)
+
+    def _apply_profile_list_row(self, row):
+        if getattr(self, "_closing", False):
+            return
         if 0 <= row < len(self.profile_names()):
             self.data["current_profile"] = row
             self._force_ui_until = time_module.monotonic() + 5  # ручной выбор
@@ -3779,13 +3874,175 @@ class RewasdApp(QMainWindow):
             combo.blockSignals(False)
 
     def add_profile(self):
-        name = f"Empty Profile ({len(self.profile_names()) + 1})"
-        self._add_profile_entry(name)
-        self.data["current_profile"] = len(self.profile_names()) - 1
-        self.profile_list.addItem(name)
-        self.profile_list.setCurrentRow(self.data["current_profile"])
-        self.refresh_profile_combos()
-        self.save_settings()
+        """Добавить профиль для EXE.
+
+        Открывает выбор EXE-файла; имя профиля берётся из имени EXE.
+        Если EXE ещё не зарегистрирован, ВСЕ настройки профиля наследуются
+        от последнего активного: привязки кнопок, hold/repeat/задержки,
+        скрипты, чувствительность и ускорение, сценарии, скриншоты макроса.
+        Уже существующие данные этого EXE никогда не перезаписываются.
+        """
+        profiles_mem = self.data.setdefault("profiles", {})
+        current_row = int(self.data.get("current_profile", 0))
+        current_names = list(profiles_mem.keys())
+        last_active_name = (current_names[current_row]
+                            if 0 <= current_row < len(current_names) else "")
+
+        md_mem = self.data.get("mouse_data", {}) or {}
+        source_path = profiles_mem.get(last_active_name, "") if last_active_name else ""
+        if not source_path:
+            source_path = md_mem.get("current_app", "")
+        if not source_path and profiles_mem:
+            source_path = next(iter(profiles_mem.values()))
+        source_path = str(source_path or "")
+
+        start_dir = str(Path.home())
+        for candidate in (source_path, md_mem.get("current_app", "")):
+            try:
+                if candidate and Path(str(candidate)).parent.is_dir():
+                    start_dir = str(Path(str(candidate)).parent)
+                    break
+            except Exception:
+                pass
+
+        exe, _ = QFileDialog.getOpenFileName(
+            self, "Выбрать EXE файл игры", start_dir,
+            "EXE файлы (*.exe *.EXE);;Все файлы (*)")
+        if not exe:
+            return
+        exe = str(exe)
+
+        root = self._read_all_settings()
+        mouse = root.setdefault("mouse_data", {})
+        profiles_disk = root.setdefault("profiles", {})
+
+        def _select_existing(row):
+            self.data["current_profile"] = row
+            lst = self.profile_list
+            lst.blockSignals(True); lst.setCurrentRow(row); lst.blockSignals(False)
+            self.sync_profile_combos(row)
+            self.apply_mouse_profile(row)
+            self.sync_mouse_modes_ui()
+            self._sync_tune_profile()
+            self.load_mouse_tuning()
+            self.apply_mouse_tuning()
+            self.refresh_macro_view()
+            self.save_settings(live=False)
+
+        # На этот EXE уже есть профиль — просто перейти к нему.
+        existing_names = list(profiles_mem.keys())
+        for i, (_name, path_value) in enumerate(profiles_mem.items()):
+            if str(path_value) == exe:
+                _select_existing(i)
+                self.status("Профиль уже есть: " + _name)
+                return
+
+        base = os.path.basename(exe.replace(chr(92), "/"))
+        name_base = os.path.splitext(base)[0] or base or "Game"
+
+        def _unique_name(taken, base_name):
+            candidate = base_name
+            n = 2
+            while candidate in taken:
+                candidate = "%s (%d)" % (base_name, n); n += 1
+            return candidate
+
+        # Профиль зарегистрирован в движке, но отсутствует в списке:
+        # добавляем ТОЛЬКО имя/путь, не трогая сохранённые настройки.
+        per_profile_sections = ("key_value", "mouse_press", "mouse_repeat",
+                                "mouse_hold_repeat_seconds", "script_mouse",
+                                "keyboard_script", "mouse_tuning", "additional_exe")
+        registered_in_mouse = any(
+            exe in (mouse.get(section, {}) or {})
+            for section in per_profile_sections
+        ) or exe in (mouse.get("games_checkmark", {}) or {})
+
+        if registered_in_mouse:
+            engine_names = {}
+            try:
+                engine_names = (dict_save.return_jnson().get("paths", {}) or {})
+            except Exception:
+                engine_names = {}
+            taken = set(existing_names) | set(profiles_disk.keys())
+            name = _unique_name(taken, str(engine_names.get(exe) or name_base))
+            profiles_disk[name] = exe
+            try:
+                SETTINGS_FILE.write_text(json.dumps(root, ensure_ascii=False, indent=2),
+                                         encoding="utf-8")
+            except Exception:
+                pass
+            profiles_mem[name] = exe
+            row = len(profiles_mem) - 1
+            lst = self.profile_list
+            lst.blockSignals(True); lst.addItem(name); lst.blockSignals(False)
+            _select_existing(row)
+            self.status("Профиль восстановлен: " + name + " (" + exe + ")")
+            return
+
+        name = _unique_name(set(existing_names) | set(profiles_disk.keys()), name_base)
+        mouse_press_len = len(defaut_list_mouse_buttons)
+
+        def _inherit_list(section, default):
+            """Скопировать по-профильный список с последнего активного."""
+            d = mouse.setdefault(section, {})
+            value = copy.deepcopy(d.get(source_path))
+            d[exe] = value if value is not None else copy.deepcopy(default)
+
+        def _inherit_dict(section):
+            d = mouse.setdefault(section, {})
+            value = copy.deepcopy(d.get(source_path))
+            if value:
+                d[exe] = value
+
+        _inherit_list("key_value", list(defaut_list_mouse_buttons))
+        _inherit_list("mouse_press", [False] * mouse_press_len)
+        _inherit_list("mouse_repeat", [False] * mouse_press_len)
+        _inherit_list("mouse_hold_repeat_seconds", [""] * mouse_press_len)
+        _inherit_dict("script_mouse")
+        _inherit_dict("keyboard_script")
+        _inherit_dict("mouse_tuning")
+        try:
+            from library import scan_profile_dir_exes
+            extra = scan_profile_dir_exes(exe)
+        except Exception:
+            extra = [exe] if os.path.isfile(exe) else []
+        mouse.setdefault("additional_exe", {})[exe] = list(extra or [exe])
+        mouse.setdefault("games_checkmark", {})[exe] = True
+
+        # Макросы на профиль: ссылки на те же скриншоты + эмблемы.
+        macro = root.setdefault("macro_data", {})
+        shots = macro.setdefault("_shots", {})
+        if source_path in shots:
+            shots[exe] = copy.deepcopy(shots[source_path])
+        active = macro.setdefault("_active", {})
+        if source_path in active:
+            active[exe] = active[source_path]
+        legacy_shot = macro.get(source_path)
+        if isinstance(legacy_shot, str) and legacy_shot:
+            macro[exe] = legacy_shot
+
+        profiles_disk[name] = exe
+        try:
+            SETTINGS_FILE.write_text(json.dumps(root, ensure_ascii=False, indent=2),
+                                     encoding="utf-8")
+        except Exception:
+            pass
+
+        profiles_mem[name] = exe
+        row = len(profiles_mem) - 1
+        self.data["current_profile"] = row
+
+        lst = self.profile_list
+        lst.blockSignals(True); lst.addItem(name); lst.setCurrentRow(row); lst.blockSignals(False)
+        self.sync_profile_combos(row)
+        self.apply_mouse_profile(row)
+        self.sync_mouse_modes_ui()
+        self._sync_tune_profile()
+        self.load_mouse_tuning()
+        self.apply_mouse_tuning()
+        self.refresh_macro_view()
+        self.save_settings(live=False)
+        self.status("Профиль добавлен: " + name + " (" + exe + ")")
 
     def del_profile(self):
         row = self.data.get("current_profile", 0)

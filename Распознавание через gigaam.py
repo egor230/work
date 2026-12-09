@@ -3,8 +3,7 @@ from omegaconf.base import ContainerMetadata
 from omegaconf.dictconfig import DictConfig # <--- ИСПРАВЛЕНИЕ ОШИБКИ #1
 from write_text_for_tkinter import *
 import torch, tempfile, torchaudio, math, scipy.signal, typing
-# from sber_gegaam import load_model
-from sber_gegaam_without_cuda import load_model
+from sber_gegaam_without_cuda import load_model # from sber_gegaam import load_model
 torch.serialization.add_safe_globals([ContainerMetadata, DictConfig, typing.Any])
 # Разрешаем необходимые типы для загрузки чекпоинта
 warnings.filterwarnings("ignore", category=DeprecationWarning)
@@ -26,7 +25,7 @@ def check_model():
 Для  скрипта (озвучка → текст) годятся только первые две; `large_ctc` лучше, но тяжелее и дольше грузится.
 - v4_rnnt — новейшая модель Сбера (27.11.2026), Zapformer 238M, две головы raw/e2e: WER 5.99% против 9.51% у v3 RNN-T. Загружается тем же кастомным лоадером.
  '''
- model_name = "v4_rnnt"  # активная модель (новая SOTA ru+en, 238M, WER 5.99%)
+ model_name = models[-1] #"v4_rnnt"  # активная модель (новая SOTA ru+en, 238M, WER 5.99%)
  try:  # Проверка наличия файла (указываем полный путь, как это делает gigaam)
   cache_dir = "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/cache/gigaam"
   model = load_model(model_name, cache_dir ) # 4. Указываем корневой каталог, где лежит модель (GigaAM сам добавит /gigaam)
@@ -56,6 +55,37 @@ t = time.time()
 model = check_model()
 print(time.time() - t)
 threading.Thread(target=run_script, daemon=True).start()# print("Скрипт запущен заново.")
+
+def normalize_loudness(audio, sample_rate=16000, target_db=-20.0,
+                       max_gain_db=15.0, min_gain_db=-12.0,
+                       frame_ms=20, peak_ceiling=0.98):
+ '''Быстрая нормализация громкости куска (только numpy, без циклов по сэмплам).
+
+ Громкость считается по RMS «речевых» кадров, поэтому хвостовая тишина и
+ паузы не занижают усиление. Усиление ограничено, пик прижимается
+ лимитером, чтобы не было клиппинга.'''
+ x = np.asarray(audio, dtype=np.float32).flatten()
+ if x.size == 0:
+  return x
+ hop = max(1, int(sample_rate * frame_ms / 1000))
+ n = (x.size // hop) * hop
+ if n >= hop:
+  frames = x[:n].reshape(-1, hop)
+  frms = np.sqrt(np.mean(frames * frames, axis=1))
+  ref = np.percentile(frms, 95)
+  active = frms > max(1e-5, 0.1 * ref)
+  rms = np.sqrt(np.mean(frms[active] ** 2)) if active.any() else np.sqrt(np.mean(x * x))
+ else:
+  rms = np.sqrt(np.mean(x * x))
+ if rms <= 1e-7:
+  return x
+ target_rms = 10 ** (target_db / 20)
+ gain_db = float(np.clip(20 * np.log10(target_rms / rms), min_gain_db, max_gain_db))
+ y = x * (10 ** (gain_db / 20))
+ peak = float(np.max(np.abs(y)))
+ if peak > peak_ceiling:
+  y *= peak_ceiling / peak
+ return y.astype(np.float32, copy=False)
 
 def update_label(root, label, model, source_id):
  def record_and_process():
@@ -105,6 +135,7 @@ def update_label(root, label, model, source_id):
      if is_speech(0.030, array):
       print(f"Пауз обнаружено: {pause_count}")
       pause_count=0
+      array = normalize_loudness(array)
       message = model.transcribe(array)
       if message !=" " and len(message) >0:
        threading.Thread(target=process_text, args=(message,), daemon=True).start()

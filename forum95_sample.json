@@ -1,0 +1,968 @@
+{
+  "source": {
+    "section_url": "https://astrovedic.ucoz.ru/forum/95",
+    "section_title": "Статьи Финогеева",
+    "note": "ДЕМО: данные из архивной копии Wayback Machine (2026-11-04), не живой сайт",
+    "scraped_at": "2026-12-03T10:42:37.579444+00:00"
+  },
+  "stats": {
+    "section_pages_parsed": 1,
+    "topics_total": 25,
+    "topics_with_content": 1,
+    "posts_total": 3,
+    "unique_links": 94
+  },
+  "topics": [
+    {
+      "id": 2456,
+      "title": "Список статей Финогеева из журнала «7 Дней».",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2456-1",
+      "description": "Статьи, выложенные на сайте",
+      "pinned": true,
+      "replies": 10,
+      "views": 5163,
+      "author": "Strannik",
+      "last_post_date": "16.02.2018, 11:03",
+      "last_post_author": "stanevskaya",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 4054,
+      "title": "Цитаты из статей Финогеев",
+      "url": "https://astrovedic.ucoz.ru/forum/95-4054-1",
+      "description": "Взгляд на структуры програмного развития человека.",
+      "pinned": true,
+      "replies": 23,
+      "views": 4256,
+      "author": "eglive",
+      "last_post_date": "24.03.2014, 21:24",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 3971,
+      "title": "Язык руки и знаки смерти.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-3971-1",
+      "description": "",
+      "pinned": true,
+      "replies": 1,
+      "views": 5688,
+      "author": "eglive",
+      "last_post_date": "12.02.2014, 08:55",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 3970,
+      "title": "Полнота возврата.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-3970-1",
+      "description": "",
+      "pinned": true,
+      "replies": 1,
+      "views": 2641,
+      "author": "eglive",
+      "last_post_date": "11.02.2014, 18:41",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2003,
+      "title": "Вдогонку за рукой.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2003-1",
+      "description": "В.В.Финогеев.",
+      "pinned": true,
+      "replies": 10,
+      "views": 5815,
+      "author": "Strannik",
+      "last_post_date": "03.01.2013, 17:49",
+      "last_post_author": "vanlakos",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2914,
+      "title": "Можно ли по руке определить сексуальность человека?",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2914-1",
+      "description": "Из книги В. Шахиджаняна, «1001 вопрос про ЭТО»",
+      "pinned": true,
+      "replies": 2,
+      "views": 5098,
+      "author": "Strannik",
+      "last_post_date": "05.04.2012, 20:31",
+      "last_post_author": "Хлюпик",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2917,
+      "title": "Почему нам так важно верить предсказаниям.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2917-1",
+      "description": "В.В. Финогеев («Пресс-клуб XXI» 14 Января 2011 г.)",
+      "pinned": true,
+      "replies": 1,
+      "views": 2162,
+      "author": "Strannik",
+      "last_post_date": "28.03.2012, 11:55",
+      "last_post_author": "мартагона",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2913,
+      "title": "Будущее предупреждает о своем приходе.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2913-1",
+      "description": "Интервью с В. Финогеевым («Огонек», № 41 1998 г.)",
+      "pinned": true,
+      "replies": 3,
+      "views": 2998,
+      "author": "Strannik",
+      "last_post_date": "28.03.2012, 10:35",
+      "last_post_author": "мартагона",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2916,
+      "title": "Эксклюзивное интервью.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2916-1",
+      "description": "В.В Финогеев. («Пресс Клуб XXI» декабрь 2010 г.)",
+      "pinned": true,
+      "replies": 1,
+      "views": 2070,
+      "author": "Strannik",
+      "last_post_date": "23.03.2012, 16:44",
+      "last_post_author": "Strannik",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2912,
+      "title": "Новая Хирология. Причинно-следственная связь.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2912-1",
+      "description": "В.В. Финогеев (лекция на Фабрике звезд).",
+      "pinned": true,
+      "replies": 1,
+      "views": 2345,
+      "author": "Strannik",
+      "last_post_date": "23.03.2012, 14:15",
+      "last_post_author": "Strannik",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2911,
+      "title": "Почему предсказания случайной смерти самые надежные...",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2911-1",
+      "description": "В.В. Финогеев («Зеркало недели» № 2 1994 г.)",
+      "pinned": true,
+      "replies": 2,
+      "views": 2771,
+      "author": "Strannik",
+      "last_post_date": "23.03.2012, 14:04",
+      "last_post_author": "Strannik",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2910,
+      "title": "Я читаю судьбу на ваших черных ладонях.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2910-1",
+      "description": "Интервью с В. Финогеевым (журнал «Огонек» № 41 1998 г).",
+      "pinned": true,
+      "replies": 4,
+      "views": 2442,
+      "author": "Strannik",
+      "last_post_date": "22.03.2012, 16:36",
+      "last_post_author": "Strannik",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2909,
+      "title": "Лечить судьбу.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2909-1",
+      "description": "В.В. Финогеев (журнал «Огонек» № 1 1991г).",
+      "pinned": true,
+      "replies": 3,
+      "views": 2729,
+      "author": "Strannik",
+      "last_post_date": "22.03.2012, 16:21",
+      "last_post_author": "Strannik",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2908,
+      "title": "Хиромантия против судьбы.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2908-1",
+      "description": "В.В. Финогеев (журнал «Смена» № 6 1990 г).",
+      "pinned": true,
+      "replies": 7,
+      "views": 7387,
+      "author": "Strannik",
+      "last_post_date": "22.03.2012, 12:40",
+      "last_post_author": "Strannik",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2907,
+      "title": "По ту сторону случайной смерти.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2907-1",
+      "description": "В.В. Финогеев (журнал «Огонек» № 41 1990 г.) .",
+      "pinned": true,
+      "replies": 5,
+      "views": 7021,
+      "author": "Strannik",
+      "last_post_date": "22.03.2012, 12:11",
+      "last_post_author": "Strannik",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 2032,
+      "title": "Специалист по линии жизни.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-2032-1",
+      "description": "Интервью с В. Финогеевым («Коммерсантъ» № 40 2000 г.)",
+      "pinned": true,
+      "replies": 1,
+      "views": 7577,
+      "author": "Strannik",
+      "last_post_date": "02.01.2011, 01:07",
+      "last_post_author": "Strannik",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 1159,
+      "title": "Лекарство.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-1159-1",
+      "description": "",
+      "pinned": false,
+      "replies": 2,
+      "views": 1500,
+      "author": "Strannik",
+      "last_post_date": "13.06.2026, 19:15",
+      "last_post_author": "t43664556",
+      "section_id": "95",
+      "posts": [
+        {
+          "post_id": "9785",
+          "author": "Strannik",
+          "date": "Воскресенье, 14.03.2010, 12:03",
+          "text": "Лекарство. «Утром на щеке у сына появилось красное пятнышко. К вечеру оно заняло полщеки. На следующий день нос, лоб стали красными, шелушились и припухли. Наконец — подбородок. Лицо превратилось в маску. Я вызвала врача. Врач, немолодая женщина, нахмурилась: «Отек Квинке». Я что-то знала про это. Внутри поселилась тревога. Я спросила: «Это опасно?» — «Аллергическая реакция второй степени. Опустится ниже, может быть отек мышц гортани». У меня замерло сердце. «И что?» — «Тогда придется делать трахеотомию». Взглянула мне в глаза, пояснила: «Делается надрез трахеи и вставляется трубочка». Я онемела от ужаса. «Думаю, до этого не дойдет. Выпишу лекарства, должны снять». Присела к столу, вытащила толстую перьевую ручку. Водила рукой по бланку. Перо скрипело. Встала: «Если будет хуже, вызывайте «Скорую». Ушла. Я наказала дочери: «Смотри за ним». Сама бросилась в аптеку. Сыну было девять, дочери тринадцать. Лекарства ничего не сняли. Мне казалось, что покраснение по миллиметру идет к горлу. Через три дня я впала в отчаяние. Стала звонить всем подряд. Может, кто чего знает? Может, кто поможет, подскажет? Позвонила знакомой художнице. «Чего думать? Немедленно в Сергиев Посад. В Лавру. К Сергию Радонежскому». Во мне вспыхнула надежда. Дома я объявила: «Дети завтра не идут в школу». «Что ты задумала?» — спросила свекровь. «Мы едем в Сергиев Посад. К мощам Сергия». — «Да ты что? Ребенок болен, а она тащит его неизвестно куда! Отступись! Принимайте лекарства, как сказал врач, и все пройдет». Я промолчала, но решимости во мне не убавилось. Я просто внутренне отмахнулась от ее слов. Свекровь решила, что я не поеду. Будильник прозвенел в пять утра. За окном темень. Мороз 20 градусов. Дети встали безропотно... До этого они ни разу не были в храме. Свекровь встала стеной: «Не пущу! Ты погубишь ребенка! Мороз, ночь, он слабенький, еле стоит. Туда два часа ехать! Он не выдержит. Опомнись!» Впервые я рявкнула на свекровь: «Мы поедем, куда наметили. Мои дети, куда хочу, туда и везу». Она вышла в другую комнату и хлопнула дверью. Сопротивление свекрови вызвало во мне ярую решимость. Я была тверда как сталь. Ни тени сомнения. «Не есть, не пить, одеваться», — командовала я. Дети выполняли все беспрекословно. Мы вышли. Мороз и ветер выбили из глаз слезу. Темные фигуры прохожих в лунном свете, скрип снега под ногами. Мы крепко взялись за руки и пошли к метро. Доехали до вокзала, сели на электричку и через два часа были на месте. В электричке я объяснила детям: «Сначала будет исповедь». «Что это?» — спросил сын. «Если ты поступил плохо, обидел кого-нибудь, товарища например, или обманывал, надо сознаться, что это неправильно, что это грех, постараться так больше не делать и рассказать об этом священнику». Сын задумался. Я была очень серьезна, страх сжимал мое сердце. «Потом будет служба. Потом причащение. Делайте все, что будут делать люди кругом». В Сергиевом Посаде было еще холоднее, но ветра не было. Небо светлело. Через Красную воротную башню прошли на территорию монастыря. Шли за потоком людей. «Где будет служба?»—спросила я какую-то женщину. Та отозвалась приятным голосом, даже как-то ласково: «В Трапезной». Я ощутила волну благодарности и теплого чувства к незнакомке. Она улыбнулась. Мы миновали Успенский собор. На синих куполах его уже горели десятиконечные золотые звезды. Слева возвышалось длинное здание Трапезной. Стены ее, бугристые, желто-коричневые, нарядно сверкали в утреннем свете. Мы поднялись по ступенькам — Трапезная стоит на высоком подклете. Вошли внутрь, обдало теплом, запахом воска, ладана. Слышался монотонный говор. Я была рада, что успели к исповеди. Исповедовали несколько священников. К ним были очереди. Мы встали. Первой — дочь, за ней сын, я — последняя. Дети исполняли все безропотно, немного не путанно. Они встали, как другие, скрестив руки на груди. Это была первая исповедь в их жизни. Нашу очередь принимал высокий, худой чернобородый человек, одетый в черную рясу, вероятно, монах. После дочери я легонько подтолкнула сына вперед, он немного замедлил. Он сделал несколько шагов. Монах наклонил к нему голову, его лицо было светлым. Он долго говорил с сыном. Потом накрыл его голову широкой лентой с крестами и перекрестил. Потом мы прошли в помещение для службы. Народу было очень много. Началась служба. Скоро стало очень тепло. Мы расстегнули пальто. Я ощущала необыкновенный подъем. Ноги мои устали, потом я забыла о них. Я повторяла про себя слова, которые возглашались в храме, что-то я не понимала, что-то не могла расслышать, но пыталась. Дети крестились и кланялись в нужных местах, как все. От голосов певчих дрожало внутри. Где-то в середине службы священник повернул лицо и взмахнул руками. Люди запели Символ веры. Густое многоголосие лилось отовсюду, проходило сквозь тело, и оно отзывалось на каждый звук. Я ощутила покой и сопричастность всем людям в храме... После службы мы направились в Троицкий собор, к мощам Сергия Радонежского. Я сказала сыну: «Подойди и попроси преподобного Сергия помочь тебе поправиться, а потом что захочешь». О чем он еще просил, я не знаю. Он вышел, мне показалось, глаза его светились. Мы ехали обратно, я всматривалась в его лицо. Ничего не менялось, «маска» оставалась на месте. Я ни о чем не сожалела. Что будет, — сказала я себе, — то и будет. Дети мои сидели смирно, не просили есть, хотя ничего не ели, кроме половинки просфоры. Мы приехали домой. Свекровь не разговаривает, но у детей прекрасное состояние. Легли спать. Утром сын встает, у него совершенно чистое лицо. Я пошла, смотрю: все лицо очистилось. Ни пятнышка. Лицо белое, кожа гладкая, ни шелушинки». Свекровь, как увидела, заплакала и обрадовалась. Я испытывала счастье не только от выздоровления сына, но и от охватившей меня благодарности». Ни традиция, ни современные исследования не выявили кожных рисунков, однозначно указывающих на чудотворное исцеление.",
+          "links": [],
+          "images": []
+        },
+        {
+          "post_id": "9786",
+          "author": "Strannik",
+          "date": "Воскресенье, 14.03.2010, 12:04",
+          "text": "Тем не менее, некоторые любопытные линейные изображения могут быть найдены на руках нашей героини в детской зоне, одном из мест локации линий детей. На линии второго ребенка обнаруживаются два редких знака. Первый — знак Храма. Само название подчеркивает вполне определенные корреляции с нашим случаем. По утверждениям индийской традиции знак храма находился на подошве ноги земного воплощения бога Кришны. Мы некоторым образом вынуждены усматривать известное проявление божественного действия. Знак храма в общем случае выражает чистоту души, помыслов и значительные достижения, как профессиональные, так и статусные. Второй — рисунок рыбы. Знак также отмечался на левой пятке бога Кришны. Трактуется как материальные и социальные отличия благодаря одаренности и учености (рис. 4, храм — красный, рыба — желтый, линия ребенка — синий).",
+          "links": [
+            {
+              "url": "http://www.radikal.ru",
+              "text": "http://www.radikal.ru",
+              "source": "post"
+            }
+          ],
+          "images": [
+            "http://s017.radikal.ru/i440/1112/96/32ff7cdcce0a.jpg"
+          ]
+        },
+        {
+          "post_id": "88788",
+          "author": "t43664556",
+          "date": "Суббота, 13.06.2026, 19:15",
+          "text": "Болеть неприятно, но покупка таблеток не должна быть проблемой. Теперь я заказываю всё на https://aptechestvo.ru/ это онлайн-аптека в Нижнем Новгороде. В интернете цены ниже, а заказ можно забрать рядом с домом или оформить доставку.",
+          "links": [
+            {
+              "url": "https://aptechestvo.ru/",
+              "text": "https://aptechestvo.ru/",
+              "source": "post"
+            }
+          ],
+          "images": []
+        }
+      ],
+      "links": [
+        {
+          "url": "http://www.radikal.ru",
+          "text": "http://www.radikal.ru",
+          "source": "post",
+          "topic_id": 1159
+        },
+        {
+          "url": "https://aptechestvo.ru/",
+          "text": "https://aptechestvo.ru/",
+          "source": "post",
+          "topic_id": 1159
+        }
+      ],
+      "text_chars": 6916
+    },
+    {
+      "id": 6824,
+      "title": "Карта воздуха.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-6824-1",
+      "description": "",
+      "pinned": false,
+      "replies": 1,
+      "views": 844,
+      "author": "eglive",
+      "last_post_date": "11.08.2023, 13:27",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 6811,
+      "title": "Сбывшийся сон.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-6811-1",
+      "description": "",
+      "pinned": false,
+      "replies": 0,
+      "views": 891,
+      "author": "eglive",
+      "last_post_date": "23.08.2020, 16:25",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 6809,
+      "title": "Ангел больше не хромает.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-6809-1",
+      "description": "",
+      "pinned": false,
+      "replies": 0,
+      "views": 711,
+      "author": "eglive",
+      "last_post_date": "22.08.2020, 14:24",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 6808,
+      "title": "Угаданный Мбаппе.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-6808-1",
+      "description": "",
+      "pinned": false,
+      "replies": 1,
+      "views": 724,
+      "author": "eglive",
+      "last_post_date": "20.08.2020, 18:50",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 6807,
+      "title": "Вне закона.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-6807-1",
+      "description": "",
+      "pinned": false,
+      "replies": 0,
+      "views": 708,
+      "author": "eglive",
+      "last_post_date": "19.08.2020, 19:47",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 6806,
+      "title": "Разочарованный Д’Артаньян.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-6806-1",
+      "description": "",
+      "pinned": false,
+      "replies": 1,
+      "views": 724,
+      "author": "eglive",
+      "last_post_date": "18.08.2020, 18:40",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 6804,
+      "title": "Визуализация ветра.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-6804-1",
+      "description": "",
+      "pinned": false,
+      "replies": 1,
+      "views": 700,
+      "author": "eglive",
+      "last_post_date": "17.08.2020, 11:01",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    },
+    {
+      "id": 6803,
+      "title": "В окрестностях Эйнштейна.",
+      "url": "https://astrovedic.ucoz.ru/forum/95-6803-1",
+      "description": "",
+      "pinned": false,
+      "replies": 0,
+      "views": 755,
+      "author": "eglive",
+      "last_post_date": "16.08.2020, 16:25",
+      "last_post_author": "eglive",
+      "section_id": "95",
+      "posts": [],
+      "links": [],
+      "text_chars": 0
+    }
+  ],
+  "links": [
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2456-1",
+      "text": "Список статей Финогеева из журнала «7 Дней».",
+      "source": "topic",
+      "topic_id": 2456
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-4054-1",
+      "text": "Цитаты из статей Финогеев",
+      "source": "topic",
+      "topic_id": 4054
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-3971-1",
+      "text": "Язык руки и знаки смерти.",
+      "source": "topic",
+      "topic_id": 3971
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-3970-1",
+      "text": "Полнота возврата.",
+      "source": "topic",
+      "topic_id": 3970
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2003-1",
+      "text": "Вдогонку за рукой.",
+      "source": "topic",
+      "topic_id": 2003
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2914-1",
+      "text": "Можно ли по руке определить сексуальность человека?",
+      "source": "topic",
+      "topic_id": 2914
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2917-1",
+      "text": "Почему нам так важно верить предсказаниям.",
+      "source": "topic",
+      "topic_id": 2917
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2913-1",
+      "text": "Будущее предупреждает о своем приходе.",
+      "source": "topic",
+      "topic_id": 2913
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2916-1",
+      "text": "Эксклюзивное интервью.",
+      "source": "topic",
+      "topic_id": 2916
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2912-1",
+      "text": "Новая Хирология. Причинно-следственная связь.",
+      "source": "topic",
+      "topic_id": 2912
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2911-1",
+      "text": "Почему предсказания случайной смерти самые надежные...",
+      "source": "topic",
+      "topic_id": 2911
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2910-1",
+      "text": "Я читаю судьбу на ваших черных ладонях.",
+      "source": "topic",
+      "topic_id": 2910
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2909-1",
+      "text": "Лечить судьбу.",
+      "source": "topic",
+      "topic_id": 2909
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2908-1",
+      "text": "Хиромантия против судьбы.",
+      "source": "topic",
+      "topic_id": 2908
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2907-1",
+      "text": "По ту сторону случайной смерти.",
+      "source": "topic",
+      "topic_id": 2907
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2032-1",
+      "text": "Специалист по линии жизни.",
+      "source": "topic",
+      "topic_id": 2032
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-1159-1",
+      "text": "Лекарство.",
+      "source": "topic",
+      "topic_id": 1159
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6824-1",
+      "text": "Карта воздуха.",
+      "source": "topic",
+      "topic_id": 6824
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6811-1",
+      "text": "Сбывшийся сон.",
+      "source": "topic",
+      "topic_id": 6811
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6809-1",
+      "text": "Ангел больше не хромает.",
+      "source": "topic",
+      "topic_id": 6809
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6808-1",
+      "text": "Угаданный Мбаппе.",
+      "source": "topic",
+      "topic_id": 6808
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6807-1",
+      "text": "Вне закона.",
+      "source": "topic",
+      "topic_id": 6807
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6806-1",
+      "text": "Разочарованный Д’Артаньян.",
+      "source": "topic",
+      "topic_id": 6806
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6804-1",
+      "text": "Визуализация ветра.",
+      "source": "topic",
+      "topic_id": 6804
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6803-1",
+      "text": "В окрестностях Эйнштейна.",
+      "source": "topic",
+      "topic_id": 6803
+    },
+    {
+      "url": "http://astrovedic.ucoz.ru/",
+      "text": "Главная",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/",
+      "text": "Статьи Финогеева - Форум",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/register",
+      "text": "Регистрация",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-0-0-37",
+      "text": "RSS",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/0-0-1-34",
+      "text": "Новые сообщения",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/0-0-1-35",
+      "text": "Участники",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/0-0-0-36",
+      "text": "Правила форума",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/0-0-0-6",
+      "text": "Поиск",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-0-2",
+      "text": "2",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-0-3",
+      "text": "3",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-0-48",
+      "text": "48",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-0-49",
+      "text": "49",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/11",
+      "text": "Хиромантия",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95",
+      "text": "Статьи Финогеева",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2456-0-17",
+      "text": "16.02.2018, 11:03",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2456-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-4054-2",
+      "text": "2",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-4054-0-17",
+      "text": "24.03.2014, 21:24",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-4054-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-3971-0-17",
+      "text": "12.02.2014, 08:55",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-3971-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-3970-0-17",
+      "text": "11.02.2014, 18:41",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-3970-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2003-0-17",
+      "text": "03.01.2013, 17:49",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2003-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2914-0-17",
+      "text": "05.04.2012, 20:31",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2914-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2917-0-17",
+      "text": "28.03.2012, 11:55",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2917-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2913-0-17",
+      "text": "28.03.2012, 10:35",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2913-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2916-0-17",
+      "text": "23.03.2012, 16:44",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2916-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2912-0-17",
+      "text": "23.03.2012, 14:15",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2912-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2911-0-17",
+      "text": "23.03.2012, 14:04",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2911-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2910-0-17",
+      "text": "22.03.2012, 16:36",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2910-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2909-0-17",
+      "text": "22.03.2012, 16:21",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2909-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2908-0-17",
+      "text": "22.03.2012, 12:40",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2908-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2907-0-17",
+      "text": "22.03.2012, 12:11",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2907-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2032-0-17",
+      "text": "02.01.2011, 01:07",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-2032-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-1159-0-17",
+      "text": "13.06.2026, 19:15",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-1159-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6824-0-17",
+      "text": "11.08.2023, 13:27",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6824-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6811-0-17",
+      "text": "23.08.2020, 16:25",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6811-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6809-0-17",
+      "text": "22.08.2020, 14:24",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6809-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6808-0-17",
+      "text": "20.08.2020, 18:50",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6808-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6807-0-17",
+      "text": "19.08.2020, 19:47",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6807-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6806-0-17",
+      "text": "18.08.2020, 18:40",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6806-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6804-0-17",
+      "text": "17.08.2020, 11:01",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6804-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6803-0-17",
+      "text": "16.08.2020, 16:25",
+      "source": "section"
+    },
+    {
+      "url": "https://astrovedic.ucoz.ru/forum/95-6803-0-17-1",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://metrika.yandex.ru/stat/?id=21415675&from=informer",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "https://www.ucoz.ru/",
+      "text": "",
+      "source": "section"
+    },
+    {
+      "url": "http://www.radikal.ru",
+      "text": "http://www.radikal.ru",
+      "source": "post",
+      "topic_id": 1159
+    },
+    {
+      "url": "https://aptechestvo.ru/",
+      "text": "https://aptechestvo.ru/",
+      "source": "post",
+      "topic_id": 1159
+    }
+  ]
+}
