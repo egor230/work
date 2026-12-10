@@ -1144,8 +1144,10 @@ class RewasdApp(QMainWindow):
         self._applying_live = False
         self.mouse_engine = None
         self.start_mouse_engine()
-        # Как в оригинальном редакторе: эмуляция геймпада стартует сразу
-        self.auto_start_gamepad()
+        # Эмуляция геймпада НЕ запускается при открытии программы.
+        # Пользователь запускает её явно кнопкой «Запустить эмуляцию»
+        # (или вызовом `start_emulation()`). `auto_start_gamepad()` оставлен
+        # только как совместимый helper, но при старте не вызывается.
         self.apply_mouse_tuning()
         self.disable_mouse_dpi_backlight()
         # Если у активной игры есть макрос со скриншотом — поднять цепочку.
@@ -2641,7 +2643,8 @@ class RewasdApp(QMainWindow):
             self.status("Мышиный движок не запущен: " + str(exc)[:120])
 
     def auto_start_gamepad(self):
-        """Автозапуск эмуляции геймпада (как в AppController оригинала)."""
+        """Совместимый helper; при открытии программы НЕ вызывается.
+        Эмуляцию запускает пользователь явно через `toggle_emulation`."""
         try:
             self.start_emulation()
         except Exception as exc:
