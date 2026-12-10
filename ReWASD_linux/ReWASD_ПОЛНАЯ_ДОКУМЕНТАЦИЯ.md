@@ -237,21 +237,165 @@ xinput-id ищется по имени `USB OPTICAL MOUSE` (запасной id 
 
 - Рисунок контроллера, 25 интерактивных зон; зоны подписаны привязками;
   клик по зоне — ближайший центр среди всех содержащих точку зон.
-- Панель «Назначение клавиш» справа (ширина разделителем); списки без
+- **Профили геймпада** (`gamepad_profiles`, per-profile `trigger_modes`;
+  зеркалятся в `gamepad_data.profiles` / `gamepad_data.trigger_modes` /
+  `gamepad_data.last_profile`; `save_settings()` синхронизирует оба набора,
+  `_sync_gamepad_data_nested()`): выпадающий список **ПРОФИЛЬ ГЕЙМПАДА** +
+  кнопки **«Создать профиль» / «Удалить профиль» / «Сброс»** (стиль
+  существующих кнопок; внешний вид старых элементов не менялся).
+  - **Создать** (`new_gamepad_profile`): имя → копия маппингов и триггерных
+    режимов текущего профиля (за основу взят эталонный
+    `Editor_settings_for_Xbox360.py`, `ProfileManager.new_profile`);
+    новое имя не перезаписывает существующее; дубликаты отклоняются.
+  - **Сброс** (`reset_gamepad_profile`): `KEY_MAPPER.default_mapping()` +
+    очистка триггеров текущего профиля (с подтверждением).
+  - **Удалить** (`delete_gamepad_profile`): нельзя удалить `Default` и
+    последний профиль; после удаления выбирается `Default` (или первый);
+    триггерные режимы профиля удаляются (с подтверждением).
+  - Профиль `Default` (базовый; в эталоне — `Default`) создаётся
+    автоматически при загрузке, если пропал. При смене профиля привязки и
+    панель триггеров обновляются; при работающей эмуляции `Worker`
+    перезапускается. Существующие профили пользователя не перезаписываются.
+  - **Импорт из эталона**: `editor_for_Xbox360_app_settings.json`
+    (рядом с `Editor_settings_for_Xbox360.py`; там `profiles`,
+    `trigger_modes`, `last_profile`, `last_trigger_button`,
+    `last_trigger_mode`, общие `mouse_on`/`sens_x`/`sens_y`/`smooth`/`grab`
+    — в комбайне настройки уже хранятся в едином `settings.json`,
+    раздел `gamepad_data`). Добавлены без перезаписи совпадающих:
+    `race`, `gta`, `Obscure`, `Default`. В комбайне уже были `Default`,
+    `race`, `gta`; добавлен `Obscure`. Привязки и триггерные режимы
+    добавляются только в пустые места; совпадающие пользовательские данные
+    остаются. Старый формат в эталоне (dict-значения внутри `profiles`
+    вместо `trigger_modes`, `last_profile`, `sens`→`sens_x/sens_y`,
+    `KEY_*`→evdev) принимается `ProfileManager.load_profiles` в эталоне;
+    для комбайна конвертация выполнена один раз при переносе.
+- **Профиль `Indiana` добавлен** из
+  `xbox/xemu_profiles.json` (исходный Xemu-профиль **`india jones`, не
+  `Indiana`**). Ничего существующего не перезаписано; `trigger_modes` для
+  `Indiana` создана пустой, потому что в исходном Xemu-профиле нет
+  триггерных режимов. Бэкап перед правкой:
+  `/tmp/opencode/india_jones_20261210_102534/`;
+  полный бэкап при переносе остальных:
+  `/tmp/opencode/xemu_all_profiles_20261210_103938/`. Xemu использует **SDL
+  scancodes**; числа `keyboard_controller_scancode_map` перенесены на
+  физические `KEY_*` evdev, затем привязаны к Xbox360-кнопкам.
+
+  **Перенесены все исходные профили `xemu_profiles.json`; совпадающие
+  (уже существующие) не перезаписывались.** Поле `last_profile` (выбор
+  текущего профиля) не является профилем и не переносится. Пять исходных
+  профилей:
+
+  | Исходный Xemu-профиль | В ReWASD | Статус |
+  |---|---|---|
+  | `Default` | `Default` | имя уже есть; пользовательские привязки не тронуты |
+  | `ObsCure` | `ObsCure` | **добавлен** |
+  | `Silent Hill` | `Silent Hill` | **добавлен** |
+  | `india jones` | `Indiana` | перенесён; имя `Indiana` также добавлено; копии не дублированы |
+  | `obscure` | `obscure` | **добавлен**; отличается от `ObsCure` и прежнего `Obscure` |
+
+  Профили `Default`, `race`, `gta`, `Obscure`, `Indiana` и добавленные
+  `ObsCure`, `Silent Hill`, `obscure` остаются. Исходных Xemu-профилей,
+  которые не перенесены, нет; пустые `trigger_modes` созданы для добавленных
+  профилей, потому что в `xemu_profiles.json` нет trigger-настроек.
+  В комбайне Xbox360 нет отдельных `WHITE`/`BLACK`; исходные
+  `white`/`black` перенесены на LB/RB:
+  **`white` → `LEFT_SHOULDER`, `black` → `RIGHT_SHOULDER`** (в исходном
+  Xbox `White` слева, `Black` справа; на Xbox360 им соответствуют
+  бамперы LB/RB).
+
+  Полное соответствие `Indiana` (25 полей):
+
+  | Xemu `india jones` | Физическая клавиша (SDL scancode) | ReWASD `KEY_*` | Xbox360-кнопка |
+  |---|---|---|---|
+  | `a` | Keypad `.` (99) | `KEY_KPDOT` | `A` |
+  | `b` | Right Shift (229) | `KEY_RIGHTSHIFT` | `B` |
+  | `x` | Keypad `0` (98) | `KEY_KP0` | `X` |
+  | `y` | Keypad `1` (89) | `KEY_KP1` | `Y` |
+  | `dpad_left` | `J` (13) | `KEY_J` | `DPAD_LEFT` |
+  | `dpad_up` | `I` (12) | `KEY_I` | `DPAD_UP` |
+  | `dpad_right` | `L` (15) | `KEY_L` | `DPAD_RIGHT` |
+  | `dpad_down` | `K` (14) | `KEY_K` | `DPAD_DOWN` |
+  | `back` | Backspace (42) | `KEY_BACKSPACE` | `BACK` |
+  | `start` | Keypad Enter (88) | `KEY_KPENTER` | `START` |
+  | `guide` | Left GUI (227) | `KEY_LEFTMETA` | `GUIDE` |
+  | `white` | Keypad `7` (95) | `KEY_KP7` | `LEFT_SHOULDER` |
+  | `black` | Keypad `2` (90) | `KEY_KP2` | `RIGHT_SHOULDER` |
+  | `lstick_btn` | `N` (17) | `KEY_N` | `LEFT_THUMB_PRESSED` |
+  | `rstick_btn` | `M` (16) | `KEY_M` | `RIGHT_THUMB_PRESSED` |
+  | `lstick_up` | `Up` (82) | `KEY_UP` | `LEFT_THUMB_UP` |
+  | `lstick_left` | `Left` (80) | `KEY_LEFT` | `LEFT_THUMB_LEFT` |
+  | `lstick_right` | `Right` (79) | `KEY_RIGHT` | `LEFT_THUMB_RIGHT` |
+  | `lstick_down` | `Down` (81) | `KEY_DOWN` | `LEFT_THUMB_DOWN` |
+  | `rstick_up` | Keypad `8` (96) | `KEY_KP8` | `RIGHT_THUMB_UP` |
+  | `rstick_left` | Keypad `4` (92) | `KEY_KP4` | `RIGHT_THUMB_LEFT` |
+  | `rstick_right` | Keypad `6` (94) | `KEY_KP6` | `RIGHT_THUMB_RIGHT` |
+  | `rstick_down` | Keypad `5` (93) | `KEY_KP5` | `RIGHT_THUMB_DOWN` |
+  | `ltrigger` | Keypad `3` (91) | `KEY_KP3` | `LEFT_TRIGGER` |
+  | `rtrigger` | Keypad `1` (89) | `KEY_KP1` | `RIGHT_TRIGGER` |
+
+- Панель «Назначение клавиш» справа; списки без
   префиксов, мышь первыми; боковая правая = `XBUTTON2` (в `Worker` —
   `BTN_EXTRA`, у pynput — `button9`), сохраняется как `XBUTTON2`.
-- Ползунки «Чувств. X/Y» (1–15), флажки **«Мышь»**, **«Сглаживание»**,
-  **«Захват клавиатуры»**; сохраняются в `settings.json`, изменение при
+- **Ширина панели «Назначение клавиш»** меняется перетаскиванием
+  разделителя `gamepad_split`. Панель `QScrollArea` **не** `setFixedWidth`;
+  `setMinimumWidth(120)`, `setMaximumWidth(...)`, `Expanding`; при расширении
+  заполняет освобождённую ширину, при сужении появляются полосы прокрутки.
+  По умолчанию `gamepad_split_sizes = [700, 300]`; при каждом
+  `splitterMoved` `on_gamepad_split_moved()` записывает `list(sp.sizes())`
+  в `settings.json` (`gamepad_split_sizes`) через `save_settings(live=False)`;
+  при следующем запуске `setSizes(saved)`; сохранённый размер можно менять
+  снова. Сигнал из Qt `splitterMoved(pos,index)` подключён без аргументов.
+  Проверено: `setSizes` → save → reload, реальная ширина `QScrollArea`
+  меняется; старый `scroll.setFixedWidth(330)` удалён.
+- **Панель триггерных режимов** (как в эталонном редакторе; добавлена
+  без изменений старого вида): **Триггер:** (любая из 25 кнопок геймпада
+  с понятными подписями) + **Удержать / Повтор** + **«Клавиатура»**
+  (выбор `KEY_*` через `VirtualKeyboard`) + **«Очистить»** + статус
+  `КНОПКА: Клавиша (Удержание/Повтор)` / `КНОПКА: обычный`.
+  Триггерный режим (`set_trigger_mode`, `clear_trigger_mode`) хранится
+  **отдельно** от обычного маппинга:
+  `trigger_modes[профиль][кнопка] = {"key": "KEY_X", "mode": "hold"|"repeat"}`;
+  одна кнопка геймпада может иметь и обычное нажатие, и hold/repeat.
+  «Очистить» не трогает обычную привязку. Панель per-profile;
+  `_sync_trigger_ui()` восстанавливает выбор из `last_trigger_button` /
+  `last_trigger_mode` и первой настроенной кнопки. Режим `hold` —
+  переключение по нажатию (value=1); `repeat` — пульсация 0,1 с
+  (50 мс вкл + 50 мс выкл); итоговое состояние кнопки =
+  **удержание ИЛИ повтор-импульс ИЛИ обычное нажатие**. Применимо к
+  `SIMPLE_BUTTONS`: A, B, X, Y, LB, RB, LT, RT, Guide, Back, Start,
+  LS/RS (нажатие стиков); D-pad и направления стиков обрабатываются
+  немедленно, hold/repeat на них не действуют.
+- Ползунки «Чувств. X/Y» (1–15), флажки «Мышь», «Сглаживание»,
+  «Захват клавиатуры»; сохраняются в `settings.json`, изменение при
   работающей эмуляции перезапускает поток. По умолчанию `grab: false`
   (клавиатура не захватывается, набор текста в других программах работает).
-- Кнопки «Запустить эмуляцию»/«Остановить»; автостарт при запуске программы.
+- **Одна кнопка запуска/остановки** (видимая `btn_start`; `btn_stop`
+  оставлен скрытым только для совместимости старого кода): остановлено —
+  обычная **«Запустить эмуляцию»**; запущено — жёлтая
+  (`#F8C000`, accent кнопок `#primary`) **«Остановить»**; и обратно.
+  - **Без искусственной задержки запуска.** Нажатие
+    **«Запустить эмуляцию»** сразу вызывает `start_emulation()`; эмуляция
+    запускается, кнопка становится жёлтой «Остановить».
+  - Нажатие **«Остановить»** сразу вызывает `stop_emulation()`;
+    остановка без задержки; кнопка возвращается к «Запустить эмуляцию».
+  - `toggle_emulation()` — единый обработчик `btn_start`.
+    **Защита от двойных нажатий:** повторный `clicked` в течение
+    `QApplication.doubleClickInterval()` (мс; clamp 100…1000) после
+    последнего принятого нажатия игнорируется. Отметка времени
+    `_gp_last_toggle_ts` ставится `time_module.monotonic()`. Первый клик
+    обрабатывается немедленно; повторные клики внутри интервала быстрого
+    двойного клика не запускают/останавливают эмуляцию повторно. Это
+    **не задержка перед стартом**, только подавление лишних нажатий;
+    прямые вызовы `start_emulation()` / `stop_emulation()` не задерживаются.
+  - `_set_gp_running_ui(running)` меняет текст, цвет, tooltip;
+    `_set_gp_running_ui(True)` при запуске, `_set_gp_running_ui(False)`
+    при остановке. Автостарт при запуске программы; при ошибке /
+    завершении `Worker` (`on_worker_finished`) состояние возвращается к
+    «Запустить эмуляцию».
 - Режим «Редактировать зоны» (кнопка жёлтая): зоны двигаются, колесо
   приближает, ЛКМ по пустому месту двигает картинку. Повторное нажатие
   сохраняет зоны/масштаб/сдвиг; при запуске выключен, при смене вкладки
   сбрасывается.
-- Триггерные режимы `hold`/`repeat` читаются из `gamepad_data.trigger_modes`;
-  хранятся отдельно от обычных привязок. Для D-pad/стиков не используются
-  (нет панели триггеров).
 
 ### 5.5. Вкладка «Макросы»
 
@@ -410,7 +554,8 @@ sudo не останавливает программу. Рецепт и про�
 | `mouse_tuning` (в `mouse_data`) | По профилям: `sens` (25…300), `accel` (−100…100), `click_mode`, `y_down` (−30…30), `y_delay_step`, `y_delay_sec` |
 | `mouse_tuning_split_sizes` | Высоты блоков вкладки «Настройка мыши» |
 | `gamepad_data` | Профили, `trigger_modes`, зоны, `image_path`, `mouse_on`, `sens_x/y`, `smooth`, `grab` |
-| `gamepad_map`, `gamepad_profiles`, `current_gamepad_profile` | Рабочее состояние геймпада |
+| `gamepad_map`, `gamepad_profiles`, `current_gamepad_profile`, `gamepad_profile_names` | Рабочее состояние геймпада; per-profile привязки |
+| `trigger_modes` | hold/repeat по профилям: `trigger_modes[профиль][кнопка] = {"key": "KEY_X", "mode": "hold"|"repeat"}` (зеркало `gamepad_data.trigger_modes`) |
 | `gamepad_zone_geometry`, `gamepad_zoom`, `gamepad_pan`, `gamepad_split_sizes` | Зоны/зум/сдвиг/панели геймпада |
 | `voice_data` | `Gamer` (команды), `last_pfofile`, `start_startup`, `split_sizes` |
 | `macro_data` | Скриншоты по профилям: `_shots`, `_active`, координаты, клавиши, скрипты |
@@ -719,7 +864,7 @@ sudo python3 mouse_hid_tool.py sweep       # эксперименты
 
 | Ограничение | Причина |
 |---|---|
-| hold/repeat для D-pad и стиков | Нет панели триггеров в комбайне |
+| hold/repeat для D-pad и направлений стиков | Обрабатываются немедленно; hold/repeat применимы только к `SIMPLE_BUTTONS` (кнопки + нажатие стиков). Панель триггеров есть (§5.4); настроенные для D-pad/стиков режимы сохраняются в JSON, но движок их для этих кнопок игнорирует |
 | `open_mouse_app()` создаёт второй `MouseSettingApp` с `os._exit(0)` | Пункт меню не подключён, код латентен |
 | Режим «Мышь» не перехватывает физическую мышь | Поведение эталонного редактора Xbox 360 |
 | Задержка 150 мс перед снимком настроек | Меньше — ложный вопрос о сохранении из-за автоподгонки колонок |

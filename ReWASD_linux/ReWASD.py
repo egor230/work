@@ -1324,6 +1324,7 @@ class RewasdApp(QMainWindow):
         открытии окна и при явном подтверждении сохранения в confirm_unsaved().
         """
         try:
+            self._sync_gamepad_data_nested()   # профили/триггеры геймпада -> gamepad_data
             merged = dict(self.data)
             try:
                 disk = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"), strict=False)
@@ -1677,16 +1678,37 @@ class RewasdApp(QMainWindow):
             self.gp_profile.setCurrentText(cur)
         self.gp_profile.currentTextChanged.connect(self.on_gamepad_profile)
         head.addWidget(self.gp_profile)
+        # Управление профилями геймпада (как в эталонном редакторе Xbox 360:
+        # СОЗДАТЬ / УДАЛИТЬ / СБРОС). Ничего существующего не перекрашиваем —
+        # просто добавляем кнопки тем же стилем.
+        self.gp_new = QPushButton("Создать профиль")
+        self.gp_new.setObjectName("secondary")
+        self.gp_new.setToolTip("Создать новый профиль геймпада (копия текущего)")
+        self.gp_new.clicked.connect(self.new_gamepad_profile)
+        head.addWidget(self.gp_new)
+        self.gp_delete = QPushButton("Удалить профиль")
+        self.gp_delete.setObjectName("secondary")
+        self.gp_delete.setToolTip("Удалить текущий профиль геймпада")
+        self.gp_delete.clicked.connect(self.delete_gamepad_profile)
+        head.addWidget(self.gp_delete)
+        self.gp_reset = QPushButton("Сброс")
+        self.gp_reset.setObjectName("secondary")
+        self.gp_reset.setToolTip("Сбросить привязки и триггерные режимы текущего профиля")
+        self.gp_reset.clicked.connect(self.reset_gamepad_profile)
+        head.addWidget(self.gp_reset)
         head.addStretch()
         self.btn_start = QPushButton("▶  Запустить эмуляцию")
-        self.btn_start.setObjectName("primary")
-        self.btn_start.clicked.connect(self.start_emulation)
+        self.btn_start.setObjectName("secondary")   # остановленное состояние: обычная кнопка
+        self.btn_start.setToolTip("Запустить эмуляцию геймпада")
+        self.btn_start.clicked.connect(self.toggle_emulation)
         head.addWidget(self.btn_start)
-        self.btn_stop = QPushButton("■  Остановить")
+        # Совместимость со старым кодом: `btn_stop` существует, но НЕ показывается.
+        # В интерфейсе ровно одна кнопка: `btn_start` → «Запустить»/«Остановить».
+        self.btn_stop = QPushButton("■  Остановить", self)
         self.btn_stop.setObjectName("secondary")
         self.btn_stop.clicked.connect(self.stop_emulation)
         self.btn_stop.setEnabled(False)
-        head.addWidget(self.btn_stop)
+        self.btn_stop.setVisible(False)
         lay.addLayout(head)
 
         body = QHBoxLayout()
@@ -1718,7 +1740,13 @@ class RewasdApp(QMainWindow):
             grid.addWidget(lb, i, 0)
             grid.addWidget(cb, i, 1)
         scroll.setWidget(gridw)
-        scroll.setFixedWidth(330)
+        # Панель «Назначение клавиш» меняет ширину через `gamepad_split`.
+        # НЕ `setFixedWidth`: раньше `QScrollArea` всегда оставалась 330 px.
+        scroll.setMinimumWidth(120)
+        scroll.setMaximumWidth(16777215)
+        scroll.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         right.addWidget(scroll, 1)
         self.log_label = QLabel("Лог эмуляции: ожидание")
         self.log_label.setObjectName("muted")
@@ -1775,6 +1803,56 @@ class RewasdApp(QMainWindow):
         self.btn_edit_zones.toggled.connect(self.on_edit_zones)
         srow.addWidget(self.btn_edit_zones)
         lay.addLayout(srow)
+
+        # ---- Панель триггерных режимов (как в эталонном редакторе Xbox 360) ----
+        # Обычные привязки и hold/repeat хранятся ОТДЕЛЬНО, по профилям:
+        # trigger_modes[профиль][кнопка] = {"key": "KEY_X", "mode": "hold"|"repeat"}.
+        trow = QHBoxLayout()
+        trow.addWidget(QLabel("Триггер:"))
+        self.trigger_button_combo = QComboBox()
+        self.trigger_button_combo.setFixedWidth(170)
+        _trigger_friendly = {
+            "A": "A", "B": "B", "X": "X", "Y": "Y",
+            "LEFT_SHOULDER": "LB (левый бампер)", "RIGHT_SHOULDER": "RB (правый бампер)",
+            "LEFT_TRIGGER": "LT (левый триггер)", "RIGHT_TRIGGER": "RT (правый триггер)",
+            "GUIDE": "Guide", "BACK": "Back", "START": "Start",
+            "DPAD_UP": "D-pad ↑", "DPAD_DOWN": "D-pad ↓",
+            "DPAD_LEFT": "D-pad ←", "DPAD_RIGHT": "D-pad →",
+            "LEFT_THUMB_UP": "Левый стик ↑", "LEFT_THUMB_DOWN": "Левый стик ↓",
+            "LEFT_THUMB_LEFT": "Левый стик ←", "LEFT_THUMB_RIGHT": "Левый стик →",
+            "LEFT_THUMB_PRESSED": "LS (нажатие левого стика)",
+            "RIGHT_THUMB_UP": "Правый стик ↑", "RIGHT_THUMB_DOWN": "Правый стик ↓",
+            "RIGHT_THUMB_LEFT": "Правый стик ←", "RIGHT_THUMB_RIGHT": "Правый стик →",
+            "RIGHT_THUMB_PRESSED": "RS (нажатие правого стика)",
+        }
+        _logical_names = sorted(set(z[1] for z in ZONE_DEFINITIONS))
+        for _logical in _logical_names:
+            self.trigger_button_combo.addItem(_trigger_friendly.get(_logical, _logical), _logical)
+        self.trigger_button_combo.currentIndexChanged.connect(self.on_trigger_button_changed)
+        trow.addWidget(self.trigger_button_combo)
+
+        self.trigger_mode_combo = QComboBox()
+        self.trigger_mode_combo.setFixedWidth(110)
+        self.trigger_mode_combo.addItem("Удержать", "hold")
+        self.trigger_mode_combo.addItem("Повтор", "repeat")
+        self.trigger_mode_combo.currentIndexChanged.connect(self.on_trigger_mode_changed)
+        trow.addWidget(self.trigger_mode_combo)
+
+        self.trigger_key_btn = QPushButton("Клавиатура")
+        self.trigger_key_btn.setObjectName("secondary")
+        self.trigger_key_btn.clicked.connect(self.on_trigger_key_clicked)
+        trow.addWidget(self.trigger_key_btn)
+
+        self.trigger_clear_btn = QPushButton("Очистить")
+        self.trigger_clear_btn.setObjectName("secondary")
+        self.trigger_clear_btn.clicked.connect(self.on_trigger_clear)
+        trow.addWidget(self.trigger_clear_btn)
+
+        self.trigger_status_label = QLabel("")
+        self.trigger_status_label.setObjectName("muted")
+        self.trigger_status_label.setWordWrap(True)
+        trow.addWidget(self.trigger_status_label, 1)
+        lay.addLayout(trow)
         return page
 
     # -------------------- настройка мыши по профилям --------------------
@@ -3862,6 +3940,8 @@ class RewasdApp(QMainWindow):
                 if b:
                     b.setText(key.replace("KEY_", ""))
             self.status("Профиль геймпада: " + name)
+            self._sync_trigger_ui()       # панель триггеров для этого профиля
+            self._update_trigger_status()
             self._schedule_live_apply()
 
     def refresh_profile_combos(self):
@@ -4069,6 +4149,262 @@ class RewasdApp(QMainWindow):
             if isinstance(container, dict) and profile in container:
                 container[profile][logical] = value
 
+
+    # -------------------- профили геймпада + триггерные режимы --------------------
+    def _gp_profiles(self):
+        return self.data.setdefault("gamepad_profiles", {})
+
+    def _gp_trigger_modes(self):
+        return self.data.setdefault("trigger_modes", {})
+
+    def _current_gp_profile(self):
+        return self.data.get("current_gamepad_profile", "Default")
+
+    def _sync_gamepad_data_nested(self):
+        """Зеркалить профили/триггеры геймпада в `gamepad_data`.
+
+        `gamepad_data` — источник при загрузке (`load_settings`), а рабочие
+        копии интерфейса — `gamepad_profiles`, `trigger_modes`,
+        `current_gamepad_profile`, `gamepad_map`. Держим оба набора в
+        согласии, чтобы новые профили и триггерные режимы не терялись.
+        """
+        try:
+            gp = self.data.setdefault("gamepad_data", {})
+            gp["profiles"] = self.data.setdefault("gamepad_profiles", {})
+            gp["trigger_modes"] = self.data.setdefault("trigger_modes", {})
+            gp["last_profile"] = self._current_gp_profile()
+            gp["mouse_on"] = bool(self.data.get("mouse_on", False))
+            sens_x = int(self.data.get("sens_x", 6))
+            sens_y = int(self.data.get("sens_y", 6))
+            gp["sens_x"] = sens_x
+            gp["sens_y"] = sens_y
+            gp["sens"] = sens_x          # совместимость со старыми версиями
+            gp["smooth"] = bool(self.data.get("smooth", True))
+            gp["grab"] = bool(self.data.get("grab", False))
+            trigger_button = getattr(self, "trigger_button_combo", None)
+            trigger_mode = getattr(self, "trigger_mode_combo", None)
+            if trigger_button is not None:
+                gp["last_trigger_button"] = trigger_button.currentData()
+            if trigger_mode is not None:
+                gp["last_trigger_mode"] = trigger_mode.currentIndex()
+        except Exception:
+            pass
+
+    def _refresh_gp_profile_list(self, select_name=None):
+        """Перестроить выпадающий список профилей геймпада и выбрать профиль."""
+        profiles = self._gp_profiles()
+        names = list(profiles.keys())
+        self.data["gamepad_profile_names"] = names
+        combo = getattr(self, "gp_profile", None)
+        if combo is not None:
+            combo.blockSignals(True)
+            combo.clear()
+            combo.addItems(names)
+            target = select_name or self._current_gp_profile()
+            if target in names:
+                combo.setCurrentText(target)
+            elif names:
+                combo.setCurrentIndex(0)
+            combo.blockSignals(False)
+        chosen = select_name or self._current_gp_profile()
+        if chosen in profiles:
+            self.on_gamepad_profile(chosen)
+
+    def _gp_restart_if_running(self):
+        if self.worker and self.worker.isRunning():
+            self.start_emulation()
+
+    def new_gamepad_profile(self):
+        """Создать профиль геймпада — копия текущего (как `ProfileManager.new_profile`)."""
+        name, ok = QInputDialog.getText(self, "Создать профиль геймпада", "Имя профиля:")
+        if not ok or not name.strip():
+            return
+        name = name.strip()
+        profiles = self._gp_profiles()
+        if name in profiles:
+            QMessageBox.warning(self, "Ошибка", "Профиль уже существует")
+            return
+        current = self._current_gp_profile()
+        template = current if current in profiles else (next(iter(profiles), None))
+        source = profiles.get(template) if template else None
+        profiles[name] = dict(source) if isinstance(source, dict) and source \
+            else KEY_MAPPER.default_mapping()
+        triggers = self._gp_trigger_modes()
+        if template and template in triggers:
+            triggers[name] = {k: v.copy() for k, v in triggers[template].items()
+                              if isinstance(v, dict)}
+        else:
+            triggers.setdefault(name, {})
+        self.data["current_gamepad_profile"] = name
+        self.data["gamepad_map"] = dict(profiles[name])
+        self._refresh_gp_profile_list(select_name=name)
+        self._sync_trigger_ui()
+        self._update_trigger_status()
+        self._sync_gamepad_data_nested()
+        self.save_settings()
+        self.status("Профиль геймпада добавлен: " + name)
+
+    def delete_gamepad_profile(self):
+        """Удалить текущий профиль геймпада (кроме 'Default', последний не удаляем)."""
+        name = self._current_gp_profile()
+        profiles = self._gp_profiles()
+        if name == "Default":
+            QMessageBox.warning(self, "Ошибка", "Нельзя удалить 'Default'")
+            return
+        if len(profiles) <= 1:
+            QMessageBox.warning(self, "Ошибка", "Нельзя удалить последний профиль")
+            return
+        answer = QMessageBox.question(
+            self, "Подтверждение", f"Удалить профиль геймпада '{name}'?")
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        del profiles[name]
+        triggers = self._gp_trigger_modes()
+        triggers.pop(name, None)
+        fallback = "Default" if "Default" in profiles else next(iter(profiles), "Default")
+        self.data["current_gamepad_profile"] = fallback
+        fallback_map = profiles.get(fallback, KEY_MAPPER.default_mapping())
+        self.data["gamepad_map"] = dict(fallback_map)
+        self._refresh_gp_profile_list(select_name=fallback)
+        self._sync_trigger_ui()
+        self._update_trigger_status()
+        self._sync_gamepad_data_nested()
+        self.save_settings()
+        self.status("Профиль геймпада удалён: " + name)
+
+    def reset_gamepad_profile(self):
+        """Сбросить привязки и триггерные режимы текущего профиля."""
+        answer = QMessageBox.question(
+            self, "Подтверждение", "Сбросить привязки геймпада?")
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        name = self._current_gp_profile()
+        profiles = self._gp_profiles()
+        profiles[name] = KEY_MAPPER.default_mapping()
+        self._gp_trigger_modes()[name] = {}
+        self.data["gamepad_map"] = dict(profiles[name])
+        for logical, key in self.data["gamepad_map"].items():
+            cb = self.gamepad_combos.get(logical)
+            if cb is not None:
+                cb.blockSignals(True); set_assign_combo(cb, key); cb.blockSignals(False)
+            b = self.kb_buttons.get(logical)
+            if b:
+                b.setText(str(key).replace("KEY_", ""))
+        if hasattr(self, "gamepad"):
+            self.gamepad.update_all_bindings(self.data["gamepad_map"])
+        self._sync_trigger_ui()
+        self._update_trigger_status()
+        self._sync_gamepad_data_nested()
+        self.save_settings()
+        self.status("Профиль геймпада сброшен: " + name)
+
+    def set_trigger_mode(self, logical, mode, key):
+        """Триггерный режим (hold/repeat) для кнопки — ОТДЕЛЬНО от обычного маппинга,
+        per-profile. `key` — код evdev (KEY_X); `mode` — 'hold'|'repeat'."""
+        key = str(key or "").strip()
+        if not logical or not key:
+            return
+        if mode not in ("hold", "repeat"):
+            mode = "hold"
+        profile = self._current_gp_profile()
+        per_profile = self._gp_trigger_modes().setdefault(profile, {})
+        per_profile[logical] = {"key": key, "mode": mode}
+
+    def clear_trigger_mode(self, logical):
+        """Удалить триггерный режим; обычный маппинг НЕ трогается."""
+        profile = self._current_gp_profile()
+        per_profile = self._gp_trigger_modes().get(profile, {})
+        if logical in per_profile:
+            del per_profile[logical]
+
+    def on_trigger_button_changed(self, *_args):
+        self._update_trigger_status()
+
+    def on_trigger_mode_changed(self, *_args):
+        self._update_trigger_status()
+
+    def on_trigger_key_clicked(self):
+        """Назначить клавишу для триггерного режима выбранной кнопки."""
+        logical = self.trigger_button_combo.currentData()
+        mode_combo = self.trigger_mode_combo
+        mode = mode_combo.currentData() if mode_combo.currentData() in ("hold", "repeat") \
+            else ("hold" if mode_combo.currentIndex() == 0 else "repeat")
+
+        def callback(key):
+            self.set_trigger_mode(logical, mode, key)
+            self._sync_gamepad_data_nested()
+            self.save_settings()   # живой перезапуск движков внутри save_settings
+            self._update_trigger_status()   # НЕ _sync_trigger_ui: вернёт старый выбор
+
+        VirtualKeyboard(self, callback).exec()
+
+    def on_trigger_clear(self):
+        """Очистить триггерный режим выбранной кнопки."""
+        logical = self.trigger_button_combo.currentData()
+        self.clear_trigger_mode(logical)
+        self._sync_gamepad_data_nested()
+        self.save_settings()
+        self._update_trigger_status()
+
+    def _update_trigger_status(self):
+        trigger_button = getattr(self, "trigger_button_combo", None)
+        label = getattr(self, "trigger_status_label", None)
+        if trigger_button is None or label is None:
+            return
+        logical = trigger_button.currentData()
+        per_profile = self._gp_trigger_modes().get(self._current_gp_profile(), {})
+        val = per_profile.get(logical)
+        if isinstance(val, dict) and val.get("key"):
+            key_display = KEY_MAPPER.to_display(val.get("key", ""))
+            mode_display = "Удержание" if val.get("mode", "hold") == "hold" else "Повтор"
+            label.setText(f"{logical}: {key_display} ({mode_display})")
+        else:
+            label.setText(f"{logical}: обычный")
+
+    def _sync_trigger_ui(self):
+        """Восстановить выбранную кнопку/режим триггера (и из профиля,
+        и из последнего выбора пользователя в прошлый раз)."""
+        trigger_button = getattr(self, "trigger_button_combo", None)
+        trigger_mode = getattr(self, "trigger_mode_combo", None)
+        if trigger_button is None or trigger_mode is None:
+            return
+        trigger_modes = self._gp_trigger_modes().get(self._current_gp_profile(), {})
+        gp = self.data.get("gamepad_data", {}) or {}
+        saved_trigger_button = gp.get("last_trigger_button")
+        saved_trigger_mode = gp.get("last_trigger_mode")
+        target_logical = None
+        target_mode = None
+
+        if saved_trigger_button:
+            idx = trigger_button.findData(saved_trigger_button)
+            if idx >= 0:
+                target_logical = saved_trigger_button
+                saved = trigger_modes.get(target_logical)
+                if isinstance(saved, dict):
+                    target_mode = saved.get("mode", "hold")
+                elif saved_trigger_mode is not None:
+                    target_mode = "hold" if saved_trigger_mode == 0 else "repeat"
+
+        if not target_logical:
+            for logical, val in trigger_modes.items():
+                if isinstance(val, dict):
+                    target_logical = logical
+                    target_mode = val.get("mode", "hold")
+                    break
+
+        if target_logical:
+            idx = trigger_button.findData(target_logical)
+            if idx >= 0:
+                trigger_button.blockSignals(True)
+                trigger_button.setCurrentIndex(idx)
+                trigger_button.blockSignals(False)
+            if target_mode:
+                mode_idx = 0 if target_mode == "hold" else 1
+                trigger_mode.blockSignals(True)
+                trigger_mode.setCurrentIndex(mode_idx)
+                trigger_mode.blockSignals(False)
+        self._update_trigger_status()
+
     def on_key_changed(self, logical, value):
         self._set_gamepad_binding(logical, value)
         b = self.kb_buttons.get(logical)
@@ -4128,6 +4464,62 @@ class RewasdApp(QMainWindow):
         self.data["grab"] = bool(self.chk_grab.isChecked())
         self.save_settings()   # живой перезапуск делает apply_settings_live
 
+    def _set_gp_running_ui(self, running):
+        """Кнопка запуска переключается: обычная «Запустить» →
+        жёлтая «Остановить» (и обратно); одна видимая кнопка."""
+        btn_start = getattr(self, "btn_start", None)
+        btn_stop = getattr(self, "btn_stop", None)
+        running = bool(running)
+        if btn_start is not None:
+            if running:
+                btn_start.setText("■  Остановить")
+                btn_start.setObjectName("primary")   # жёлтая акцентная кнопка
+                btn_start.setStyleSheet(
+                    "QPushButton#primary { background:#F8C000; color:#141414; "
+                    "border:1px solid #F8C000; min-height:34px; }"
+                    "QPushButton#primary:hover { background:#FFD21A; border-color:#FFD21A; }"
+                    "QPushButton#primary:pressed { background:#E0B000; }")
+                btn_start.setToolTip("Остановить эмуляцию геймпада")
+            else:
+                btn_start.setText("▶  Запустить эмуляцию")
+                btn_start.setObjectName("secondary")   # обычная кнопка
+                btn_start.setStyleSheet("")
+                btn_start.setToolTip("Запустить эмуляцию геймпада")
+            btn_start.setEnabled(True)
+            try:
+                style = btn_start.style()
+                style.unpolish(btn_start); style.polish(btn_start); btn_start.update()
+            except Exception:
+                pass
+        if btn_stop is not None:
+            btn_stop.setEnabled(running)
+
+    def toggle_emulation(self):
+        """Одна кнопка без искусственной задержки; защита от двойного нажатия.
+
+        Первый клик сразу запускает / останавливает. Повторный `clicked`
+        той же физической двойной активации в течение интервала
+        `QApplication.doubleClickInterval()` игнорируется, чтобы быстрый
+        двойной клик не сразу вернул кнопку обратно."""
+        if getattr(self, "_closing", False):
+            return
+        now = time_module.monotonic()
+        last = float(getattr(self, "_gp_last_toggle_ts", 0.0) or 0.0)
+        try:
+            from PyQt6.QtWidgets import QApplication
+            debounce_ms = int(QApplication.doubleClickInterval())
+        except Exception:
+            debounce_ms = 400
+        debounce_ms = max(100, min(1000, debounce_ms))   # защита, не задержка старта
+        if last > 0.0 and (now - last) * 1000.0 < debounce_ms:
+            return   # случайное второе нажатие внутри двойного клика
+        self._gp_last_toggle_ts = now
+
+        if self.worker and self.worker.isRunning():
+            self.stop_emulation()
+        else:
+            self.start_emulation()
+
     def start_emulation(self):
         # перед стартом всегда останавливаем прежний Worker
         # Как в рабочем редакторе Xbox 360: перед запуском всегда останавливаем
@@ -4152,8 +4544,7 @@ class RewasdApp(QMainWindow):
         self.worker.finished.connect(
             lambda source=self.worker: self._on_worker_finished(source))
         self.worker.start()
-        self.btn_start.setEnabled(False)
-        self.btn_stop.setEnabled(True)
+        self._set_gp_running_ui(True)   # «Запустить» -> жёлтая «Остановить»
         self.progress.setValue(10)
         self.status("Эмуляция запускается…")
 
@@ -4183,8 +4574,7 @@ class RewasdApp(QMainWindow):
         self.status("Ошибка: " + str(msg)[:120])
 
     def on_worker_finished(self):
-        self.btn_start.setEnabled(True)
-        self.btn_stop.setEnabled(False)
+        self._set_gp_running_ui(False)   # жёлтая «Остановить» -> обычная «Запустить»
         self.progress.setValue(0)
         self.status("Эмуляция остановлена")
 
@@ -4261,6 +4651,9 @@ class RewasdApp(QMainWindow):
                 b.setText(key.replace("KEY_", ""))
         self.refresh_script_highlights()
         self.refresh_macro_table()
+        if hasattr(self, "trigger_button_combo"):
+            self._sync_trigger_ui()       # восстановить панель триггеров
+            self._update_trigger_status()
         if write:
             pass
 
