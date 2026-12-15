@@ -15,6 +15,10 @@ myenv/lib/python3.12/site-packages/tqdm/
 pdf/
 vosk-model-ru-0.10/
 wine-prefix-backup/drive_c/
+OwnTV/.git/
+OwnTV/.gradle/
+OwnTV/.kotlin/
+OwnTV/build/
 
 # Исключённые файлы
 dictionary of substitutions.json
