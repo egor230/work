@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop">
+  <id>io.github.jliljebl.Flowblade</id>
+  <launchable type="desktop-id">io.github.jliljebl.Flowblade.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0+</project_license>
+  <developer_name>Janne Liljeblad</developer_name>
+  <name>Flowblade</name>
+  <url type="homepage">https://jliljebl.github.io/flowblade</url>
+  <summary>Video Editor - Fast, Precise, Stable</summary>
+  <description>
+    <p>
+      Flowblade is a multitrack non-linear video editor released under GPL3 license.
+      From beginners to masters, Flowblade helps make your vision a reality of image and sound.
+    </p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Screenshot 2.10</caption>
+      <image>https://raw.githubusercontent.com/jliljebl/flowblade/master/flowblade-trunk/docs/Screenshot-2-10.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <releases>
+     <release version="2.24.2" date="2026-4-12">
+      <description>
+      <p>Features:</p>
+        <ul>
+          <li>Dual Sync Trim</li>
+          <li>New Container Clip Types</li>
+        </ul>
+      </description>
+    </release>
+     <release version="2.24.1" date="2026-4-12">
+      <description>
+      <p>Features:</p>
+        <ul>
+          <li>Dual Sync Trim</li>
+          <li>New Container Clip Types</li>
+        </ul>
+      </description>
+    </release>
+     <release version="2.24" date="2025-12-5">
+      <description>
+      <p>Features:</p>
+        <ul>
+          <li>Dual Sync Trim</li>
+          <li>New Container Clip Types</li>
+        </ul>
+      </description>
+    </release>
+     <release version="2.22.1" date="2025-8-13">
+      <description>
+      <p>Features:</p>
+        <ul>
+          <li>New Keyframe types</li>
+          <li>New GUI editors for filters</li>
+        </ul>
+      </description>
+    </release>
+     <release version="2.22" date="2025-6-6">
+      <description>
+      <p>Features:</p>
+        <ul>
+          <li>New Keyframe types</li>
+          <li>New GUI editors for filters</li>
+        </ul>
+      </description>
+    </release>
+     <release version="2.20" date="2025-3-24">
+      <description>
+      <p>New features:</p>
+        <ul>
+          <li>SDL 2 playback</li>
+          <li>Sync editing updates</li>
+          <li>Sequence Link Container Clip</li>
+        </ul>
+      </description>
+    </release>
+     <release version="2.18.1" date="2025-2-16">
+      <description>
+      <p>New features:</p>
+        <ul>
+          <li>Credits Scroll Generator</li>
+          <li>Slow motion creation from Timeline Clips</li>
+          <li>Alpha video rendering</li>
+        </ul>
+      </description>
+    </release>
+     <release version="2.18" date="2024-12-18">
+      <description>
+      <p>New features:</p>
+        <ul>
+          <li>Credits Scroll Generator</li>
+          <li>Slow motion creation from Timeline Clips</li>
+          <li>Alpha video rendering</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.16.2" date="2024-05-29">
+      <description>
+      <p>New features:</p>
+        <ul>
+          <li>Motion tracking</li>
+          <li>Stabilizing</li>
+          <li>Slow motion playback support for JKL and USB Jog/Shuttle devices</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.16" date="2024-05-29">
+      <description>
+      <p>New features:</p>
+        <ul>
+          <li>Motion tracking</li>
+          <li>Stabilizing</li>
+          <li>Slow motion playback support for JKL and USB Jog/Shuttle devices</li>
+        </ul>
+      </description>
+    </release>
+    <release version="2.14.0.2" date="2024-04-24"/>
+    <release version="2.14.0.1" date="2024-04-02"/>
+    <release version="2.14" date="2024-03-29"/>
+    <release version="2.12.0.2" date="2023-12-27"/>
+    <release version="2.12" date="2023-11-29"/>
+    <release version="2.10.0.4" date="2023-07-10"/>
+    <release version="2.10.0.3" date="2023-07-02"/>
+    <release version="2.10.0.2" date="2023-06-24"/>
+    <release version="2.10.0.1" date="2023-06-22"/>
+    <release version="2.8.0.3" date="2021-03-30"/>
+    <release version="2.8.0.2" date="2021-02-18"/>
+    <release version="2.8.0.1" date="2021-02-16"/>
+    <release version="2.8" date="2021-02-09"/>
+    <release version="2.6.1" date="2020-09-29"/>
+    <release version="2.6" date="2020-07-05"/>
+    <release version="2.4" date="2019-12-12"/>
+    <release version="2.2" date="2019-08-24"/>
+    <release version="2.0" date="2019-02-3"/>
+    <release version="1.16" date="2018-03-31"/>
+    <release version="1.14" date="2017-10-04"/>
+    <release version="1.12.2" date="2017-03-20"/>
+    <release version="1.12.1" date="2017-03-20"/>
+    <release version="1.12" date="2017-03-18"/>
+  </releases>
+</component>

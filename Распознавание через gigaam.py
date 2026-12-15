@@ -9,6 +9,13 @@ torch.serialization.add_safe_globals([ContainerMetadata, DictConfig, typing.Any]
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 # Настройка директории кэша
 torch.set_num_threads(8)
+CACHE_DIR = "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/cache/gigaam"
+# Стриминг GigaAM (официальный пакет): GIGAAM_STREAM=1 включает непрерывное
+# распознавание. По умолчанию выключен — батчевый полный контекст точнее
+# (WER 5.99 против 7.85 у стриминга на 640 мс). Включать для проверки/если
+# важнее отсутствие «мёртвого окна».
+STREAM_ENABLED = os.environ.get("GIGAAM_STREAM", "0") == "1"
+stream_engine = None
 source_id = get_webcam_source_id()      # ← твоя функция
 set_mute("0", source_id)# Проверка и загрузка модели GigaAMprint("0")
 
@@ -27,8 +34,7 @@ def check_model():
  '''
  model_name = models[-1] #"v4_rnnt"  # активная модель (новая SOTA ru+en, 238M, WER 5.99%)
  try:  # Проверка наличия файла (указываем полный путь, как это делает gigaam)
-  cache_dir = "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/cache/gigaam"
-  model = load_model(model_name, cache_dir ) # 4. Указываем корневой каталог, где лежит модель (GigaAM сам добавит /gigaam)
+  model = load_model(model_name, CACHE_DIR ) # 4. Указываем корневой каталог, где лежит модель (GigaAM сам добавит /gigaam)
   return model
  except Exception as e:
   print(e)
@@ -54,6 +60,13 @@ def run_script():# Запускаем скрипт в отдельном дем�
 t = time.time()
 model = check_model()
 print(time.time() - t)
+if STREAM_ENABLED:
+ try:
+  from streaming_engine import create_stream_engine
+  stream_engine = create_stream_engine(CACHE_DIR)
+ except Exception as e:
+  print(f"Стриминг не подключён: {e}")
+  stream_engine = None
 threading.Thread(target=run_script, daemon=True).start()# print("Скрипт запущен заново.")
 
 def normalize_loudness(audio, sample_rate=16000, target_db=-20.0,
@@ -105,9 +118,18 @@ def update_label(root, label, model, source_id):
     start= False
     pause_count = 0
     buffer = collections.deque()  # ИЗМЕНЕНО: используем список вместо Queue
+    array = np.zeros(0, dtype=np.float32)  # защита от NameError при раннем выходе
     with sd.InputStream(samplerate=fs, channels=1, dtype='float32') as stream:
      while True:
       if not get_mute_status(source_id):
+        # Мьют посреди фразы: незавершённый кусок не печатаем и не склеиваем
+        # с аудио после включения микрофона (в стриминге это дало бы мусор).
+        if start:
+         if stream_engine is not None:
+          stream_engine.reset()
+         buffer.clear()
+         start = False
+         silence_time = 0
         root.withdraw()
       else:
        audio_chunk, overflowed = stream.read(16096)  # Читаем аудио порциями
@@ -116,9 +138,21 @@ def update_label(root, label, model, source_id):
        if mean_amp > 4:#
         last_speech_time = time.time()
         silence_time = 0
+        if not start and stream_engine is not None:
+         try:
+          stream_engine.start()
+         except Exception as e:
+          print(f"Стриминг не запустился: {e}")
+          stream_engine.reset()
         start = True
        if start:
         buffer.append(audio_chunk.astype(np.float32).flatten())
+        if stream_engine is not None:
+         try:
+          stream_engine.feed(audio_chunk)  # инференс раскладывается на время речи
+         except Exception as e:
+          print(f"Стриминг сбой: {e}")
+          stream_engine.reset()
         # pause_count += 1  # Начало паузы
         if silence_time > min_silence_duration:
          root.withdraw()
@@ -132,13 +166,21 @@ def update_label(root, label, model, source_id):
          silence_time += time.time() - last_speech_time
          last_speech_time = time.time()
      root.withdraw()#
-     if is_speech(0.030, array):
+     message = ""
+     if stream_engine is not None:
+      try:
+       message = stream_engine.finish()
+      except Exception as e:
+       print(f"Стриминг сбой при завершении: {e}")
+       stream_engine.reset()
+     if not message and array.size > 0 and is_speech(0.030, array):
       print(f"Пауз обнаружено: {pause_count}")
       pause_count=0
       array = normalize_loudness(array)
-      message = model.transcribe(array)
-      if message !=" " and len(message) >0:
-       threading.Thread(target=process_text, args=(message,), daemon=True).start()
+      if model is not None:
+       message = model.transcribe(array)
+     if message != " " and len(message) > 0:
+      threading.Thread(target=process_text, args=(message,), daemon=True).start()
      buffer.clear()  # Сбрасываем буфер
     root.after(1000, lambda: update_label(root, label, model, source_id))
   except Exception as e:

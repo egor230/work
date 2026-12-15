@@ -199,6 +199,36 @@ class TestPageTransitions(Base):
         self.assertIsNone(self.view._transition)
         self.assertEqual(self.tab._pages_to_show(), [2, 3])
 
+    def test_small_scroll_range_starts_next_page_from_top(self):
+        # Страница почти влезает в окно: шаг колеса больше диапазона ползунка.
+        self.tab.set_zoom(0.9)
+        pump(2)
+        self.tab.goto(3)
+        pump(2)
+        span = self.bar.maximum() - self.bar.minimum()
+        self.assertLess(span, 120)
+        self.bar.setValue(self.bar.maximum())
+        self.view.wheelEvent(wheel_event(-120))
+        ticks(self.view)
+        self.assertGreater(self.tab.page, 3)
+        self.assertLess(self.bar.value() - self.bar.minimum(), span,
+                        'после перехода мы должны быть у верха страницы, '
+                        'а не сразу у низа')
+
+    def test_page_turn_waits_until_edge_is_reached(self):
+        self.tab.set_zoom(0.9)
+        pump(2)
+        self.tab.goto(3)
+        pump(2)
+        self.bar.setValue(self.bar.minimum())
+        self.view.wheelEvent(wheel_event(-120))
+        self.view._scroll_tick()
+        self.assertEqual(self.tab.page, 3,
+                         'пока внутри страницы есть место, её нельзя листать')
+        self.assertGreater(self.bar.value(), self.bar.minimum())
+        ticks(self.view)
+        self.assertEqual(self.tab.page, 4)
+
     def test_continuous_disabled_never_stitches(self):
         self.w.toggle_continuous(False)
         self.bar.setValue(self.bar.maximum())
@@ -225,6 +255,90 @@ class TestPageTransitions(Base):
                              'соседняя страница не должна перерисовываться')
         finally:
             self.tab.doc.render = original
+
+
+class TestFlowScroll(Base):
+    def open_text(self):
+        path = TMP / 'long.txt'
+        with open(path, 'w', encoding='utf-8') as fh:
+            for i in range(600):
+                fh.write('Строка %d. Текст для проверки плавной прокрутки.\n' % i)
+        self.w.open_file(str(path))
+        pump(6)
+        return self.w.current_tab()
+
+    def test_flow_documents_use_smooth_scrolling(self):
+        tab = self.open_text()
+        browser = tab.browser
+        self.assertIsInstance(browser, m.SmoothTextBrowser)
+        browser.wheelEvent(wheel_event(-120))
+        self.assertIsNotNone(browser._scroll_target)
+        for _ in range(100):
+            if not browser._scroll_timer.isActive():
+                break
+            browser._scroll_tick()
+        self.assertGreater(browser.verticalScrollBar().value(), 0)
+        self.assertIsNone(browser._scroll_target)
+
+    def test_flow_wheels_accumulate(self):
+        tab = self.open_text()
+        browser = tab.browser
+        for _ in range(4):
+            browser.wheelEvent(wheel_event(-120))
+        self.assertGreater(browser._scroll_target, 400)
+        for _ in range(120):
+            if not browser._scroll_timer.isActive():
+                break
+            browser._scroll_tick()
+        self.assertGreater(browser.verticalScrollBar().value(), 400)
+
+
+class TestPrefetch(Base):
+    def test_prefetch_renders_one_page_per_call(self):
+        self.tab.goto(4)
+        pump(2)
+        self.tab._prefetch_timer.stop()
+        self.tab._prefetch_queue = []
+        self.tab._render_cache.clear()
+        calls = []
+        original = self.tab.doc.render
+
+        def counted(index, zoom, rotation):
+            calls.append(index)
+            return original(index, zoom, rotation)
+
+        self.tab.doc.render = counted
+        try:
+            self.tab.render()
+            calls.clear()
+            self.tab._prefetch_neighbors()
+            self.assertEqual(len(calls), 1)
+            self.assertTrue(self.tab._prefetch_queue)
+            self.tab._prefetch_neighbors()
+            self.assertEqual(len(calls), 2)
+            self.assertFalse(self.tab._prefetch_queue)
+        finally:
+            self.tab.doc.render = original
+
+    def test_prefetch_pauses_while_scrolling(self):
+        self.tab._prefetch_timer.stop()
+        self.tab._prefetch_queue = []
+        self.view.wheelEvent(wheel_event(-120))
+        calls = []
+        original = self.tab.doc.render
+
+        def counted(index, zoom, rotation):
+            calls.append(index)
+            return original(index, zoom, rotation)
+
+        self.tab.doc.render = counted
+        try:
+            self.tab._prefetch_neighbors()
+            self.assertEqual(calls, [])
+            self.assertTrue(self.tab._prefetch_timer.isActive())
+        finally:
+            self.tab.doc.render = original
+            self.view._scroll_tick()
 
 
 if __name__ == '__main__':

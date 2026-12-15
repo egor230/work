@@ -907,6 +907,68 @@ class PageLabel(QLabel):
         painter.end()
 
 
+class SmoothTextBrowser(QTextBrowser):
+    """Текстовый документ (FB2/EPUB/TXT/...) с такой же плавной прокруткой.
+
+    У QTextBrowser прокрутка колесом идёт скачками по строкам; здесь все
+    события колеса складываются в одну цель и проезжают сглаженно, как
+    в PageView для постраничных документов.
+    """
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._scroll_target = None
+        self._scroll_velocity = 0.0
+        self._scroll_timer = QTimer(self)
+        self._scroll_timer.setInterval(SCROLL_TICK_MS)
+        self._scroll_timer.timeout.connect(self._scroll_tick)
+
+    def _stop_scroll(self):
+        if self._scroll_timer.isActive():
+            self._scroll_timer.stop()
+        self._scroll_target = None
+        self._scroll_velocity = 0.0
+
+    def wheelEvent(self, event):
+        if event.modifiers() & Qt.ControlModifier:
+            super().wheelEvent(event)   # штатный масштаб текста
+            return
+        pixel = event.pixelDelta()
+        dy = pixel.y() if not pixel.isNull() else event.angleDelta().y()
+        if dy == 0:
+            super().wheelEvent(event)
+            return
+        bar = self.verticalScrollBar()
+        base = self._scroll_target if self._scroll_target is not None else bar.value()
+        self._scroll_target = max(bar.minimum(), min(bar.maximum(), base - dy))
+        if not self._scroll_timer.isActive():
+            self._scroll_timer.start()
+        event.accept()
+
+    def _scroll_tick(self):
+        bar = self.verticalScrollBar()
+        target = self._scroll_target
+        if target is None:
+            self._scroll_timer.stop()
+            return
+        diff = target - bar.value()
+        if abs(diff) <= 2:
+            bar.setValue(target)
+            self._stop_scroll()
+            return
+        desired = diff * SCROLL_EASE
+        self._scroll_velocity = self._scroll_velocity * 0.45 + desired * 0.55
+        step = int(self._scroll_velocity)
+        if step == 0:
+            step = 2 if diff > 0 else -2
+        if abs(step) > abs(diff):
+            step = int(diff)
+        step = max(-SCROLL_MAX_STEP, min(SCROLL_MAX_STEP, step))
+        bar.setValue(max(bar.minimum(), min(bar.maximum(), bar.value() + step)))
+        if bar.value() == target:
+            self._stop_scroll()
+
+
 class PageView(QScrollArea):
     """Прокручиваемая область со страницей.
 
@@ -1094,6 +1156,8 @@ class PageView(QScrollArea):
             self._scroll_target = max(bar.minimum(), min(bar.maximum(), resume))
             target = self._scroll_target
 
+        value = bar.value()
+
         # За пределами документа прокручиваться некуда.
         if self._transition is None:
             if self.tab.page == 0:
@@ -1105,10 +1169,14 @@ class PageView(QScrollArea):
         # Цель вышла за край полотна — сшиваем соседнюю страницу и продолжаем
         # то же движение уже по ней, без мгновенной подмены картинки.
         if self._transition is None and continuous:
-            if target > bar.maximum():
+            # Важно: цель может выйти за край, но до края ещё есть расстояние.
+            # Тогда сначала доезжаем до него внутри текущей страницы и лишь
+            # потом сшиваем соседнюю. Иначе один щелчок колеса сразу
+            # перелистывает страницу, даже если внутри неё осталось место.
+            if target > bar.maximum() and value >= bar.maximum():
                 if not self._begin_transition(1):
                     self._scroll_target = bar.maximum()
-            elif target < bar.minimum():
+            elif target < bar.minimum() and value <= bar.minimum():
                 if not self._begin_transition(-1):
                     self._scroll_target = bar.minimum()
             bar = self._native_bar()
@@ -1144,11 +1212,15 @@ class PageView(QScrollArea):
             if (tr['dir'] > 0 and value >= tr['neighbor_top']) or \
                     (tr['dir'] < 0 and in_upper_page):
                 shift = tr['commit_shift']
+                extra_pages = tr.get('extra_pages', 0)
                 self._commit_transition(shift)
                 bar = self._native_bar()
                 self._scroll_target = max(
                     bar.minimum(),
                     min(bar.maximum(), self._scroll_target - shift))
+                if extra_pages > 1:
+                    self._scroll_target += (extra_pages - 1) * max(
+                        1, bar.maximum() - bar.minimum())
                 value = bar.value()
             else:
                 break
@@ -1170,10 +1242,16 @@ class PageView(QScrollArea):
             return False
         info['resume_target'] = max(old_min, min(old_max, original_target))
         if direction > 0:
-            # «Хвост» колеса приходится на соседнюю страницу так же, как
-            # раньше: N пикселей от её верха, а не от низа текущей.
+            # «Хвост» колеса приходится на соседнюю страницу от её ВЕРХА.
+            # Если страница почти влезает в окно (диапазон ползунка меньше
+            # шага колеса), простой остаток выбросил бы нас на низ следующей —
+            # поэтому остаток берём по модулю диапазона, а целые страницы
+            # запоминаем и проезжаем их в последующих переходах.
+            span = max(1, old_max - old_min)
+            extra, residual = divmod(max(0, original_target - old_max), span)
             info['commit_shift'] = info['neighbor_top']
-            self._scroll_target += info['neighbor_top'] - old_max
+            info['extra_pages'] = extra
+            self._scroll_target = info['neighbor_top'] + residual
         else:
             # Сдвигаем ползунок на высоту верхней страницы: при подмене
             # полотна видимая картинка остаётся на месте. Доехать нужно до
@@ -1291,6 +1369,9 @@ class DocumentTab(QWidget):
         self._prefetch_timer = QTimer(self)
         self._prefetch_timer.setSingleShot(True)
         self._prefetch_timer.timeout.connect(self._prefetch_neighbors)
+        self._prefetch_queue = []
+        self._prefetch_zoom = 1.0
+        self._prefetch_rot = 0
         self._fit_timer = QTimer(self)
         self._fit_timer.setSingleShot(True)
         self._fit_timer.timeout.connect(self._refit_after_resize)
@@ -1305,7 +1386,7 @@ class DocumentTab(QWidget):
         lay.setSpacing(0)
 
         if doc.kind == 'flow':
-            self.browser = QTextBrowser()
+            self.browser = SmoothTextBrowser()
             self.browser.setOpenExternalLinks(True)
             self.browser.setStyleSheet('QTextBrowser{background:#fff;border:none;}')
             self.browser.setHtml(doc.html())
@@ -1352,15 +1433,29 @@ class DocumentTab(QWidget):
         return img
 
     def _prefetch_neighbors(self):
-        """Заранее рисуем соседние страницы — переход не будет тормозить."""
+        """Рисуем соседние страницы по одной за тик, чтобы не тормозить UI."""
         if self._closed or self.view is None or self.doc.kind == 'flow':
             return
-        z = self._z or self.zoom
-        step = 2 if self.mode in ('facing', 'facing_cover') else 1
-        for i in (self.page - step, self.page + step):
-            key = (i, round(z, 4), self.rotation)
-            if 0 <= i < self.doc.page_count and key not in self._render_cache:
-                self._render_cached(i, z, self.rotation)
+        view = self.view
+        if view._scroll_timer.isActive() or view._transition is not None:
+            # Пока пользователь листает — не тратим время на фоновый рендер.
+            self._prefetch_timer.start(80)
+            return
+        if not self._prefetch_queue:
+            z = self._z or self.zoom
+            step = 2 if self.mode in ('facing', 'facing_cover') else 1
+            self._prefetch_zoom = z
+            self._prefetch_rot = self.rotation
+            self._prefetch_queue = [
+                i for i in (self.page - step, self.page + step)
+                if 0 <= i < self.doc.page_count and
+                (i, round(z, 4), self.rotation) not in self._render_cache
+            ]
+        if self._prefetch_queue:
+            i = self._prefetch_queue.pop(0)
+            self._render_cached(i, self._prefetch_zoom, self._prefetch_rot)
+        if self._prefetch_queue:
+            self._prefetch_timer.start(60)
 
     def _spread_for(self, page):
         """П-page: какие страницы показывает один разворот."""
@@ -1459,6 +1554,9 @@ class DocumentTab(QWidget):
     def render(self):
         if self.doc.kind == 'flow':
             return
+        # Масштаб/страница могли измениться — старая очередь предзагрузки
+        # больше не актуальна.
+        self._prefetch_queue = []
         w = self.viewport_width()
         h = self.viewport_height()
         z = self.zoom
@@ -1756,6 +1854,8 @@ class DocumentTab(QWidget):
         """Останавливает отложенные операции перед закрытием документа."""
         if self.view is not None:
             self.view._stop_anim()
+        if self.browser is not None:
+            self.browser._stop_scroll()
         self._closed = True
         self._fit_timer.stop()
         self._prefetch_timer.stop()

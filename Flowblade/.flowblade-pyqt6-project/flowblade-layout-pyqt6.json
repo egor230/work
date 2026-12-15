@@ -1,0 +1,1229 @@
+{
+  "active_tool": "hand",
+  "allow_clip_overlap": false,
+  "app_format": "flowblade-pyqt6-two-track-v1",
+  "app_v_paned_position": 382,
+  "audio_attached": false,
+  "audio_sync": "linked V1/A1 inserts share timeline position; per-clip audio_sync_offset preserved",
+  "audio_sync_offset": 0.0,
+  "clips": [
+    {
+      "audio": true,
+      "audio_sync_offset": 0.0,
+      "duration": 1.240625,
+      "id": "1a051e464bd4475e90d5a2608d2a7314",
+      "in_point": 0.0,
+      "kind": "clip",
+      "linked_id": "1a051e464bd4475e90d5a2608d2a7314",
+      "name": "ответ 2026-12-02 06-39-51.mp4",
+      "out_point": 1.240625,
+      "path": "/mnt/807EB5FA7EB5E954/видео/ответ 2026-12-02 06-39-51.mp4",
+      "position": 0.0,
+      "track": "V1",
+      "video": true
+    },
+    {
+      "audio": true,
+      "audio_sync_offset": 0.0,
+      "duration": 1.240625,
+      "id": "f08c6bf738eb4091bb526ceeda2ca7b5",
+      "in_point": 0.0,
+      "kind": "clip",
+      "linked_id": "1a051e464bd4475e90d5a2608d2a7314",
+      "name": "ответ 2026-12-02 06-39-51.mp4",
+      "out_point": 1.240625,
+      "path": "/mnt/807EB5FA7EB5E954/видео/ответ 2026-12-02 06-39-51.mp4",
+      "position": 0.0,
+      "track": "A1",
+      "video": false
+    }
+  ],
+  "editable_tracks": [
+    "V1",
+    "A1"
+  ],
+  "editor_panel_width": 820,
+  "filter_select_width": 269,
+  "format": "flowblade-pyqt6-two-track-v1",
+  "json_path": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/Flowblade/.flowblade-pyqt6-project/flowblade-layout-pyqt6.json",
+  "last_media_dir": "/home/egor/Рабочий стол",
+  "media_panel_width": 565,
+  "mm_paned_position": 200,
+  "panel_positions": {},
+  "pixels_per_second": 320.0,
+  "playhead": 0.78125,
+  "positions_tabs": {},
+  "project_dir": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/Flowblade/.flowblade-pyqt6-project",
+  "project_panel_width": 215,
+  "single_window": true,
+  "toolbar_actions": [
+    "undo",
+    "redo",
+    "zoom_in",
+    "zoom_out",
+    "zoom_length",
+    "|",
+    "dissolve",
+    "cut"
+  ],
+  "toolbar_icons": {},
+  "toolbar_labels": {},
+  "top_paned_position": 344,
+  "track_heights": {
+    "A1": 56,
+    "V1": 86
+  },
+  "track_heights_list": [
+    86,
+    56
+  ],
+  "track_heights_original_v2": true,
+  "track_locked": {
+    "A1": false,
+    "V1": false
+  },
+  "track_mute_states": {
+    "A1": "all_on",
+    "V1": "all_on"
+  },
+  "track_widths": {
+    "A1": 800,
+    "V1": 819
+  },
+  "track_widths_list": [
+    819,
+    800
+  ],
+  "tracks": [
+    "V1",
+    "A1"
+  ],
+  "tracks_scale": 63.0,
+  "widgets": {
+    "FlowbladePyQt6[0]": {
+      "geometry_edited": false,
+      "height": 816,
+      "key": "FlowbladePyQt6[0]",
+      "type": "FlowbladePyQt6",
+      "width": 1632,
+      "x": 92,
+      "y": 126
+    },
+    "FlowbladePyQt6[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 816,
+      "key": "FlowbladePyQt6[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1632,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]": {
+      "geometry_edited": false,
+      "height": 778,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]",
+      "type": "QSplitter",
+      "width": 1632,
+      "x": 0,
+      "y": 38
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 390,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1630,
+      "x": 1,
+      "y": 387
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 353,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1630,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]": {
+      "geometry_edited": false,
+      "height": 353,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]",
+      "type": "QFrame",
+      "width": 1356,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 343,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1346,
+      "x": 5,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]": {
+      "geometry_edited": false,
+      "height": 44,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]",
+      "type": "QFrame",
+      "width": 1346,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 42,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1343,
+      "x": 2,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 40,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QLabel[0]",
+      "type": "QLabel",
+      "width": 183,
+      "x": 2,
+      "y": 2
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QLabel[1]": {
+      "geometry_edited": false,
+      "height": 40,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QLabel[1]",
+      "type": "QLabel",
+      "width": 115,
+      "x": 718,
+      "y": 2
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[0]": {
+      "geometry_edited": false,
+      "height": 33,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[0]",
+      "type": "QToolButton",
+      "width": 33,
+      "x": 484,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[1]": {
+      "geometry_edited": false,
+      "height": 33,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[1]",
+      "type": "QToolButton",
+      "width": 33,
+      "x": 521,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[2]": {
+      "geometry_edited": false,
+      "height": 33,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[2]",
+      "type": "QToolButton",
+      "width": 33,
+      "x": 558,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[3]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[3]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 595,
+      "y": 3
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[4]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[4]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 636,
+      "y": 3
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[5]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[5]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 677,
+      "y": 3
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[6]": {
+      "geometry_edited": false,
+      "height": 33,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QToolButton[6]",
+      "type": "QToolButton",
+      "width": 33,
+      "x": 1308,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 40,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 291,
+      "x": 189,
+      "y": 2
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[0]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 0,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[1]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[1]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 41,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[2]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[2]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 82,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[3]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[3]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 123,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[4]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[4]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 164,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[5]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[5]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 213,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[6]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QToolButton[6]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 254,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 298,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1346,
+      "x": 0,
+      "y": 45
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]": {
+      "geometry_edited": false,
+      "height": 298,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]",
+      "type": "QScrollArea",
+      "width": 1196,
+      "x": 150,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 282,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1194,
+      "x": 1,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[0]/TimelineWidget[0]": {
+      "geometry_edited": false,
+      "height": 282,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[0]/TimelineWidget[0]",
+      "type": "TimelineWidget",
+      "width": 3400,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[1]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[1]",
+      "type": "QWidget",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[1]/QScrollBar[0]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[1]/QScrollBar[0]",
+      "type": "QScrollBar",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[2]": {
+      "geometry_edited": false,
+      "height": 14,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/QScrollArea[0]/QWidget[2]",
+      "type": "QWidget",
+      "width": 1194,
+      "x": 1,
+      "y": 283
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]": {
+      "geometry_edited": false,
+      "height": 298,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]",
+      "type": "TrackColumn",
+      "width": 150,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 16,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 150,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]": {
+      "geometry_edited": false,
+      "height": 86,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]",
+      "type": "TrackHeader",
+      "width": 150,
+      "x": 0,
+      "y": 16
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 16,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]/QLabel[0]",
+      "type": "QLabel",
+      "width": 25,
+      "x": 8,
+      "y": 20
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]/QLabel[1]": {
+      "geometry_edited": false,
+      "height": 7,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]/QLabel[1]",
+      "type": "QLabel",
+      "width": 14,
+      "x": 37,
+      "y": 22
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]/QToolButton[0]": {
+      "geometry_edited": false,
+      "height": 24,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]/QToolButton[0]",
+      "type": "QToolButton",
+      "width": 24,
+      "x": 92,
+      "y": 16
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]/QToolButton[1]": {
+      "geometry_edited": false,
+      "height": 20,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[0]/QToolButton[1]",
+      "type": "QToolButton",
+      "width": 20,
+      "x": 116,
+      "y": 18
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]": {
+      "geometry_edited": false,
+      "height": 56,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]",
+      "type": "TrackHeader",
+      "width": 150,
+      "x": 0,
+      "y": 102
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 16,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]/QLabel[0]",
+      "type": "QLabel",
+      "width": 25,
+      "x": 8,
+      "y": 20
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]/QLabel[1]": {
+      "geometry_edited": false,
+      "height": 7,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]/QLabel[1]",
+      "type": "QLabel",
+      "width": 14,
+      "x": 37,
+      "y": 22
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]/QToolButton[0]": {
+      "geometry_edited": false,
+      "height": 24,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]/QToolButton[0]",
+      "type": "QToolButton",
+      "width": 24,
+      "x": 92,
+      "y": 16
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]/QToolButton[1]": {
+      "geometry_edited": false,
+      "height": 20,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[0]/QWidget[0]/QWidget[0]/TrackColumn[0]/TrackHeader[1]/QToolButton[1]",
+      "type": "QToolButton",
+      "width": 20,
+      "x": 116,
+      "y": 18
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]": {
+      "geometry_edited": false,
+      "height": 353,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]",
+      "type": "QFrame",
+      "width": 274,
+      "x": 1356,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 17,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QLabel[0]",
+      "type": "QLabel",
+      "width": 264,
+      "x": 5,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 322,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]",
+      "type": "QWidget",
+      "width": 264,
+      "x": 5,
+      "y": 26
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QComboBox[0]": {
+      "geometry_edited": false,
+      "height": 25,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QComboBox[0]",
+      "type": "QComboBox",
+      "width": 256,
+      "x": 4,
+      "y": 4
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QComboBox[0]/QFrame[0]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QComboBox[0]/QFrame[0]",
+      "type": "QFrame",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QComboBox[0]/QFrame[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QComboBox[0]/QFrame[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QComboBox[0]/QFrame[0]/QWidget[1]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QComboBox[0]/QFrame[0]/QWidget[1]",
+      "type": "QWidget",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QListWidget[0]": {
+      "geometry_edited": false,
+      "height": 285,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QListWidget[0]",
+      "type": "QListWidget",
+      "width": 256,
+      "x": 4,
+      "y": 33
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QListWidget[0]/QWidget[2]": {
+      "geometry_edited": false,
+      "height": 283,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QListWidget[0]/QWidget[2]",
+      "type": "QWidget",
+      "width": 14,
+      "x": 241,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QListWidget[0]/QWidget[2]/QScrollBar[0]": {
+      "geometry_edited": false,
+      "height": 283,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[0]/QFrame[1]/QWidget[0]/QListWidget[0]/QWidget[2]/QScrollBar[0]",
+      "type": "QScrollBar",
+      "width": 14,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[1]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[1]",
+      "type": "QWidget",
+      "width": 1630,
+      "x": 0,
+      "y": 353
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[1]/QScrollBar[0]": {
+      "geometry_edited": false,
+      "height": 16,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[1]/QScrollBar[0]",
+      "type": "QScrollBar",
+      "width": 1556,
+      "x": 37,
+      "y": 10
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[1]/QToolButton[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[1]/QToolButton[0]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[1]/QToolButton[1]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[0]/QWidget[1]/QToolButton[1]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 1593,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]": {
+      "geometry_edited": false,
+      "height": 382,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]",
+      "type": "QWidget",
+      "width": 1630,
+      "x": 1,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]": {
+      "geometry_edited": false,
+      "height": 382,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]",
+      "type": "QSplitter",
+      "width": 1404,
+      "x": 226,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]": {
+      "geometry_edited": false,
+      "height": 380,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]",
+      "type": "QFrame",
+      "width": 1054,
+      "x": 349,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 370,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1044,
+      "x": 5,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QVideoWidget[0]": {
+      "geometry_edited": false,
+      "height": 281,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QVideoWidget[0]",
+      "type": "QVideoWidget",
+      "width": 1044,
+      "x": 0,
+      "y": 19
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QVideoWidget[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 281,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QVideoWidget[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1044,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 19,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1044,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[0]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 17,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[0]/QLabel[0]",
+      "type": "QLabel",
+      "width": 83,
+      "x": 4,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[0]/QLabel[1]": {
+      "geometry_edited": false,
+      "height": 17,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[0]/QLabel[1]",
+      "type": "QLabel",
+      "width": 78,
+      "x": 91,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]": {
+      "geometry_edited": false,
+      "height": 50,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]",
+      "type": "QWidget",
+      "width": 1044,
+      "x": 0,
+      "y": 300
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QLabel[0]",
+      "type": "QLabel",
+      "width": 205,
+      "x": 12,
+      "y": 7
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]",
+      "type": "QWidget",
+      "width": 811,
+      "x": 221,
+      "y": 7
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[0]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 203,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[1]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[1]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 244,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[2]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[2]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 285,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[3]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[3]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 528,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[4]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[4]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 569,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[5]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[5]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 610,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[6]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[6]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 651,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[7]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[7]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 692,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[8]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[8]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 733,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[9]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[1]/QWidget[0]/QToolButton[9]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 774,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[2]": {
+      "geometry_edited": false,
+      "height": 20,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[2]",
+      "type": "QWidget",
+      "width": 1044,
+      "x": 0,
+      "y": 350
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[2]/QScrollBar[0]": {
+      "geometry_edited": false,
+      "height": 14,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[0]/QWidget[0]/QWidget[2]/QScrollBar[0]",
+      "type": "QScrollBar",
+      "width": 1036,
+      "x": 4,
+      "y": 2
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[1]": {
+      "geometry_edited": false,
+      "height": 380,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[1]",
+      "type": "QFrame",
+      "width": 344,
+      "x": 1,
+      "y": 1
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[1]/QTabWidget[0]": {
+      "geometry_edited": false,
+      "height": 370,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QSplitter[0]/QFrame[1]/QTabWidget[0]",
+      "type": "QTabWidget",
+      "width": 334,
+      "x": 5,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 382,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]",
+      "type": "QWidget",
+      "width": 225,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[0]": {
+      "geometry_edited": false,
+      "height": 191,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[0]",
+      "type": "QFrame",
+      "width": 225,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[0]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 17,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[0]/QLabel[0]",
+      "type": "QLabel",
+      "width": 215,
+      "x": 5,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[0]/QListWidget[0]": {
+      "geometry_edited": false,
+      "height": 160,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[0]/QListWidget[0]",
+      "type": "QListWidget",
+      "width": 215,
+      "x": 5,
+      "y": 26
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[1]": {
+      "geometry_edited": false,
+      "height": 190,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[1]",
+      "type": "QFrame",
+      "width": 225,
+      "x": 0,
+      "y": 192
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[1]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 17,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[1]/QLabel[0]",
+      "type": "QLabel",
+      "width": 215,
+      "x": 5,
+      "y": 5
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[1]/QListWidget[0]": {
+      "geometry_edited": false,
+      "height": 159,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QSplitter[0]/QWidget[1]/QWidget[0]/QFrame[1]/QListWidget[0]",
+      "type": "QListWidget",
+      "width": 215,
+      "x": 5,
+      "y": 26
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 1632,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]",
+      "type": "QWidget",
+      "width": 539,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]",
+      "type": "QMenuBar",
+      "width": 539,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[0]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[0]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[0]/QMenu[0]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[0]/QMenu[0]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[0]/QMenu[1]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[0]/QMenu[1]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[1]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[1]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[1]/QMenu[0]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[1]/QMenu[0]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[2]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[2]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[3]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[3]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[3]/QMenu[0]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[3]/QMenu[0]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[4]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[4]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[5]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[5]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[6]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[6]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[7]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[7]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[8]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QMenu[8]",
+      "type": "QMenu",
+      "width": 100,
+      "x": 0,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QToolButton[0]": {
+      "geometry_edited": false,
+      "height": 33,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[0]/QMenuBar[0]/QToolButton[0]",
+      "type": "QToolButton",
+      "width": 12,
+      "x": 526,
+      "y": 2
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[1]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[1]",
+      "type": "QWidget",
+      "width": 538,
+      "x": 547,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[1]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[1]/QLabel[0]",
+      "type": "QLabel",
+      "width": 130,
+      "x": 204,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]",
+      "type": "QWidget",
+      "width": 539,
+      "x": 1093,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[0]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[0]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 29,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[1]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[1]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 99,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[2]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[2]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 169,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[3]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[3]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 239,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[4]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[4]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 309,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[5]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[5]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 391,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[6]": {
+      "geometry_edited": false,
+      "height": 37,
+      "key": "FlowbladePyQt6[0]/QWidget[0]/QWidget[0]/QWidget[2]/QToolButton[6]",
+      "type": "QToolButton",
+      "width": 37,
+      "x": 461,
+      "y": 0
+    },
+    "FlowbladePyQt6[0]/RenderProgressDialog[0]": {
+      "geometry_edited": false,
+      "height": 150,
+      "key": "FlowbladePyQt6[0]/RenderProgressDialog[0]",
+      "type": "RenderProgressDialog",
+      "width": 560,
+      "x": 618,
+      "y": 419
+    },
+    "FlowbladePyQt6[0]/RenderProgressDialog[0]/QLabel[0]": {
+      "geometry_edited": false,
+      "height": 31,
+      "key": "FlowbladePyQt6[0]/RenderProgressDialog[0]/QLabel[0]",
+      "type": "QLabel",
+      "width": 538,
+      "x": 11,
+      "y": 11
+    },
+    "FlowbladePyQt6[0]/RenderProgressDialog[0]/QLabel[1]": {
+      "geometry_edited": false,
+      "height": 30,
+      "key": "FlowbladePyQt6[0]/RenderProgressDialog[0]/QLabel[1]",
+      "type": "QLabel",
+      "width": 538,
+      "x": 11,
+      "y": 76
+    },
+    "FlowbladePyQt6[0]/RenderProgressDialog[0]/QProgressBar[0]": {
+      "geometry_edited": false,
+      "height": 22,
+      "key": "FlowbladePyQt6[0]/RenderProgressDialog[0]/QProgressBar[0]",
+      "type": "QProgressBar",
+      "width": 538,
+      "x": 11,
+      "y": 48
+    },
+    "FlowbladePyQt6[0]/RenderProgressDialog[0]/QPushButton[0]": {
+      "geometry_edited": false,
+      "height": 27,
+      "key": "FlowbladePyQt6[0]/RenderProgressDialog[0]/QPushButton[0]",
+      "type": "QPushButton",
+      "width": 59,
+      "x": 490,
+      "y": 112
+    }
+  },
+  "window": {
+    "geometry_edited": false,
+    "height": 816,
+    "key": "FlowbladePyQt6[0]",
+    "type": "FlowbladePyQt6",
+    "width": 1632,
+    "x": 92,
+    "y": 126
+  }
+}

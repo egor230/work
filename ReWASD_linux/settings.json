@@ -2060,5 +2060,6 @@
     "grab": false,
     "last_trigger_button": "RIGHT_THUMB_PRESSED",
     "last_trigger_mode": 0
-  }
+  },
+  "game_profile_snapshots": {}
 }

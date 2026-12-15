@@ -42,7 +42,22 @@ def _voice_typing_start():
  return seq
 
 
-def _voice_typing_stop():
+def _voice_typing_stop(seq=None):
+  """Снять метку «голосовой ввод печатает».
+
+  Удаляем файл ТОЛЬКО если он наш (pid совпадает) и не перекрыт более новым
+  сообщением (seq). Иначе параллельная/следующая диктовка потеряла бы метку,
+  и punto.py перестал бы отпускать залипшие модификаторы посреди её печати.
+  """
+  try:
+   with open(_VOICE_TYPING_FILE) as f:
+    st = json.load(f)
+   if int(st.get("pid") or 0) != os.getpid():
+    return
+   if seq is not None and int(st.get("seq") or 0) != int(seq):
+    return
+  except Exception:
+   return
   try:
    os.unlink(_VOICE_TYPING_FILE)
   except Exception:
@@ -1267,13 +1282,16 @@ ecodes.KEY_MINUS, ecodes.KEY_EQUAL, ecodes.KEY_SLASH,
      навсегда не может (см. Отчет §5).
   """
   seq = _voice_typing_start()
-  _wait_sticky_clear(timeout=0.5, seq=seq)
   fd = _typing_lock_acquire(timeout=10.0)
   try:
+   # Ждём СРАЗУ ПОСЛЕ получения блокировки: пока мы стояли в очереди за
+   # punto, он мог нажать свои «липкие» Shift/Ctrl/Alt. Если начать печать
+   # с ними, буквы уйдут не в том регистре/станут хоткеями.
+   _wait_sticky_clear(timeout=1.0, seq=seq)
    return self._type_text_impl(text, delay=delay, seq=seq)
   finally:
    _typing_lock_release(fd)
-   _voice_typing_stop()
+   _voice_typing_stop(seq)
 
  def _type_text_impl(self, text, delay=0.02, seq=None):
   """
@@ -1589,9 +1607,18 @@ def press_keys(text):
     if typer is not None:
       typer.type_text(text, delay=0.02)
     else:
-      # Резервный путь, если evdev/UInput недоступны.
-      subprocess.run(["xdotool", "type", "--clearmodifiers", "--delay", "12", text],
-                     check=False)
+      # Резервный путь, если evdev/UInput недоступны. Тоже под общим
+      # замком и меткой диктовки: иначе xdotool напечатал бы поверх
+      # замены punto.py или с его залипшими Shift/Ctrl.
+      seq = _voice_typing_start()
+      fd = _typing_lock_acquire(timeout=10.0)
+      try:
+        _wait_sticky_clear(timeout=1.0, seq=seq)
+        subprocess.run(["xdotool", "type", "--clearmodifiers", "--delay", "12", text],
+                       check=False)
+      finally:
+        _typing_lock_release(fd)
+        _voice_typing_stop(seq)
   except Exception as ex1:
     print(ex1)
     return

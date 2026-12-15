@@ -90,7 +90,8 @@ STDU Reader (Native) — нативный Linux-ридер
     переход не задерживался на рендере. Поддерживается и точная прокрутка
     трекпада (pixelDelta). Включён по умолчанию, отключается в меню
     «Вид → Непрерывный просмотр»; переходы по оглавлению/ссылкам всегда
-    открывают страницу сверху
+    открывают страницу сверху. Текстовые документы (FB2/EPUB/TXT и др.)
+    тоже прокручиваются плавно — с накоплением колеса и сглаживанием скорости
   • СГЛАЖИВАНИЕ: PDF рендерится с суперсэмплингом 2× и качественным уменьшением
     при масштабе <150%, поворот и масштабирование — через SmoothTransformation,
     отрисовка разворотов/подсветки — с Antialiasing и SmoothPixmapTransform
@@ -118,7 +119,7 @@ STDU Reader (Native) — нативный Linux-ридер
 `tests/test_autostart.py` (6 тестов на открытие последнего документа),
 `tests/test_positions.py` (7 тестов на запоминание позиции чтения),
 `tests/test_docscroll.py` (15 тестов на ползунок всего документа),
-  `tests/test_smooth.py` (11 тестов на плавную прокрутку без рывков):
+  `tests/test_smooth.py` (17 тестов на плавную прокрутку без рывков):
   xvfb-run -a -s "-screen 0 1400x900x24" python3 tests/test_reader.py
   xvfb-run -a -s "-screen 0 1400x900x24" python3 tests/test_continuous.py
   xvfb-run -a -s "-screen 0 1400x900x24" python3 tests/test_copy_image.py
@@ -129,7 +130,7 @@ STDU Reader (Native) — нативный Linux-ридер
   xvfb-run -a -s "-screen 0 1400x900x24" python3 tests/test_docscroll.py
   xvfb-run -a -s "-screen 0 1400x900x24" python3 tests/test_smooth.py
 
-Итого 142 автоматических теста (все проходят под Xvfb; `pyflakes` и
+Итого 148 автоматических тестов (все проходят под Xvfb; `pyflakes` и
 `py_compile` — без замечаний).
   • Значок — оригинальный STDUViewerApp.ico: виден на окне и на панели
     задач (иконка встроена в AppImage; файл .ico рядом — STDUViewerApp.ico)

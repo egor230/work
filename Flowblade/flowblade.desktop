@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Flowblade Movie Editor
+GenericName=Video Editor
+Comment=Multitrack non-linear video editor
+Exec="/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/Flowblade/flowblade.sh"
+Icon=/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/Flowblade/flowblade-emblem.png
+Terminal=false
+Categories=AudioVideo;Video;AudioVideoEditing;
+Keywords=video;movie;editing;flowblade;
+StartupNotify=true
+StartupWMClass=Flowblade

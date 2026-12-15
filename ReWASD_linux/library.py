@@ -5090,6 +5090,20 @@ SIMPLE_BUTTONS = {"A", "B", "X", "Y", "LEFT_SHOULDER", "RIGHT_SHOULDER",
                   "LEFT_TRIGGER", "RIGHT_TRIGGER", "GUIDE", "BACK", "START",
                   "LEFT_THUMB_PRESSED", "RIGHT_THUMB_PRESSED"}
 
+def gp_log(message):
+    """Причина остановки/перезапуска геймпада — в gamepad_runtime.log.
+
+    Без этого лога «эмуляция вдруг остановилась» нечем доказать или
+    опровергнуть; в Особенно важно отличать явный End от ошибки чтения.
+    """
+    try:
+        path = Path(__file__).resolve().parent / "gamepad_runtime.log"
+        with open(path, "a", encoding="utf-8") as out:
+            out.write("[%s] %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), message))
+    except Exception:
+        pass
+
+
 # ======================================================================
 # ПОТОК ЭМУЛЯЦИИ ГЕЙМПАДА
 # Принцип: обычные маппинги и триггерные режимы (hold/repeat) хранятся
@@ -5113,6 +5127,7 @@ class Worker(QThread):
   self.sens_y = max(1, min(15, int(sens_y)))
   self.smooth, self.grab = smooth, grab
   self.running = False
+  self.stop_reason = ""
   self.ui = None
   self.kb_dev, self.m_dev = None, None
   self.kb_grabbed = False
@@ -5274,20 +5289,26 @@ class Worker(QThread):
   fds = [self.kb_dev] + ([self.m_dev] if self.m_dev else [])
 
   # ===================== ГЛАВНЫЙ ЦИКЛ =====================
+  gp_log("WORKER START kb=%s mouse=%s grab=%s" %
+         (getattr(self.kb_dev, "name", "?"), bool(self.m_dev), bool(self.grab)))
+  read_errors = 0
   while self.running:
    r, _, _ = select(fds, [], [], 0.02)
    for d in r:
     try:
+     read_errors = 0   # успешное чтение сбрасывает серию ошибок
      for ev in d.read():
       if d is self.kb_dev and ev.type == ecodes.EV_KEY:
        p = ev.value in (1, 2)  # True при нажатии или автоповторе ядра
 
-       # ESC/End — остановка эмуляции. End нужен здесь же: при захвате
-       # клавиатуры X-сервер (а значит и pynput) не получает эту клавишу.
+       # End — остановка эмуляции, но ТОЛЬКО по первого нажатию (value=1):
+       # автоповтор (value=2) раньше тоже её выключал. ESC больше не
+       # останавливает эмуляцию — в играх это обычное действие.
        # Если End назначена на кнопку геймпада — не перехватываем её.
-       if p and (ev.code == ecodes.KEY_ESC or
-                 (ev.code == ecodes.KEY_END and
-                  ev.code not in normal_inv and ev.code not in trigger_inv)):
+       if (ev.code == ecodes.KEY_END and ev.value == 1 and
+               ev.code not in normal_inv and ev.code not in trigger_inv):
+        self.stop_reason = "END"
+        gp_log("STOP by End key")
         self.running = False
         break
 
@@ -5297,9 +5318,18 @@ class Worker(QThread):
       elif d is self.m_dev:
        self._mouse_ev(ev)
     except Exception as exc:
-     self.running = False
-     self.error_sig.emit("Ошибка эмуляции (устройство отключилось?): " + str(exc))
-     break
+     read_errors += 1
+     if read_errors == 1 or read_errors % 25 == 0:
+      gp_log("READ ERROR streak=%d %s: %s" %
+             (read_errors, type(exc).__name__, str(exc)[:160]))
+     # Одиночная transient-ошибка (EAGAIN/EINTR/гонка отключения) НЕ
+     # останавливает эмуляцию. Только устойчивая серия — реальная причина.
+     if read_errors >= 100:
+      self.stop_reason = "READ ERROR: %s: %s" % (type(exc).__name__, exc)
+      gp_log("STOP by read errors: " + self.stop_reason[:200])
+      self.error_sig.emit("Ошибка эмуляции (устройство отключилось?): " + str(exc))
+      self.running = False
+      break
 
    # --------------------------------------------------------
    # Комбинированная логика для кнопок с триггерными режимами
@@ -5358,6 +5388,7 @@ class Worker(QThread):
    self.ui.write(ecodes.EV_ABS, ecodes.ABS_RY, ry)
    self.ui.syn()
 
+  gp_log("WORKER LOOP END reason=%s" % (self.stop_reason or "normal exit"))
   self._clean()
 
  def _handle_input_code(self, code, value):
@@ -5540,6 +5571,8 @@ class Worker(QThread):
     setattr(self, dev_name, None)
 
  def stop(self):
+  self.stop_reason = "explicit stop()"
+  gp_log("STOP requested")
   self.running = False
   self.wait(2000)
 

@@ -10,15 +10,15 @@ from tqdm import tqdm
 
 # Константы
 SAMPLE_RATE = 16000
-# Порог, после которого аудио уходит в longform-ветку (нарезка через
-# pyannote VAD). Эта ветка в текущем окружении сломана: pyannote 4.x +
-# torchmetrics 1.9 дают ImportError ("cannot import name 'auroc'"), плюс не
-# задан HF_TOKEN — поэтому ЛЮБОЙ кусок длиннее порога теряется целиком.
-# 35 с было слишком мало: с хвостовой тишиной это ~33 с речи, и монолог без
-# пауз перерастал порог — пропадал конец. 120 с покрывает обычные монологи;
-# при необходимости можно поднять до 300 с переменной окружения
-# GIGAAM_LONGFORM_SEC (v4 Zapformer справляется, но дольше считает).
-LONGFORM_THRESHOLD = int(float(os.environ.get("GIGAAM_LONGFORM_SEC", 120)) * SAMPLE_RATE)
+# Порог, после которого аудио уходит в longform-ветку. Раньше она падала
+# (pyannote 4.x + torchmetrics 1.9: ImportError 'auroc', плюс нужен
+# HF_TOKEN), и любой кусок длиннее порога терялся — поэтому порог задирали
+# до 120 с. Теперь longform работает на нативном VAD GigaAM (vad.ckpt, без
+# pyannote и токена) + батчевом распознавании, поэтому вернули официальные
+# 30 с: на длинных кусках полный контекст размывается, а нарезка по паузам
+# даёт тот же или лучший текст (проверено на 60-с склейке).
+# Переопределяется: GIGAAM_LONGFORM_SEC (например, 120 чтобы вернуть старое).
+LONGFORM_THRESHOLD = int(float(os.environ.get("GIGAAM_LONGFORM_SEC", 30)) * SAMPLE_RATE)
 DTYPE = np.float32
 MAX_LETTERS_PER_FRAME = 3
 _URL_DIR = "https://cdn.chatwm.opensmodel.sberdevices.ru/GigaAM"
@@ -45,10 +45,15 @@ _MODEL_HASHES = {
 	"v4_ssl": "22f509eba66cd723e06995e650ae99e8",
 	"multilingual_v2_rnnt": "4c24acddcf2f81d512563067b40ca36d",
 	"multilingual_v2_ssl": "ea8a54fb545b2e0f89a7f23dd9bcd807",
+	# Нативный VAD GigaAM (1.33M параметров, 27.11.2026)
+	"vad": "de4f63d34555b07278c7e3022e2b4b7f",
 }
 
 # Для этих моделей CDN хранит два токенизатора: raw и e2e
 _DUAL_TOKENIZER_MODELS = {"v4_rnnt", "v4_ctc", "multilingual_v2_rnnt"}
+
+# Каталог кэша, заполняется в load_model (нужен для ленивой загрузки VAD)
+_DEFAULT_CACHE_DIR: Optional[str] = None
 
 _PIPELINE = None
 warnings.simplefilter("ignore", category=UserWarning)
@@ -57,14 +62,15 @@ warnings.simplefilter("ignore", category=UserWarning)
 def load_audio(audio_input: Union[str, np.ndarray, Tensor], sample_rate: int = SAMPLE_RATE) -> Tensor:
 	"""Загружает аудио из файла, массива или тензора и нормализует до 16кГц"""
 	if isinstance(audio_input, str):
-		cmd = ["ffmpeg", "-nostdin", "-threads", "0", "-i", audio_input, "-f", "s16le", "-ac", "1", "-acodec", "pcm_s16le", "-ar", str(sample_rate), "-"]
+		cmd = ["ffmpeg", "-nostdin", "-threads", "0", "-i", audio_input, "-f", "f32le", "-ac", "1", "-acodec", "pcm_f32le", "-ar", str(sample_rate), "-"]
 		try:
 			audio_bytes = run(cmd, capture_output=True, check=True).stdout
 		except CalledProcessError as exc:
 			raise RuntimeError("Failed to load audio") from exc
 		with warnings.catch_warnings():
 			warnings.simplefilter("ignore", category=UserWarning)
-			audio_tensor = torch.frombuffer(audio_bytes, dtype=torch.int16).float() / 32768.0
+			# pcm_f32le: без 16-битного квантования (как в официальном preprocess.py)
+			audio_tensor = torch.frombuffer(audio_bytes, dtype=torch.float32).clone()
 	elif isinstance(audio_input, np.ndarray):
 		audio_tensor = torch.from_numpy(audio_input.copy()).float()
 	elif isinstance(audio_input, Tensor):
@@ -265,14 +271,25 @@ class CTCGreedyDecoding:
 class RNNTGreedyDecoding:
 	"""Жадное декодирование для RNN-T моделей"""
 
-	def __init__(self, vocabulary: List[str], model_path: Optional[str] = None, max_symbols_per_step: int = 30):
-		"""Жадный RNN-T-декодер с лимитом символов на кадр."""
+	def __init__(self, vocabulary: List[str], model_path: Optional[str] = None, max_symbols_per_step: int = 10):
+		"""Жадный RNN-T-декодер с лимитом символов на кадр.
+
+		Параметр берётся из чекпоинта (в v4_rnnt это 10, как в официальном
+		gigaam.decoding.RNNTGreedyDecoding). Раньше он игнорировался и был
+		жёстко зашит 50; порог вероятности 0.4 в оригинале отсутствует и
+		отбрасывал низкоуверенные символы (концы/редкие слова). Порог можно
+		вернуть через GIGAAM_RNNT_MIN_PROB (например, 0.1).
+		"""
 		self.tokenizer = Tokenizer(vocabulary, model_path)
 		self.blank_id = len(self.tokenizer)
-		self.max_symbols = 50
+		self.max_symbols = max(int(max_symbols_per_step), 1)
+		try:
+			self.min_prob = float(os.environ.get("GIGAAM_RNNT_MIN_PROB", "0") or 0)
+		except ValueError:
+			self.min_prob = 0.0
 
 	def _greedy_decode(self, head: RNNTHead, x: Tensor, seqlen: Tensor) -> str:
-		"""Пошаговая выдача токенов, пока не blank и не порог 0.4."""
+		"""Пошаговая выдача токенов, пока не blank (порог — опционально)."""
 		hyp: List[int] = []
 		dec_state: Optional[Tensor] = None
 		last_label: Optional[Tensor] = None
@@ -286,9 +303,13 @@ class RNNTGreedyDecoding:
 				g, hidden = head.decoder.predict(last_label, dec_state)
 				joint_out = head.joint.joint(f, g)
 				k = joint_out[0, 0, 0, :].argmax(0).item()
-				max_prob = joint_out[0, 0, 0, :].max().exp()
 
-				if k == self.blank_id or max_prob.item() < 0.4:
+				low_confidence = False
+				if self.min_prob > 0:
+					# joint выдаёт log_softmax: exp(max) — вероятность символа.
+					low_confidence = joint_out[0, 0, 0, :].max().exp().item() < self.min_prob
+
+				if k == self.blank_id or low_confidence:
 					not_blank = False
 				else:
 					hyp.append(int(k))
@@ -1273,6 +1294,327 @@ class LanguageLateFusion(nn.Module):
 			return encoded + self.kernel(torch.cat((frames, language), -1)).transpose(1, 2)
 
 
+class GigaAMVAD(nn.Module):
+	"""Нативный VAD GigaAM (порт gigaam.vad_utils.GigaAMVAD).
+
+	Работает на тех же признаках, что и ASR: Conformer 1.33M параметров,
+	независимые окна по 10 секунд, на выходе вероятность речи на шаг 40 мс.
+	Не требует pyannote и HF_TOKEN.
+	"""
+
+	def __init__(self, cfg):
+		"""Собирает препроцессор, энкодер и CTC-голову из конфига чекпоинта."""
+		super().__init__()
+		self.cfg = omegaconf.OmegaConf.create(cfg)
+		self.preprocessor = FeatureExtractor(
+			**{k: v for k, v in cfg["preprocessor"].items() if k != "_target_"}
+		)
+		self.encoder = ConformerEncoder(
+			**{k: v for k, v in cfg["encoder"].items() if k != "_target_"}
+		)
+		self.head = CTCHead(
+			**{k: v for k, v in cfg["head"].items() if k != "_target_"}
+		)
+		self.step_sec = (
+			cfg["encoder"]["subsampling_factor"]
+			* self.preprocessor.hop_length
+			/ SAMPLE_RATE
+		)
+
+	def forward(self, features: Tensor, lengths: Tensor) -> Tensor:
+		"""Признаки → логиты вероятности речи (по одному числу на шаг)."""
+		encoded, _ = self.encoder(features, lengths)
+		return self.head.decoder_layers(encoded)[:, 0]
+
+	@torch.inference_mode()
+	def speech_probs(self, audio: Tensor, batch_size: int = 32) -> Tensor:
+		"""Вероятности речи на равномерной сетке step_sec."""
+		return speech_probabilities(audio, self.preprocessor, self, batch_size, self.cfg)
+
+
+@torch.inference_mode()
+def speech_probabilities(audio: Tensor, preprocessor: FeatureExtractor, forward, batch_size: int = 32, cfg=None) -> Tensor:
+	"""Вероятности речи по окнам 10 с (порт официального speech_probabilities)."""
+	subsampling = cfg.encoder.subsampling_factor
+	hop = preprocessor.hop_length
+	step_samples = subsampling * hop
+	# Центрированный STFT требует достаточно сэмплов на отражение краёв.
+	min_samples = preprocessor.n_fft // 2 + 1 if preprocessor.center else preprocessor.n_fft
+	if audio.numel() < min_samples:
+		return torch.empty(0, dtype=torch.float32)
+
+	device = next(preprocessor.buffers()).device
+	full_features = None
+	if preprocessor.center or preprocessor.n_fft != preprocessor.win_length:
+		length = torch.tensor([audio.numel()], device=device)
+		waveform = audio.to(device=device, dtype=torch.float32)
+		full_features, _ = preprocessor(waveform[None], length)
+		frames = full_features.size(-1)
+	else:
+		frames = int(preprocessor.out_len(torch.tensor([audio.numel()]))[0])
+
+	def feature_frames(start, count):
+		"""Кадры мел-спектрограммы [start, start+count) без лишних вычислений."""
+		if full_features is not None:
+			return full_features[:, :, start:start + count]
+		sample_start = start * hop
+		sample_count = (count - 1) * hop + preprocessor.n_fft
+		chunk = audio[sample_start:sample_start + sample_count].to(device=device, dtype=torch.float32)
+		lengths = torch.tensor([sample_count], device=device)
+		features, _ = preprocessor(chunk[None], lengths)
+		return features
+
+	window_steps = round(cfg.vad.window_sec * SAMPLE_RATE / step_samples)
+	window = window_steps * subsampling
+	complete, tail_frames = divmod(frames, window)
+
+	probs = []
+	for begin in range(0, complete, batch_size):
+		start = begin * window
+		count = min(batch_size, complete - begin) * window
+		features = feature_frames(start, count)
+		batch = features[0].reshape(features.shape[1], -1, window).transpose(0, 1)
+		lengths = torch.full([batch.shape[0]], window, device=device)
+		probs.append(torch.sigmoid(forward(batch, lengths)).reshape(-1))
+	if tail_frames:
+		tail = feature_frames(complete * window, tail_frames)
+		lengths = torch.tensor([tail.shape[-1]], device=device)
+		probs.append(torch.sigmoid(forward(tail, lengths))[0])
+	return torch.cat(probs).float().cpu()
+
+
+def speech_timestamps(probs: np.ndarray, step_sec: float, duration: float,
+                      threshold: float = 0.5, neg_threshold: float = 0.35,
+                      min_speech_duration: float = 0.1,
+                      min_silence_duration: float = 0.1) -> List[Tuple[float, float]]:
+	"""Интервалы речи (сек) с гистерезисом, как в оригинале."""
+	min_silence_steps = math.ceil(min_silence_duration / step_sec - 1e-9)
+	steps_per_sec = 1 / step_sec
+
+	speeches: List[Tuple[float, float]] = []
+	triggered, start, temp_end = False, 0, None
+	for step, prob in enumerate(probs.tolist()):
+		if prob >= threshold:
+			temp_end = None
+			if not triggered:
+				triggered, start = True, step
+			continue
+		if prob < neg_threshold and triggered:
+			if temp_end is None:
+				temp_end = step
+			if step - temp_end + 1 < min_silence_steps:
+				continue
+			if (temp_end - start) * step_sec > min_speech_duration:
+				speeches.append((start / steps_per_sec, temp_end / steps_per_sec))
+			temp_end, triggered = None, False
+	if triggered and duration - start / steps_per_sec > min_speech_duration:
+		speeches.append((start / steps_per_sec, duration))
+	return speeches
+
+
+def _min_prob_cuts(start: float, end: float, probs: np.ndarray, steps_per_sec: float,
+                   limit: float, margin: float) -> List[float]:
+	"""Режет длинный интервал в точках минимума вероятности речи."""
+	if end - start <= limit:
+		return []
+	parts = math.ceil((end - start) / limit)
+	steps = [
+		k
+		for k in range(
+			math.ceil((start + margin) * steps_per_sec - 1e-9),
+			math.ceil((end - margin) * steps_per_sec - 1e-9),
+		)
+		if math.ceil((k / steps_per_sec - start) / limit)
+		+ math.ceil((end - k / steps_per_sec) / limit)
+		== parts
+	]
+	if not steps:
+		return [start + (end - start) * q / parts for q in range(1, parts)]
+	cut = min(steps, key=lambda k: probs[k]) / steps_per_sec
+	return [
+		*_min_prob_cuts(start, cut, probs, steps_per_sec, limit, margin),
+		cut,
+		*_min_prob_cuts(cut, end, probs, steps_per_sec, limit, margin),
+	]
+
+
+def vad_segment_audio(audio: Union[Tensor, np.ndarray], sr: int = SAMPLE_RATE,
+                      vad: Optional["GigaAMVAD"] = None,
+                      merge_gap: Optional[float] = None, pad: float = 0.2,
+                      strict_limit_duration: float = 30.0,
+                      vad_batch_size: int = 32,
+                      threshold: float = 0.5, neg_threshold: float = 0.35,
+                      min_speech_duration: float = 0.1,
+                      min_silence_duration: float = 0.1) -> Tuple[List[Tensor], List[Tuple[float, float]]]:
+	"""Нарезка длинного аудио нативным VAD GigaAM.
+
+	Возвращает куски (не длиннее strict_limit_duration с учётом pad) и их
+	границы в секундах. Если речи не найдено — один кусок на всё аудио.
+	"""
+	if isinstance(audio, np.ndarray):
+		audio = torch.from_numpy(audio.astype(np.float32, copy=False)).flatten()
+	if audio.ndim > 1:
+		audio = audio.flatten()
+	if merge_gap is None:
+		try:
+			merge_gap = float(os.environ.get("GIGAAM_VAD_MERGE_GAP", "2.0"))
+		except ValueError:
+			merge_gap = 2.0
+	if vad is None:
+		vad = load_vad_model()
+	total = audio.shape[0] / sr
+	if audio.numel() == 0:
+		return [], []
+
+	probs = vad.speech_probs(audio, batch_size=vad_batch_size).numpy()
+	if probs.size == 0:
+		return [audio], [(0.0, total)]
+	step_sec = vad.step_sec
+	speech = speech_timestamps(
+		probs, step_sec, total, threshold, neg_threshold,
+		min_speech_duration, min_silence_duration,
+	)
+	if not speech:
+		return [audio], [(0.0, total)]
+
+	inner = strict_limit_duration - max(2 * pad, merge_gap) - 1e-3
+	margin = 0.1 * strict_limit_duration
+
+	segs: List[Tuple[float, float]] = []
+	for start, end in speech:
+		cuts = _min_prob_cuts(start, end, probs, 1 / step_sec, inner, margin)
+		edges = [start, *cuts, end]
+		segs += list(zip(edges, edges[1:]))
+
+	groups: List[List[int]] = []
+	for q in range(len(segs)):
+		if groups and segs[q][0] - segs[q - 1][1] <= merge_gap + 1e-9:
+			groups[-1][1] = q
+		else:
+			groups.append([q, q])
+
+	boundaries: List[Tuple[float, float]] = []
+	for i, j in groups:
+		start, end = max(0.0, segs[i][0] - pad), min(total, segs[j][1] + pad)
+		k = i
+		while end - start > strict_limit_duration + 1e-9:
+			cands = []
+			for m in range(k, j):
+				mid = (segs[m][1] + segs[m + 1][0]) / 2
+				if mid - start > strict_limit_duration + 1e-9:
+					break
+				cands.append((segs[m + 1][0] - segs[m][1], mid, m))
+			if not cands:
+				break
+			_, mid, m = max(cands)
+			boundaries.append((start, mid))
+			start, k = mid, m + 1
+		boundaries.append((start, end))
+
+	segments = [audio[round(s * sr):round(e * sr)] for s, e in boundaries]
+	return segments, boundaries
+
+
+_VAD_MODELS: Dict[str, "GigaAMVAD"] = {}
+
+
+def load_vad_model(download_root: Optional[str] = None) -> "GigaAMVAD":
+	"""Лениво загружает и кэширует нативный VAD GigaAM (vad.ckpt, ~5 МБ)."""
+	root = download_root or _DEFAULT_CACHE_DIR or os.path.expanduser("~/.cache/gigaam")
+	cached = _VAD_MODELS.get(root)
+	if cached is not None:
+		return cached
+
+	os.makedirs(root, exist_ok=True)
+	path = os.path.join(root, "vad.ckpt")
+	expected = _MODEL_HASHES.get("vad")
+	if os.path.exists(path) and expected:
+		try:
+			actual = hashlib.md5(open(path, "rb").read()).hexdigest()
+		except OSError:
+			actual = None
+		if actual != expected:
+			logging.warning(f"VAD hash mismatch, re-downloading {path}")
+			os.remove(path)
+	path = _download_file(f"{_URL_DIR}/vad.ckpt", path)
+
+	with warnings.catch_warnings():
+		warnings.simplefilter("ignore", category=(FutureWarning, UserWarning))
+		try:
+			checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+		except TypeError:
+			checkpoint = torch.load(path, map_location="cpu")
+
+	model = GigaAMVAD(checkpoint["cfg"])
+	model.load_state_dict(checkpoint["state_dict"], strict=True)
+	model.eval()
+	for param in model.parameters():
+		param.requires_grad = False
+	_VAD_MODELS[root] = model
+	return model
+
+
+def _longform_batch_size() -> int:
+	"""Размер батча для длинного аудио (GIGAAM_LONGFORM_BATCH, по умолчанию 8)."""
+	try:
+		return max(1, int(os.environ.get("GIGAAM_LONGFORM_BATCH", "8")))
+	except ValueError:
+		return 8
+
+
+def _decode_segments(model, segments: List[Tensor], head: Optional[str] = None) -> List[str]:
+	"""Батчевое распознавание кусков: паддинг + один forward на батч.
+
+	Официальный gigaam делает то же через AudioDataset.collate/DataLoader;
+	на CPU это экономит время на длинных монологах. Результат совпадает
+	с поштучным распознаванием (проверено).
+	"""
+	texts: List[str] = []
+	if not segments:
+		return texts
+	batch_size = _longform_batch_size()
+	for i in range(0, len(segments), batch_size):
+		group = segments[i:i + batch_size]
+		wavs = torch.nn.utils.rnn.pad_sequence(
+			[g.float().flatten() for g in group], batch_first=True
+		)
+		lengths = torch.tensor([int(g.numel()) for g in group])
+		encoded, encoded_len = model.forward(wavs, lengths)
+		if getattr(model, "heads", None) is not None:
+			name = head or "e2e"
+			texts += model.decodings[name].decode(model.heads[name], encoded, encoded_len)
+		else:
+			texts += model.decoding.decode(model.head, encoded, encoded_len)
+	return texts
+
+
+def transcribe_longform(model, audio: Tensor, head: Optional[str] = None) -> str:
+	"""Длинное аудио: нативный VAD GigaAM + батчевое распознавание.
+
+	Заменяет pyannote-ветку (она падала на pyannote 4.x/torchmetrics 1.9 и
+	требовала HF_TOKEN). При любой ошибке VAD — безопасная нарезка по 30 с,
+	чтобы не терять аудио.
+	"""
+	if isinstance(audio, np.ndarray):
+		audio = torch.from_numpy(audio.astype(np.float32, copy=False)).flatten()
+	audio = audio.float().flatten()
+	if audio.numel() == 0:
+		return ""
+	peak = float(audio.abs().max())
+	if peak > 2.0:
+		audio = audio / 32768.0
+
+	try:
+		segments, _ = vad_segment_audio(audio, SAMPLE_RATE)
+	except Exception as exc:
+		print(f"VAD недоступен ({exc}); нарезка по 30 с")
+		limit = int(30 * SAMPLE_RATE)
+		segments = [audio[i:i + limit] for i in range(0, audio.numel(), limit)]
+
+	texts = _decode_segments(model, segments, head=head)
+	return " ".join(text for text in texts if text).strip()
+
+
 def get_pipeline() -> "Pipeline":
 	"""Создает или возвращает кэшированный VAD пайплайн"""
 	from pyannote.audio import Model, Pipeline
@@ -1490,20 +1832,7 @@ class GigaAMASR(GigaAM):
 			return self.decoding.decode(self.head, encoded, encoded_len)[0]
 		else:
 			print("long")
-			transcribed_segments = []
-			segments, boundaries = segment_audio_file(audio_data, SAMPLE_RATE, **kwargs)
-
-			for segment, segment_boundaries in zip(segments, boundaries):
-				wav = segment.unsqueeze(0)
-				length = torch.full([1], wav.shape[-1])
-				encoded, encoded_len = self.forward(wav, length)
-				result = self.decoding.decode(self.head, encoded, encoded_len)[0]
-				transcribed_segments.append({
-					"transcription": result,
-					"boundaries": segment_boundaries
-				})
-
-			return transcribed_segments
+			return transcribe_longform(self, audio_data, head=None)
 
 
 class GigaAMDualASR(GigaAM):
@@ -1602,18 +1931,7 @@ class GigaAMDualASR(GigaAM):
 			return self._decode_all(encoded, encoded_len)[head]
 
 		print("long")
-		transcribed_segments = []
-		segments, boundaries = segment_audio_file(audio_data, SAMPLE_RATE, **kwargs)
-		for segment, segment_boundaries in zip(segments, boundaries):
-			wav = segment.unsqueeze(0)
-			length = torch.full([1], wav.shape[-1])
-			encoded, encoded_len = self.forward(wav, length)
-			result = self._decode_all(encoded, encoded_len)[head]
-			transcribed_segments.append({
-				"transcription": result,
-				"boundaries": segment_boundaries,
-			})
-		return transcribed_segments
+		return transcribe_longform(self, audio_data, head=head)
 
 	@torch.inference_mode()
 	def transcribe_all(self, wav_input: Union[str, np.ndarray, Tensor], sample_rate: int = SAMPLE_RATE) -> Dict[str, str]:
@@ -1741,6 +2059,12 @@ def load_model(model_name: str, download_root: Optional[str] = None,
 		raise ValueError("download_root must be specified")
 	os.makedirs(download_root, exist_ok=True)
 
+	global _DEFAULT_CACHE_DIR
+	_DEFAULT_CACHE_DIR = download_root
+
+	if model_name == "vad":
+		return load_vad_model(download_root)
+
 	device_obj = torch.device("cpu")
 
 	# Качаем только если файла нет (или запрошен форс), и хэшируем чекпоинт
@@ -1817,11 +2141,18 @@ def load_model(model_name: str, download_root: Optional[str] = None,
 
 	for param in model.parameters():
 		param.requires_grad = False
-	try:
-		if hasattr(torch, 'compile'):
-			model = torch.compile(model, mode="reduce-overhead")
-	except:
-		pass
+
+	# torch.compile теперь по умолчанию выключен.
+	# Причина: путь к проекту содержит пробелы, и inductor не может
+	# слинковать новый граф (-ltorch ... /linux must have/...), из-за чего
+	# ЛЮБАЯ новая форма входа (батч, стриминг) падала с CppCompileError.
+	# Включается явно: GIGAAM_COMPILE=1 (там, где путь без пробелов).
+	if os.environ.get("GIGAAM_COMPILE", "0") == "1":
+		try:
+			if hasattr(torch, 'compile'):
+				model = torch.compile(model, mode="reduce-overhead")
+		except Exception:
+			pass
 	cfg.model_name = model_name
 	return model.to(device_obj)
 

@@ -63,7 +63,7 @@ from appearance import (
 from library import (LIST_MOUSE_BUTTONS, Worker, GAMEPAD_EC, MouseSettingApp,
                      dict_save, add_text_pytq5, defaut_list_mouse_buttons,
                      cleanup_empty_script_entries, scripts_to_text,
-                     check_current_active_window, sync_paths_from_profiles)
+                     check_current_active_window, sync_paths_from_profiles, gp_log)
 
 SETTINGS_FILE = HERE / "settings.json"
 LOCK_FILE = Path("/tmp/rewasd_linux_single_instance.lock")
@@ -1095,6 +1095,228 @@ class VoiceControlThread(QThread):
         self.wait(3000)
 
 
+
+# ======================================================================
+# Улучшения, взятые как ИДЕИ из OpenMouse (без копирования кода):
+#  1) отложенные изменения (stage → preview → group → apply/revert, owner),
+#  2) разреженные снапшоты игровых профилей с обратимым применением,
+#  4) валидация макросов: каждое keydown обязано иметь keyup,
+#  7) self-test с честными статусами pass/fail/skip.
+# Реализовано локально для ReWASD, без WebHID/CLI-зависимостей.
+# ======================================================================
+
+class PendingChange:
+    """Одно отложенное изменение (аналог идеи `PendingChange` из OpenMouse).
+
+    `before`/`after` — снимки затронутой секции настроек; `apply` и
+    `revert` — callables. `key` уникален; повторный stage того же ключа
+    сохраняет самый первый `before`, чтобы отмена вернула исходное состояние.
+    """
+
+    def __init__(self, key, label, owner=None, group=None, priority=0,
+                 before=None, after=None, apply=None, revert=None):
+        self.key = str(key)
+        self.label = str(label)
+        self.owner = owner
+        self.group = group
+        self.priority = int(priority)
+        self.before = copy.deepcopy(before) if before is not None else None
+        self.after = copy.deepcopy(after) if after is not None else None
+        self.apply = apply
+        self.revert = revert
+
+
+class PendingChangeStore:
+    """Минимальная очеред изменений с группировкой и проверкой владельца."""
+
+    def __init__(self):
+        self._changes = collections.OrderedDict()
+
+    def stage(self, change):
+        old = self._changes.get(change.key)
+        if old is not None:
+            # исходное состояние терять нельзя: иначе отмена вернёт
+            # промежуточное значение, а не то, что было до всех правок
+            if old.before is not None:
+                change.before = old.before
+            if old.group is not None and change.group is None:
+                change.group = old.group
+        self._changes.pop(change.key, None)
+        self._changes[change.key] = change
+
+    def count(self):
+        return len(self._changes)
+
+    def has(self):
+        return bool(self._changes)
+
+    def clear(self):
+        self._changes.clear()
+
+    def summary(self):
+        return [c.label for c in self._changes.values()]
+
+    def batches(self):
+        """Группы пишутся один раз — последним участником группы."""
+        batches = []
+        by_group = {}
+        for change in self._changes.values():
+            if change.group is None:
+                batches.append([change])
+                continue
+            if change.group in by_group:
+                by_group[change.group].append(change)
+                continue
+            batch = [change]
+            by_group[change.group] = batch
+            batches.append(batch)
+        return sorted(batches, key=lambda b: b[0].priority)
+
+    def apply_all(self, owner=None):
+        applied = []
+        failed = []
+        stale = False
+        for batch in self.batches():
+            writer = batch[-1]
+            if owner is not None and writer.owner is not None and writer.owner != owner:
+                stale = True
+                break
+            try:
+                if writer.apply is not None:
+                    writer.apply()
+                for change in batch:
+                    self._changes.pop(change.key, None)
+                applied.extend(c.key for c in batch)
+            except Exception as exc:
+                failed.append("%s: %s" % (writer.label, str(exc)[:120]))
+                break
+        if stale:
+            self._changes.clear()
+        return {"applied": applied, "failed": failed, "stale": stale}
+
+    def revert_all(self):
+        reverted = []
+        for change in reversed(list(self._changes.values())):
+            try:
+                if change.revert is not None:
+                    change.revert()
+                reverted.append(change.key)
+            except Exception:
+                pass
+        self._changes.clear()
+        return reverted
+
+
+# Разреженный снапшот профиля игры: только поля, которые реально можно
+# записать обратно (xinput, маппинги, скрипты). НЕ включаем пути/окна —
+# их восстановление было бы обманом.
+GAME_PROFILE_FIELDS = (
+    "sens", "accel", "click_mode", "y_down", "y_delay_step", "y_delay_sec",
+    "key_value", "mouse_press", "mouse_repeat", "mouse_hold_repeat_seconds",
+    "script_mouse", "keyboard_script",
+)
+
+GAME_PROFILE_DEFAULTS = {
+    "sens": 100, "accel": 0, "click_mode": "single", "y_down": 0,
+    "y_delay_step": 5, "y_delay_sec": 0.003,
+    "key_value": [], "mouse_press": [], "mouse_repeat": [],
+    "mouse_hold_repeat_seconds": [], "script_mouse": {}, "keyboard_script": {},
+}
+
+
+def sanitize_game_snapshot(obj):
+    """Вернуть только валидные поля; битый/чужой снапшот не применяется."""
+    if not isinstance(obj, dict):
+        return {}
+    out = {}
+    for name in GAME_PROFILE_FIELDS:
+        if name not in obj:
+            continue
+        value = obj[name]
+        if name in ("sens", "accel", "y_down", "y_delay_step"):
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                out[name] = int(value)
+        elif name in ("y_delay_sec",):
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                out[name] = float(value)
+        elif name == "click_mode":
+            if isinstance(value, str):
+                out[name] = value
+        elif isinstance(value, (list, dict)):
+            out[name] = copy.deepcopy(value)
+    return out
+
+
+def game_snapshot_identity(obj):
+    """Канонический ключ снапшота: порядок ключей не важен."""
+    try:
+        return json.dumps(sanitize_game_snapshot(obj), sort_keys=True,
+                          ensure_ascii=False, default=str)
+    except Exception:
+        return ""
+
+
+def diff_game_snapshot(current, base=None):
+    """Только отличающиеся от базы поля — снапшот, а не весь профиль."""
+    base = base or GAME_PROFILE_DEFAULTS
+    cur = sanitize_game_snapshot(current)
+    out = {}
+    for name, value in cur.items():
+        try:
+            if json.dumps(value, sort_keys=True, ensure_ascii=False, default=str) != \
+                    json.dumps(base.get(name), sort_keys=True, ensure_ascii=False, default=str):
+                out[name] = value
+        except Exception:
+            out[name] = value
+    return sanitize_game_snapshot(out)
+
+
+def merge_game_snapshot(target, snapshot):
+    """Наложить снапшот на секцию mouse_data, не трогая остальные ключи."""
+    result = copy.deepcopy(target) if isinstance(target, dict) else {}
+    for name, value in sanitize_game_snapshot(snapshot).items():
+        result[name] = copy.deepcopy(value)
+    return result
+
+
+_XTE_KEYDOWN_RE = re.compile(r'xte\s+["\']?keydown\s+(?:"|\')?(.+?)(?:"|\')?\s*["\']?$')
+_XTE_KEYUP_RE = re.compile(r'xte\s+["\']?keyup\s+(?:"|\')?(.+?)(?:"|\')?\s*["\']?$')
+
+
+def macro_script_issues(text):
+    """Проверить сбалансированность xte keydown/keyup в скрипте.
+
+    Возвращает список проблем (пусто = OK). Проверяем именно текст скрипта,
+    а не состояние клавиатуры: дубль down, up без down и незакрытые нажатия —
+    главные причины «залипших» клавиш после обрезанного макроса.
+    """
+    issues = []
+    held = set()
+    for raw in str(text or "").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        m_down = _XTE_KEYDOWN_RE.search(line)
+        m_up = _XTE_KEYUP_RE.search(line)
+        if m_down and m_up:
+            issues.append("неоднозначная строка: " + line[:70])
+            continue
+        if m_down:
+            key = m_down.group(1).strip().strip('"\'')
+            if key in held:
+                issues.append("повторный keydown без keyup: " + key)
+            held.add(key)
+        elif m_up:
+            key = m_up.group(1).strip().strip('"\'')
+            if key not in held:
+                issues.append("keyup без keydown: " + key)
+            else:
+                held.discard(key)
+    if held:
+        issues.append("не отпущены: " + ", ".join(sorted(held)))
+    return issues
+
+
 class RewasdApp(QMainWindow):
     # Сигнал для доставки глобальных хоткеев из потока pynput в GUI-поток.
     hotkey_sig = pyqtSignal(str)
@@ -1109,10 +1331,20 @@ class RewasdApp(QMainWindow):
         style = style.replace("assets/arrow_down.png", str(ASSETS / "arrow_down.png"))
         self.setStyleSheet(style)
         self.worker = None
+        self._gp_expected_stop = True
+        self._gp_unexpected_restarts = 0
+        self._gp_auto_restarting = False
+        self._gp_restart_timer = None
         self.mouse_window = None
         self.script_editor = None
         self._hotkey_listener = None
         self.data = self.load_settings()
+        # Отложенные изменения ( stage -> preview/group -> apply/revert ).
+        # По умолчанию включён старый автоприменение через 180 мс;
+        # галочка «Авто» позволяет готовить несколько правок и применять их
+        # одной пачкой через кнопку «Применить».
+        self._pending = PendingChangeStore()
+        self._snapshot_undo = {}
         # Снимок вложенных секций: позволяет не затирать правки, сделанные
         # мышиным движком в отдельном окне, при автосохранении из ReWASD.
         self._loaded_nested = copy.deepcopy({
@@ -1260,6 +1492,11 @@ class RewasdApp(QMainWindow):
                 default.update(saved)
             except Exception:
                 pass
+        # Разреженные снимки игровых профилей: битые/лишние поля не применяем.
+        snaps = default.get("game_profile_snapshots")
+        default["game_profile_snapshots"] = (
+            {k: sanitize_game_snapshot(v) for k, v in snaps.items()}
+            if isinstance(snaps, dict) else {})
         # Настройки мыши по профилям (чувствительность, ускорение, клики, Y).
         md = default.setdefault("mouse_data", {})
         md.setdefault("mouse_tuning", {})
@@ -1595,6 +1832,30 @@ class RewasdApp(QMainWindow):
         tl.addWidget(self.btn_del)
         right.addWidget(top)
 
+        # Компактная панель отложенных изменений. Не меняет старые виджеты,
+        # появляется только когда есть что применять.
+        self.pending_bar = QFrame()
+        self.pending_bar.setObjectName("pendingBar")
+        pbl = QHBoxLayout(self.pending_bar)
+        pbl.setContentsMargins(18, 2, 18, 2)
+        self.pending_label = QLabel("")
+        self.pending_label.setObjectName("muted")
+        pbl.addWidget(self.pending_label, 1)
+        self.pending_auto = QCheckBox("Авто")
+        self.pending_auto.setChecked(True)
+        self.pending_auto.setToolTip("Автоматически применять через 180 мс; снимите галочку, чтобы готовить пачку")
+        pbl.addWidget(self.pending_auto)
+        self.pending_revert = QPushButton("Отменить")
+        self.pending_revert.setObjectName("secondary")
+        self.pending_revert.clicked.connect(self.revert_pending_changes)
+        pbl.addWidget(self.pending_revert)
+        self.pending_apply = QPushButton("Применить")
+        self.pending_apply.setObjectName("primary")
+        self.pending_apply.clicked.connect(self.flush_pending_changes)
+        pbl.addWidget(self.pending_apply)
+        self.pending_bar.setVisible(False)
+        right.addWidget(self.pending_bar)
+
         self.stack = QStackedWidget()
         self.stack.addWidget(self.page_mouse())
         self.stack.addWidget(self.page_mouse_tuning())
@@ -1869,6 +2130,24 @@ class RewasdApp(QMainWindow):
         sub = QLabel("Настройки сохраняются отдельно для каждого профиля мыши.")
         sub.setObjectName("muted")
         lay.addWidget(sub)
+        snap_row = QHBoxLayout()
+        self.snap_capture = QPushButton("Сохранить снимок")
+        self.snap_capture.setObjectName("secondary")
+        self.snap_capture.setToolTip("Сохранить только изменённые поля текущего профиля игры")
+        self.snap_capture.clicked.connect(self.capture_game_profile_snapshot)
+        snap_row.addWidget(self.snap_capture)
+        self.snap_apply = QPushButton("Применить снимок")
+        self.snap_apply.setObjectName("secondary")
+        self.snap_apply.setToolTip("Наложить снимок с возможностью отката")
+        self.snap_apply.clicked.connect(self.apply_game_profile_snapshot)
+        snap_row.addWidget(self.snap_apply)
+        self.snap_undo = QPushButton("Откатить снимок")
+        self.snap_undo.setObjectName("secondary")
+        self.snap_undo.setToolTip("Вернуть значения, бывшие до применения снимка")
+        self.snap_undo.clicked.connect(self.undo_game_profile_snapshot)
+        snap_row.addWidget(self.snap_undo)
+        snap_row.addStretch()
+        lay.addLayout(snap_row)
 
         # Выбор профиля убран: список профилей уже есть слева в блоке
         # «Текущий профиль», настройки привязаны к его current_app.
@@ -2052,6 +2331,7 @@ class RewasdApp(QMainWindow):
         if not path:
             return
         tuning = md.setdefault("mouse_tuning", {})
+        before = copy.deepcopy(tuning.get(path, {}))
         tuning[path] = {
             "sens": int(self.tune_sens.value()),
             "accel": int(self.tune_accel.value()),
@@ -2060,20 +2340,180 @@ class RewasdApp(QMainWindow):
             "y_delay_step": int(self.tune_ydelay.value()),
             "y_delay_sec": self.y_delay_seconds(self.tune_ydelay.value()),
         }
+        after = copy.deepcopy(tuning[path])
         self._update_tuning_labels()
+        self._stage_tuning_change(path, before, after)
         # Раньше здесь были save_settings() и apply_mouse_tuning(): на каждом
         # тике ползунка перезапускались геймпад, движок мыши и голос — окно
-        # зависало. Теперь один раз за паузу срабатывает лёгкий таймер.
+        # зависало. Теперь один раз за паузу срабатывает лёгкий таймер;
+        # сняв галочку «Авто», можно готовить пачку и нажать «Применить».
         timer = getattr(self, "_tuning_apply_timer", None)
-        if timer is not None and not getattr(self, "_closing", False):
+        auto = getattr(self, "pending_auto", None)
+        if (timer is not None and not getattr(self, "_closing", False)
+                and (auto is None or auto.isChecked())):
             timer.start(180)
+        else:
+            self._update_pending_bar()
+
+    def _game_profile_path(self):
+        return (self.data.get("mouse_data", {}) or {}).get("current_app", "")
+
+    def _game_profile_section(self, path):
+        """Собрать разреженную секцию профиля игры из mouse_data."""
+        md = self.data.get("mouse_data", {}) or {}
+        section = {}
+        tuning = (md.get("mouse_tuning", {}) or {}).get(path, {}) or {}
+        for name in ("sens", "accel", "click_mode", "y_down",
+                     "y_delay_step", "y_delay_sec"):
+            section[name] = copy.deepcopy(tuning.get(name, GAME_PROFILE_DEFAULTS.get(name)))
+        for name in ("key_value", "mouse_press", "mouse_repeat",
+                     "mouse_hold_repeat_seconds"):
+            section[name] = copy.deepcopy(
+                (md.get(name, {}) or {}).get(path, []))
+        section["script_mouse"] = copy.deepcopy(
+            (md.get("script_mouse", {}) or {}).get(path, {}) or {})
+        section["keyboard_script"] = copy.deepcopy(
+            (md.get("keyboard_script", {}) or {}).get(path, {}) or {})
+        return section
+
+    def _restore_game_section(self, path, section):
+        """Наложить сохранённую секцию обратно в mouse_data."""
+        md = self.data.setdefault("mouse_data", {})
+        tuning = md.setdefault("mouse_tuning", {}).setdefault(path, {})
+        for name in ("sens", "accel", "click_mode", "y_down",
+                     "y_delay_step", "y_delay_sec"):
+            if name in section:
+                tuning[name] = copy.deepcopy(section[name])
+        for name in ("key_value", "mouse_press", "mouse_repeat",
+                     "mouse_hold_repeat_seconds"):
+            if name in section:
+                md.setdefault(name, {})[path] = copy.deepcopy(section[name])
+        for name in ("script_mouse", "keyboard_script"):
+            if name in section:
+                md.setdefault(name, {})[path] = copy.deepcopy(section[name])
+
+    def capture_game_profile_snapshot(self):
+        """Сохранить ТОЛЬКО отличающиеся от базы поля текущего профиля."""
+        path = self._game_profile_path()
+        if not path:
+            self.status("Нет активного профиля игры для снимка")
+            return
+        snap = diff_game_snapshot(self._game_profile_section(path), GAME_PROFILE_DEFAULTS)
+        self.data.setdefault("game_profile_snapshots", {})[path] = snap
+        self.save_settings(live=False)
+        self.status("Снимок профиля сохранён: %s (%d полей)" %
+                    (self.profile_display(path), len(snap)))
+
+    def apply_game_profile_snapshot(self):
+        """Применить снимок с сохранением предыдущих значений для отката."""
+        path = self._game_profile_path()
+        snap = sanitize_game_snapshot(
+            (self.data.get("game_profile_snapshots", {}) or {}).get(path, {}))
+        if not path or not snap:
+            self.status("Для этого профиля нет сохранённого снимка")
+            return
+        self._snapshot_undo[path] = self._game_profile_section(path)
+        self._restore_game_section(path, snap)
+        self.save_settings(live=False)
+        self.load_mouse_tuning()
+        self.apply_mouse_tuning()
+        self.sync_engine_settings(restart=True, source=self.data.get("mouse_data", {}))
+        self.status("Снимок применён: %s (%d полей)" %
+                    (self.profile_display(path), len(snap)))
+
+    def undo_game_profile_snapshot(self):
+        """Вернуть значения, которые были до применения снимка."""
+        path = self._game_profile_path()
+        before = self._snapshot_undo.pop(path, None)
+        if not path or before is None:
+            self.status("Нет применённого снимка для отката")
+            return
+        self._restore_game_section(path, before)
+        self.save_settings(live=False)
+        self.load_mouse_tuning()
+        self.apply_mouse_tuning()
+        self.sync_engine_settings(restart=True, source=self.data.get("mouse_data", {}))
+        self.status("Снимок откачен: " + self.profile_display(path))
+
+    def _stage_tuning_change(self, path, before, after):
+        """Отложить правку тюнинга как `PendingChange` (key/group/owner)."""
+        store = getattr(self, "_pending", None)
+        if store is None:
+            return
+
+        store.stage(PendingChange(
+            key="tuning:" + str(path), label="Настройка мыши: " + self.profile_display(path),
+            owner=str(path), group="xinput", priority=0,
+            before=before, after=after, apply=lambda: None, revert=None))
+        stored = store._changes.get("tuning:" + str(path))
+
+        def _revert(p=path, change=stored):
+            md = self.data.setdefault("mouse_data", {})
+            source = getattr(change, "before", before) if change is not None else before
+            md.setdefault("mouse_tuning", {})[p] = copy.deepcopy(source)
+            self.load_mouse_tuning()
+
+        if stored is not None:
+            stored.revert = _revert
+        self._update_pending_bar()
+
+    def _update_pending_bar(self):
+        bar = getattr(self, "pending_bar", None)
+        if bar is None:
+            return
+        store = getattr(self, "_pending", None)
+        count = store.count() if store is not None else 0
+        labels = store.summary() if store is not None else []
+        self.pending_label.setText(
+            "Отложено: %d — %s" % (count, "; ".join(labels[:2])) if count else "")
+        bar.setVisible(count > 0)
+
+    def flush_pending_changes(self):
+        """Применить отложенные правки одной пачкой, проверив владельца."""
+        store = getattr(self, "_pending", None)
+        if store is None or not store.has():
+            return {"applied": [], "failed": [], "stale": False}
+        path = (self.data.get("mouse_data", {}) or {}).get("current_app", "")
+        result = store.apply_all(owner=str(path))
+        if result["stale"]:
+            self.status("Отложенные правки устарели (сменился профиль)")
+        elif result["failed"]:
+            self.status("Ошибка применения: " + result["failed"][0])
+        elif result["applied"]:
+            self.save_settings(live=False)
+            self.apply_mouse_tuning()
+            try:
+                md = self.data.get("mouse_data", {}) or {}
+                tuning = (md.get("mouse_tuning", {}) or {}).get(path, {})
+                jn = dict_save.return_jnson()
+                if isinstance(jn, dict) and path and tuning:
+                    jn.setdefault("mouse_tuning", {})[path] = copy.deepcopy(tuning)
+            except Exception:
+                pass
+            self.status("Применено отложенных правок: " + str(len(result["applied"])))
+        self._update_pending_bar()
+        return result
+
+    def revert_pending_changes(self):
+        """Откатить отложенные правки к первому исходному состоянию."""
+        store = getattr(self, "_pending", None)
+        if store is None or not store.has():
+            return
+        reverted = store.revert_all()
+        if reverted:
+            self.save_settings(live=False)
+            self.apply_mouse_tuning()
+            self.status("Отменено отложенных правок: " + str(len(reverted)))
+        self._update_pending_bar()
 
     def _apply_mouse_tuning_debounced(self):
         """Один раз после движения ползунка: записать файл и применить xinput."""
         if getattr(self, "_closing", False):
             return
-        self.save_settings(live=False)
-        self.apply_mouse_tuning()
+        auto = getattr(self, "pending_auto", None)
+        if auto is not None and not auto.isChecked():
+            return   # пользователь готовит пачку — жмёт «Применить»
+        self.flush_pending_changes()
         # Движок читает click_mode / Y / задержку из своей памяти. Обновляем
         # только эту секцию: prepare() и смена current_app не нужны и дают
         # задержку/сбой автоопределения активной игры.
@@ -2724,8 +3164,25 @@ class RewasdApp(QMainWindow):
         except Exception:
             pass
 
+    def _end_key_is_assigned(self):
+        """End назначен на кнопку геймпада — hotkey не должен её глушить."""
+        for value in (self.data.get("gamepad_map", {}) or {}).values():
+            if str(value).upper() in ("KEY_END", "END"):
+                return True
+        for per in (self.data.get("trigger_modes", {}) or {}).values():
+            if not isinstance(per, dict):
+                continue
+            for value in per.values():
+                if isinstance(value, dict) and \
+                        str(value.get("key", "")).upper() in ("KEY_END", "END"):
+                    return True
+        return False
+
     def _on_hotkey(self, name):
         """Выполнение хоткея строго в GUI-потоке."""
+        if name == "end" and self._end_key_is_assigned():
+            self.status("End назначен на кнопку геймпада — эмуляция не остановлена")
+            return
         action = getattr(self, "_hotkey_actions", {}).get(name)
         if action is not None:
             action()
@@ -2797,6 +3254,25 @@ class RewasdApp(QMainWindow):
             app = res.get("current_app", "")
             content = editor._script_text.toPlainText().strip()
             key, section = editor._script_key, editor._script_section
+            issues = macro_script_issues(content)
+            if issues:
+                box = QMessageBox(self)
+                box.setWindowTitle("Скрипт несбалансирован")
+                box.setText("В макросе есть keydown без keyup (или наоборот).\n"
+                            "Сохранение может оставить клавишу зажатой.")
+                box.setDetailedText("\n".join(issues))
+                box.setStandardButtons(
+                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+                box.setDefaultButton(QMessageBox.StandardButton.No)
+                if box.exec() != QMessageBox.StandardButton.Yes:
+                    if event is not None:
+                        event.ignore()
+                    try:
+                        editor.show()
+                        editor.raise_()
+                    except Exception:
+                        pass
+                    return
             if content and content != "#!/bin/bash":
                 if section == "keyboard_script":
                     keys = res.setdefault("keyboard_script", {}).setdefault(app, {}).setdefault("keys", {})
@@ -4497,6 +4973,122 @@ class RewasdApp(QMainWindow):
         if btn_stop is not None:
             btn_stop.setEnabled(running)
 
+    def self_test_report(self):
+        """Самопроверка: pass/fail/skip с причиной, без записи в железо.
+
+        Идея из OpenMouse: essential/important/informational check-keys и
+        честный вердикт; Limited окружение = skip, а не fail.
+        """
+        checks = []
+
+        def add(name, status, detail):
+            checks.append({"name": name, "status": status, "detail": str(detail)[:400]})
+
+        # --- essential: мышь/xinput ---
+        try:
+            out = subprocess.check_output(["xinput", "list"], stderr=subprocess.DEVNULL,
+                                          text=True, timeout=4)
+            found = "USB OPTICAL MOUSE" in out
+            add("xinput мышь", "pass" if found else "fail",
+                "USB OPTICAL MOUSE id=%s" % self._xinput_mouse_id() if found
+                else "устройство не найдено в `xinput list`")
+        except Exception as exc:
+            add("xinput мышь", "skip", "xinput недоступен: %s" % str(exc)[:80])
+
+        # --- informational: uinput / evdev / XTEST / X11 ---
+        uinput = Path("/dev/uinput")
+        add("/dev/uinput", "pass" if uinput.exists() else "skip",
+            "узел есть" if uinput.exists() else "нет узла — эмуляция геймпада невозможна")
+        kb = None
+        try:
+            import glob
+            import evdev
+            from evdev import ecodes
+            for path in glob.glob("/dev/input/event*"):
+                dev = evdev.InputDevice(path)
+                caps = dev.capabilities()
+                if ecodes.EV_KEY in caps and ecodes.KEY_A in caps[ecodes.EV_KEY]:
+                    kb = path
+                    break
+            add("evdev клавиатура", "pass" if kb else "fail", kb or "нет устройства с KEY_A")
+        except Exception as exc:
+            add("evdev клавиатура", "skip", str(exc)[:80])
+        try:
+            subprocess.run(["xdotool", "getmouselocation"], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3)
+            add("XTEST/xdotool", "pass", "getmouselocation выполнен")
+        except Exception:
+            add("XTEST/xdotool", "skip", "команда недоступна — synthetic click fallback")
+        try:
+            subprocess.run(["xprop", "-root", "_NET_ACTIVE_WINDOW"], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3)
+            add("X11 active window", "pass", "EWMH _NET_ACTIVE_WINDOW доступен")
+        except Exception:
+            add("X11 active window", "skip", "нет WM/EWMH — фокус-профили не работают")
+
+        # --- валидация данных ---
+        try:
+            root = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"), strict=False)
+            ok = isinstance(root.get("profiles"), dict) and isinstance(root.get("mouse_data"), dict)
+            add("settings.json", "pass" if ok else "fail",
+                "%d профилей мыши" % len(root.get("profiles", {})) if ok else "нет profiles/mouse_data")
+        except Exception as exc:
+            add("settings.json", "fail", str(exc)[:120])
+
+        macros_bad = []
+        md = (self.data.get("mouse_data", {}) or {})
+        for section in ("keyboard_script", "script_mouse"):
+            for game, value in (md.get(section, {}) or {}).items():
+                if section == "keyboard_script":
+                    entries = (value or {}).get("keys", {}) if isinstance(value, dict) else {}
+                    for key, text in (entries or {}).items():
+                        issues = macro_script_issues(text)
+                        if issues:
+                            macros_bad.append("%s/%s: %s" % (game, key, issues[0]))
+                elif isinstance(value, dict):
+                    for key, text in value.items():
+                        issues = macro_script_issues(text)
+                        if issues:
+                            macros_bad.append("%s/%s: %s" % (game, key, issues[0]))
+        add("баланс макросов", "pass" if not macros_bad else "fail",
+            "все keydown имеют keyup" if not macros_bad
+            else "%d скриптов: %s" % (len(macros_bad), macros_bad[0]))
+
+        snaps = self.data.get("game_profile_snapshots", {}) or {}
+        bad_snaps = [k for k, v in snaps.items() if sanitize_game_snapshot(v) != v]
+        add("снимки профилей", "pass" if not bad_snaps else "fail",
+            "%d снимков" % len(snaps) if not bad_snaps
+            else "битые: " + ", ".join(bad_snaps[:3]))
+
+        pending = getattr(self, "_pending", None)
+        add("отложенные правки", "pass" if pending is not None else "fail",
+            "%d в очереди" % (pending.count() if pending else 0))
+
+        gamepad_dev = False
+        try:
+            gamepad_dev = "Microsoft X-Box 360 pad" in Path("/proc/bus/input/devices").read_text(
+                encoding="utf-8", errors="ignore")
+        except Exception:
+            pass
+        add("виртуальный геймпад", "skip" if not gamepad_dev else "pass",
+            "не создан (эмуляция не запускалась)" if not gamepad_dev
+            else "устройство присутствует")
+        return checks
+
+    def open_self_test(self):
+        checks = self.self_test_report()
+        counts = {s: sum(1 for c in checks if c["status"] == s)
+                  for s in ("pass", "fail", "skip")}
+        lines = ["PASS: %d | FAIL: %d | SKIP: %d" %
+                 (counts["pass"], counts["fail"], counts["skip"]), ""]
+        for c in checks:
+            lines.append("[%s] %s — %s" % (c["status"].upper(), c["name"], c["detail"]))
+        box = QMessageBox(self)
+        box.setWindowTitle("Самопроверка ReWASD")
+        box.setText("Диагностика без записи в железо.\nFAIL требует внимания; SKIP — ограничение окружения.")
+        box.setDetailedText("\n".join(lines))
+        box.exec()
+
     def toggle_emulation(self):
         """Одна кнопка без искусственной задержки; защита от двойного нажатия.
 
@@ -4521,9 +5113,12 @@ class RewasdApp(QMainWindow):
         if self.worker and self.worker.isRunning():
             self.stop_emulation()
         else:
+            self._gp_unexpected_restarts = 0
             self.start_emulation()
 
     def start_emulation(self):
+        if not getattr(self, "_gp_auto_restarting", False):
+            self._gp_unexpected_restarts = 0
         # перед стартом всегда останавливаем прежний Worker
         # Как в рабочем редакторе Xbox 360: перед запуском всегда останавливаем
         # прежний поток. Иначе смена профиля, привязки или параметра не
@@ -4546,12 +5141,17 @@ class RewasdApp(QMainWindow):
         # Привязываем его к конкретному экземпляру, как в эталонном редакторе.
         self.worker.finished.connect(
             lambda source=self.worker: self._on_worker_finished(source))
+        self._gp_expected_stop = False
         self.worker.start()
         self._set_gp_running_ui(True)   # «Запустить» -> жёлтая «Остановить»
         self.progress.setValue(10)
         self.status("Эмуляция запускается…")
 
     def stop_emulation(self):
+        self._gp_expected_stop = True
+        timer = getattr(self, "_gp_restart_timer", None)
+        if timer is not None:
+            timer.stop()
         # wait уже делает Worker.stop(), второй wait не нужен
         if self.worker:
             # Worker.stop() уже делает wait(2000); второе ожидание до 3 с
@@ -4563,9 +5163,49 @@ class RewasdApp(QMainWindow):
         self.on_worker_finished()
 
     def _on_worker_finished(self, source):
-        """Обработать завершение только текущего потока эмуляции."""
-        if self.worker is source:
-            self.on_worker_finished()
+        """Обработать завершение только текущего потока эмуляции.
+
+        Если остановка не была явной (End/кнопка/выход) — это баг или
+        отказ устройства. Логируем причину из Worker и перезапускаем
+        эмуляцию с ограничением попыток, чтобы не уйти в бесконечный цикл.
+        """
+        if self.worker is not source:
+            return
+        self.worker = None
+        reason = str(getattr(source, "stop_reason", "") or "неизвестная причина")
+        if self._gp_expected_stop or getattr(self, "_closing", False):
+            self._set_gp_running_ui(False)
+            self.progress.setValue(0)
+            self.status("Эмуляция остановлена")
+            return
+        gp_log("UNEXPECTED FINISH reason=%s" % reason[:200])
+        self._set_gp_running_ui(False)
+        self.progress.setValue(0)
+        if self._gp_unexpected_restarts >= 3:
+            self.status("Эмуляция прервалась (%s); автоперезапуск исчерпан" % reason[:60])
+            return
+        self._gp_unexpected_restarts += 1
+        self.status("Эмуляция прервалась (%s); перезапуск %d/3…" %
+                    (reason[:60], self._gp_unexpected_restarts))
+        timer = getattr(self, "_gp_restart_timer", None)
+        if timer is None:
+            self._gp_restart_timer = QTimer(self)
+            self._gp_restart_timer.setSingleShot(True)
+            self._gp_restart_timer.timeout.connect(self._restart_unexpected_worker)
+            timer = self._gp_restart_timer
+        timer.stop()
+        timer.start(1000)
+
+    def _restart_unexpected_worker(self):
+        """Ограниченный автоперезапуск после неявной остановки Worker."""
+        if getattr(self, "_closing", False) or (self.worker and self.worker.isRunning()):
+            return
+        self._gp_auto_restarting = True
+        try:
+            gp_log("AUTO RESTART %d/3" % self._gp_unexpected_restarts)
+            self.start_emulation()
+        finally:
+            self._gp_auto_restarting = False
 
     def on_worker_status(self, msg):
         self.log_label.setText("Лог: " + str(msg)[-300:])
@@ -4760,6 +5400,7 @@ def main():
     tray.setToolTip("ReWASD Linux")
     menu = QMenu()
     menu.addAction("Показать окно").triggered.connect(w.show_normal)
+    menu.addAction("Самопроверка").triggered.connect(w.open_self_test)
     menu.addSeparator()
     menu.addAction("Выход").triggered.connect(w.quit_app)
     tray.setContextMenu(menu)
