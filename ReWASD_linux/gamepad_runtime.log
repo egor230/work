@@ -1,0 +1,7 @@
+[2026-12-15 23:59:38] WORKER START kb=Logitech Logitech USB Keyboard mouse=True grab=False
+[2026-12-16 00:16:33] STOP requested
+[2026-12-16 00:16:33] WORKER LOOP END reason=explicit stop()
+[2026-12-16 00:45:36] WORKER START kb=Logitech Logitech USB Keyboard mouse=True grab=False
+[2026-12-16 00:50:11] STOP requested
+[2026-12-16 00:50:11] WORKER LOOP END reason=explicit stop()
+[2026-12-16 00:50:12] WORKER START kb=Logitech Logitech USB Keyboard mouse=True grab=False

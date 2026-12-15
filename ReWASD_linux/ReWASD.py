@@ -307,6 +307,53 @@ def set_assign_combo(combo, value):
         combo.setCurrentIndex(combo.count() - 1)
 
 
+# Кнопки геймпада в выпадающих списках сгруппированы как на самом геймпаде
+# (левый стик, правый стик, всё по порядку), а не по алфавиту.
+GAMEPAD_BUTTON_GROUPS = [
+    ("Основные кнопки", ("A", "B", "X", "Y")),
+    ("Бамперы и триггеры", ("LEFT_SHOULDER", "RIGHT_SHOULDER",
+                           "LEFT_TRIGGER", "RIGHT_TRIGGER")),
+    ("D-pad", ("DPAD_UP", "DPAD_DOWN", "DPAD_LEFT", "DPAD_RIGHT")),
+    ("Левый стик", ("LEFT_THUMB_PRESSED", "LEFT_THUMB_UP", "LEFT_THUMB_DOWN",
+                    "LEFT_THUMB_LEFT", "LEFT_THUMB_RIGHT")),
+    ("Правый стик", ("RIGHT_THUMB_PRESSED", "RIGHT_THUMB_UP", "RIGHT_THUMB_DOWN",
+                     "RIGHT_THUMB_LEFT", "RIGHT_THUMB_RIGHT")),
+    ("Меню", ("BACK", "START", "GUIDE")),
+]
+
+
+def add_gamepad_button_items(combo, friendly=None):
+    """Заполнить список кнопок геймпада по группам.
+
+    Заголовок группы — невыбираемый (disabled) элемент без данных,
+    поэтому `currentData()` никогда не вернёт заголовок, а поиск
+    `findData("A")` и сохранение привязок работают как раньше.
+    """
+    friendly = friendly or {}
+    known = {z[1] for z in ZONE_DEFINITIONS}
+    seen = set()
+    for title, logicals in GAMEPAD_BUTTON_GROUPS:
+        items = [lg for lg in logicals if lg in known and lg not in seen]
+        if not items:
+            continue
+        combo.addItem("── %s ──" % title, None)
+        item = combo.model().item(combo.count() - 1)
+        if item is not None:
+            item.setEnabled(False)   # заголовок нельзя выбрать
+        for lg in items:
+            combo.addItem(friendly.get(lg, lg), lg)
+            seen.add(lg)
+    # Страховка: кнопка из ZONE_DEFINITIONS, забытая в группах, не пропадёт.
+    for z in ZONE_DEFINITIONS:
+        if z[1] not in seen:
+            combo.addItem(friendly.get(z[1], z[1]), z[1])
+    # Первым выбран настоящий пункт, а не заголовок группы.
+    for i in range(combo.count()):
+        if combo.itemData(i) is not None:
+            combo.setCurrentIndex(i)
+            break
+
+
 # Клавиши для голосовых команд. Берём без импорта libs_voice: тот модуль тянет
 # torch/whisper и тормозил бы запуск программы. Список покрывает команды из
 # исходного файла настроек (key1..key4, E, C, R, F, G, F5, F8).
@@ -1455,6 +1502,9 @@ class RewasdApp(QMainWindow):
             "gamepad_profile_names": gp_names,
             "gamepad_profiles": gp_profiles,
             "trigger_modes": gp_triggers,
+            # Комбо: одна клавиша клавиатуры -> две кнопки геймпада.
+            # Хранится по профилям: {profile: {"key": "KEY_F", "buttons": ["A","B"]}}
+            "gamepad_combos": {},
             "current_gamepad_profile": gp_current,
             "gamepad_map": gp_profiles.get(gp_current, KEY_MAPPER.default_mapping()),
             "mouse_map": default_mouse,
@@ -1515,6 +1565,12 @@ class RewasdApp(QMainWindow):
         # устареть, поэтому сверяем копии. Активные привязки из прошлой сессии
         # сохраняем и записываем в текущий профиль, чтобы ничего не пропало.
         gp = default.get("gamepad_data", {}) or {}
+        # Комбо-привязки могли сохраниться только внутри gamepad_data
+        # (старый формат/внешний редактор) — поднимаем их наверх.
+        if not default.get("gamepad_combos") and isinstance(gp.get("combos"), dict):
+            default["gamepad_combos"] = gp["combos"]
+        if not isinstance(default.get("gamepad_combos"), dict):
+            default["gamepad_combos"] = {}
         nested_profiles = gp.get("profiles") or {}
         if nested_profiles:
             default["gamepad_profiles"] = nested_profiles
@@ -2071,9 +2127,14 @@ class RewasdApp(QMainWindow):
         # Обычные привязки и hold/repeat хранятся ОТДЕЛЬНО, по профилям:
         # trigger_modes[профиль][кнопка] = {"key": "KEY_X", "mode": "hold"|"repeat"}.
         trow = QHBoxLayout()
+        # Строка «Триггер | Комбо» должна помещаться в окно даже при ширине
+        # 1280 px, поэтому фиксированные ширины заменены на гибкие
+        # (минимальная … максимальная), а отступы уменьшены.
+        trow.setSpacing(4)
         trow.addWidget(QLabel("Триггер:"))
         self.trigger_button_combo = QComboBox()
-        self.trigger_button_combo.setFixedWidth(170)
+        self.trigger_button_combo.setMinimumWidth(100)
+        self.trigger_button_combo.setMaximumWidth(170)
         _trigger_friendly = {
             "A": "A", "B": "B", "X": "X", "Y": "Y",
             "LEFT_SHOULDER": "LB (левый бампер)", "RIGHT_SHOULDER": "RB (правый бампер)",
@@ -2088,14 +2149,12 @@ class RewasdApp(QMainWindow):
             "RIGHT_THUMB_LEFT": "Правый стик ←", "RIGHT_THUMB_RIGHT": "Правый стик →",
             "RIGHT_THUMB_PRESSED": "RS (нажатие правого стика)",
         }
-        _logical_names = sorted(set(z[1] for z in ZONE_DEFINITIONS))
-        for _logical in _logical_names:
-            self.trigger_button_combo.addItem(_trigger_friendly.get(_logical, _logical), _logical)
+        add_gamepad_button_items(self.trigger_button_combo, _trigger_friendly)
         self.trigger_button_combo.currentIndexChanged.connect(self.on_trigger_button_changed)
         trow.addWidget(self.trigger_button_combo)
 
         self.trigger_mode_combo = QComboBox()
-        self.trigger_mode_combo.setFixedWidth(110)
+        self.trigger_mode_combo.setFixedWidth(90)
         self.trigger_mode_combo.addItem("Удержать", "hold")
         self.trigger_mode_combo.addItem("Повтор", "repeat")
         self.trigger_mode_combo.currentIndexChanged.connect(self.on_trigger_mode_changed)
@@ -2111,10 +2170,47 @@ class RewasdApp(QMainWindow):
         self.trigger_clear_btn.clicked.connect(self.on_trigger_clear)
         trow.addWidget(self.trigger_clear_btn)
 
-        self.trigger_status_label = QLabel("")
-        self.trigger_status_label.setObjectName("muted")
-        self.trigger_status_label.setWordWrap(True)
-        trow.addWidget(self.trigger_status_label, 1)
+        # Разделитель: слева — триггер, справа — комбо, строго на одной линии.
+        # Раньше комбо стояло отдельной строкой ниже; пользователь просил
+        # расположить его справа от триггера на том же уровне.
+        trow.addSpacing(6)
+        tsep = QFrame()
+        tsep.setFrameShape(QFrame.Shape.VLine)
+        tsep.setFrameShadow(QFrame.Shadow.Sunken)
+        trow.addWidget(tsep)
+        trow.addSpacing(6)
+
+        # ---- Комбо: одна клавиша клавиатуры нажимает ДВЕ кнопки геймпада ----
+        # Сохраняется в профиль геймпада (`gamepad_combos`). Привязка
+        # применяется сразу после выбора клавиши и кнопок.
+        trow.addWidget(QLabel("Комбо:"))
+        self.combo_key_btn = QPushButton("Клавиатура")
+        self.combo_key_btn.setObjectName("secondary")
+        self.combo_key_btn.setToolTip(
+            "Выбрать клавишу, которая нажмёт две кнопки геймпада одновременно")
+        self.combo_key_btn.clicked.connect(self.on_combo_key_clicked)
+        trow.addWidget(self.combo_key_btn)
+        self.combo_button1 = QComboBox()
+        self.combo_button1.setMinimumWidth(100)
+        self.combo_button1.setMaximumWidth(170)
+        self.combo_button2 = QComboBox()
+        self.combo_button2.setMinimumWidth(100)
+        self.combo_button2.setMaximumWidth(170)
+        for _cb in (self.combo_button1, self.combo_button2):
+            add_gamepad_button_items(_cb, _trigger_friendly)
+            enable_combo_scroll(_cb)
+            _cb.currentIndexChanged.connect(self.on_combo_choice_changed)
+        trow.addWidget(self.combo_button1)
+        plus = QLabel("+")
+        plus.setObjectName("muted")
+        trow.addWidget(plus)
+        trow.addWidget(self.combo_button2)
+        self.combo_clear_btn = QPushButton("Очистить")
+        self.combo_clear_btn.setObjectName("secondary")
+        self.combo_clear_btn.setToolTip("Удалить комбо-привязку текущего профиля")
+        self.combo_clear_btn.clicked.connect(self.on_combo_clear)
+        trow.addWidget(self.combo_clear_btn)
+        trow.addStretch(1)
         lay.addLayout(trow)
         return page
 
@@ -4421,6 +4517,7 @@ class RewasdApp(QMainWindow):
             self.status("Профиль геймпада: " + name)
             self._sync_trigger_ui()       # панель триггеров для этого профиля
             self._update_trigger_status()
+            self._sync_combo_ui()         # комбо-привязка этого профиля
             self._schedule_live_apply()
 
     def refresh_profile_combos(self):
@@ -4651,6 +4748,7 @@ class RewasdApp(QMainWindow):
             gp = self.data.setdefault("gamepad_data", {})
             gp["profiles"] = self.data.setdefault("gamepad_profiles", {})
             gp["trigger_modes"] = self.data.setdefault("trigger_modes", {})
+            gp["combos"] = self.data.setdefault("gamepad_combos", {})
             gp["last_profile"] = self._current_gp_profile()
             gp["mouse_on"] = bool(self.data.get("mouse_on", False))
             sens_x = int(self.data.get("sens_x", 6))
@@ -4714,11 +4812,20 @@ class RewasdApp(QMainWindow):
                               if isinstance(v, dict)}
         else:
             triggers.setdefault(name, {})
+        # Комбо-привязка наследуется вместе с остальными настройками профиля.
+        combo = self._gp_combos().get(template) if template else None
+        if isinstance(combo, dict) and combo.get("key"):
+            self._gp_combos()[name] = {
+                "key": combo.get("key"),
+                "buttons": [str(b) for b in (combo.get("buttons") or [])]}
+        else:
+            self._gp_combos().pop(name, None)
         self.data["current_gamepad_profile"] = name
         self.data["gamepad_map"] = dict(profiles[name])
         self._refresh_gp_profile_list(select_name=name)
         self._sync_trigger_ui()
         self._update_trigger_status()
+        self._sync_combo_ui()
         self._sync_gamepad_data_nested()
         self.save_settings()
         self.status("Профиль геймпада добавлен: " + name)
@@ -4740,6 +4847,7 @@ class RewasdApp(QMainWindow):
         del profiles[name]
         triggers = self._gp_trigger_modes()
         triggers.pop(name, None)
+        self._gp_combos().pop(name, None)
         fallback = "Default" if "Default" in profiles else next(iter(profiles), "Default")
         self.data["current_gamepad_profile"] = fallback
         fallback_map = profiles.get(fallback, KEY_MAPPER.default_mapping())
@@ -4747,6 +4855,7 @@ class RewasdApp(QMainWindow):
         self._refresh_gp_profile_list(select_name=fallback)
         self._sync_trigger_ui()
         self._update_trigger_status()
+        self._sync_combo_ui()
         self._sync_gamepad_data_nested()
         self.save_settings()
         self.status("Профиль геймпада удалён: " + name)
@@ -4761,6 +4870,7 @@ class RewasdApp(QMainWindow):
         profiles = self._gp_profiles()
         profiles[name] = KEY_MAPPER.default_mapping()
         self._gp_trigger_modes()[name] = {}
+        self._gp_combos().pop(name, None)
         self.data["gamepad_map"] = dict(profiles[name])
         for logical, key in self.data["gamepad_map"].items():
             cb = self.gamepad_combos.get(logical)
@@ -4773,6 +4883,7 @@ class RewasdApp(QMainWindow):
             self.gamepad.update_all_bindings(self.data["gamepad_map"])
         self._sync_trigger_ui()
         self._update_trigger_status()
+        self._sync_combo_ui()
         self._sync_gamepad_data_nested()
         self.save_settings()
         self.status("Профиль геймпада сброшен: " + name)
@@ -4826,19 +4937,110 @@ class RewasdApp(QMainWindow):
         self._update_trigger_status()
 
     def _update_trigger_status(self):
-        trigger_button = getattr(self, "trigger_button_combo", None)
-        label = getattr(self, "trigger_status_label", None)
-        if trigger_button is None or label is None:
+        """Надпись-статус триггера удалена из интерфейса.
+
+        Метод оставлен, потому что его вызывают обработчики профиля,
+        триггеров и `apply_data_to_ui`; сам он больше ничего не рисует.
+        """
+        return
+
+    def _gp_combos(self):
+        """Комбо по профилям геймпада: {profile: {"key","buttons"}}."""
+        combos = self.data.setdefault("gamepad_combos", {})
+        if not isinstance(combos, dict):
+            combos = {}
+            self.data["gamepad_combos"] = combos
+        return combos
+
+    def _current_gp_combo(self):
+        value = self._gp_combos().get(self._current_gp_profile())
+        return value if isinstance(value, dict) else {}
+
+    def _update_combo_key_button(self, key):
+        """Кнопка «Клавиатура» показывает выбранную клавишу комбо."""
+        btn = getattr(self, "combo_key_btn", None)
+        if btn is None:
             return
-        logical = trigger_button.currentData()
-        per_profile = self._gp_trigger_modes().get(self._current_gp_profile(), {})
-        val = per_profile.get(logical)
-        if isinstance(val, dict) and val.get("key"):
-            key_display = KEY_MAPPER.to_display(val.get("key", ""))
-            mode_display = "Удержание" if val.get("mode", "hold") == "hold" else "Повтор"
-            label.setText(f"{logical}: {key_display} ({mode_display})")
+        key = str(key or "")
+        if key:
+            btn.setText(KEY_MAPPER.to_display(key) or key)
         else:
-            label.setText(f"{logical}: обычный")
+            btn.setText("Клавиша")
+        combo = self._current_gp_combo()
+        buttons = [str(b) for b in (combo.get("buttons") or [])]
+        if key and len(buttons) >= 2:
+            btn.setToolTip("Комбо: %s → %s + %s" % (
+                KEY_MAPPER.to_display(key) or key,
+                KEY_MAPPER.to_display(buttons[0]) or buttons[0],
+                KEY_MAPPER.to_display(buttons[1]) or buttons[1]))
+        else:
+            btn.setToolTip(
+                "Выбрать клавишу, которая нажмёт две кнопки геймпада одновременно")
+
+    def _sync_combo_ui(self):
+        """Показать комбо-привязку текущего профиля в виджетах."""
+        btn1 = getattr(self, "combo_button1", None)
+        btn2 = getattr(self, "combo_button2", None)
+        if btn1 is None or btn2 is None:
+            return
+        combo = self._current_gp_combo()
+        buttons = [str(b) for b in (combo.get("buttons") or [])]
+        for cb in (btn1, btn2):
+            cb.blockSignals(True)
+        if len(buttons) > 0:
+            idx = btn1.findData(buttons[0])
+            if idx >= 0:
+                btn1.setCurrentIndex(idx)
+        if len(buttons) > 1:
+            idx = btn2.findData(buttons[1])
+            if idx >= 0:
+                btn2.setCurrentIndex(idx)
+        for cb in (btn1, btn2):
+            cb.blockSignals(False)
+        self._update_combo_key_button(str(combo.get("key") or ""))
+
+    def _save_gamepad_combo(self, key=None):
+        """Сохранить комбо текущего профиля (клавиша + две кнопки)."""
+        btn1 = getattr(self, "combo_button1", None)
+        btn2 = getattr(self, "combo_button2", None)
+        if btn1 is None or btn2 is None:
+            return False
+        combo = self._current_gp_combo()
+        current_key = str(combo.get("key") or "") if key is None else str(key or "")
+        first = str(btn1.currentData() or "")
+        second = str(btn2.currentData() or "")
+        if not current_key or not first or not second:
+            return False
+        self._gp_combos()[self._current_gp_profile()] = {
+            "key": current_key, "buttons": [first, second]}
+        self._sync_gamepad_data_nested()
+        self.save_settings()          # живой перезапуск движка внутри save_settings
+        self._sync_combo_ui()
+        return True
+
+    def on_combo_key_clicked(self):
+        """Выбор клавиши для комбо: нажатие нажимает две кнопки геймпада."""
+        def callback(key):
+            if self._save_gamepad_combo(key):
+                self.status("Комбо сохранено: %s" % (KEY_MAPPER.to_display(key) or key))
+        VirtualKeyboard(self, callback).exec()
+
+    def on_combo_choice_changed(self, *_args):
+        """Смена кнопок в списках — обновить уже сохранённое комбо."""
+        self._save_gamepad_combo()
+        self._update_combo_key_button(
+            str(self._current_gp_combo().get("key") or ""))
+
+    def on_combo_clear(self):
+        """Удалить комбо-привязку текущего профиля."""
+        profile = self._current_gp_profile()
+        combos = self._gp_combos()
+        if profile in combos:
+            del combos[profile]
+        self._sync_gamepad_data_nested()
+        self.save_settings()
+        self._sync_combo_ui()
+        self.status("Комбо очищено")
 
     def _sync_trigger_ui(self):
         """Восстановить выбранную кнопку/режим триггера (и из профиля,
@@ -5128,13 +5330,15 @@ class RewasdApp(QMainWindow):
         keymap = dict(self.data["gamepad_map"])
         self.apply_data_to_ui(write=False)
         trigger_modes = self.data.get("trigger_modes", {}).get(self.data.get("current_gamepad_profile"), {})
+        combos = self.data.get("gamepad_combos", {}).get(
+            self.data.get("current_gamepad_profile"), {})
         # Параметры берём из настроек/виджетов — как в рабочем редакторе Xbox 360,
         # а не жёстко True: режим мыши и сглаживание можно выключить.
         self.worker = Worker(keymap, trigger_modes,
                              bool(self.data.get("mouse_on", True)),
                              self.sx.value(), self.sy.value(),
                              bool(self.data.get("smooth", True)),
-                             self.chk_grab.isChecked())
+                             self.chk_grab.isChecked(), combos)
         self.worker.status_sig.connect(self.on_worker_status)
         self.worker.error_sig.connect(self.on_worker_error)
         # Сигнал от старого потока может прийти уже после старта нового.
@@ -5297,6 +5501,8 @@ class RewasdApp(QMainWindow):
         if hasattr(self, "trigger_button_combo"):
             self._sync_trigger_ui()       # восстановить панель триггеров
             self._update_trigger_status()
+        if hasattr(self, "combo_key_btn"):
+            self._sync_combo_ui()         # восстановить комбо-привязку
         if write:
             pass
 

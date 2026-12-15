@@ -5116,7 +5116,7 @@ class Worker(QThread):
  status_sig = pyqtSignal(str)
  error_sig = pyqtSignal(str)
 
- def __init__(self, keymap, trigger_modes, mouse_on, sens_x, sens_y, smooth, grab):
+ def __init__(self, keymap, trigger_modes, mouse_on, sens_x, sens_y, smooth, grab, combos=None):
   # keymap — словарь обычных маппингов (строки: "RIGHT_TRIGGER" -> "KEY_N")
   # trigger_modes — словарь триггерных режимов ("RIGHT_TRIGGER" -> {"key":"KEY_H","mode":"hold"})
   super().__init__()
@@ -5151,6 +5151,75 @@ class Worker(QThread):
   self.combined_set = set()
   # Обратный маппинг: logical_name -> [key_codes] для обычных нажатий
   self.normal_logical_to_keys = {}
+  # Комбо: одна клавиша клавиатуры -> несколько кнопок геймпада одновременно.
+  # `combo_inv`: key_code -> [[logical, ...], ...]; `combo_counts` считает,
+  # сколько активных комбо нажимают кнопку (одна кнопка может быть в двух комбо).
+  # `combo_held` не даёт автоповтору клавиатуры слать повторные нажатия.
+  self.combo_inv = {}
+  self.combo_counts = {}
+  self.combo_held = set()
+  self._build_combo_inv(combos)
+
+ def _build_combo_inv(self, combos):
+  """Разобрать комбо-привязки: одна клавиша -> 1..N кнопок геймпада.
+
+  Формат: {"key": "KEY_F", "buttons": ["A", "B"]} либо список таких
+  словарей. Неизвестные клавиши/кнопки молча пропускаются, чтобы битые
+  данные из старого settings.json не ломали запуск эмуляции.
+  """
+  items = []
+  if isinstance(combos, dict) and combos.get("key"):
+   items = [combos]
+  elif isinstance(combos, (list, tuple)):
+   items = [item for item in combos if isinstance(item, dict)]
+  for item in items:
+   key_str = str(item.get("key") or "").strip()
+   if not key_str:
+    continue
+   code = MOUSE_ACTION_CODES.get(key_str)
+   if code is None and hasattr(ecodes, key_str):
+    code = getattr(ecodes, key_str)
+   if code is None:
+    continue
+   buttons = []
+   for raw in (item.get("buttons") or []):
+    logical = str(raw or "").strip()
+    if logical and logical in GAMEPAD_EC and logical not in buttons:
+     buttons.append(logical)
+   if not buttons:
+    continue
+   self.combo_inv.setdefault(code, []).append(buttons)
+
+ def _combo_button(self, logical, pressed):
+  """Изменить счётчик нажатий кнопки из комбо и отправить событие."""
+  old = int(self.combo_counts.get(logical, 0))
+  new = max(0, old + (1 if pressed else -1))
+  self.combo_counts[logical] = new
+  if (old > 0) == (new > 0):
+   return   # состояние кнопки не изменилось — дубль не шлём
+  if logical in self.combined_set:
+   return   # кнопку с hold/repeat применяет общий цикл (учитывает combo_counts)
+  self._dispatch(logical, new > 0)
+
+ def _handle_combo_key(self, code, value):
+  """Клавиша комбо нажата/отпущена — нажать/отпустить все его кнопки."""
+  if code not in self.combo_inv:
+   return
+  p = value in (1, 2)
+  if p:
+   if code in self.combo_held:
+    return   # автоповтор клавиатуры (value=2) — не повторяем нажатие
+   self.combo_held.add(code)
+   for buttons in self.combo_inv[code]:
+    for logical in buttons:
+     self._combo_button(logical, True)
+  else:
+   if code not in self.combo_held:
+    return
+   self.combo_held.discard(code)
+   for buttons in self.combo_inv[code]:
+    for logical in buttons:
+     self._combo_button(logical, False)
 
  def run(self):  # Поиск клавиатуры Logitech (исключая Consumer и System)
   # сначала Logitech, затем любая клавиатура с KEY_A
@@ -5306,7 +5375,8 @@ class Worker(QThread):
        # останавливает эмуляцию — в играх это обычное действие.
        # Если End назначена на кнопку геймпада — не перехватываем её.
        if (ev.code == ecodes.KEY_END and ev.value == 1 and
-               ev.code not in normal_inv and ev.code not in trigger_inv):
+               ev.code not in normal_inv and ev.code not in trigger_inv and
+               ev.code not in self.combo_inv):
         self.stop_reason = "END"
         gp_log("STOP by End key")
         self.running = False
@@ -5357,7 +5427,8 @@ class Worker(QThread):
        break
 
     # Итоговое состояние: включено, если ХОТЯ БЫ ОДИН источник активен
-    desired = hold_active or repeat_on or normal_on
+    combo_on = int(self.combo_counts.get(logical, 0)) > 0
+    desired = hold_active or repeat_on or normal_on or combo_on
 
     # Определяем выходное значение (аналоговый триггер: 0/255, кнопка: 0/1)
     if logical in ("LEFT_TRIGGER", "RIGHT_TRIGGER"):
@@ -5409,6 +5480,8 @@ class Worker(QThread):
     if logical in self.combined_set:
      continue   # состояние посчитает комбинированная логика ниже
     self._dispatch(logical, p)
+  # Комбо: одна клавиша нажимает НЕСКОЛЬКО кнопок геймпада одновременно.
+  self._handle_combo_key(code, value)
 
  def _handle_trigger_key(self, logical, mode, ev_value):
   """Обрабатывает нажатие клавиши для триггерного режима (hold/repeat).
@@ -5433,7 +5506,9 @@ class Worker(QThread):
    # Колесо — отдельная «клавиша», если она назначена на действие геймпада.
    if ev.code == ecodes.REL_WHEEL and ev.value:
     code = MOUSE_ACTION_CODES["SCROLL_UP" if ev.value > 0 else "SCROLL_DOWN"]
-    if code in getattr(self, "normal_inv", {}) or code in getattr(self, "trigger_inv", {}):
+    if (code in getattr(self, "normal_inv", {}) or
+            code in getattr(self, "trigger_inv", {}) or
+            code in self.combo_inv):
      self._handle_input_code(code, 1)
      self._handle_input_code(code, 0)
     return
@@ -5454,7 +5529,9 @@ class Worker(QThread):
    action = EV_TO_MOUSE_ACTION.get(ev.code)
    if action:
     code = MOUSE_ACTION_CODES[action]
-    if code in getattr(self, "normal_inv", {}) or code in getattr(self, "trigger_inv", {}):
+    if (code in getattr(self, "normal_inv", {}) or
+            code in getattr(self, "trigger_inv", {}) or
+            code in self.combo_inv):
      self._handle_input_code(code, ev.value)
    if ev.code == ecodes.BTN_LEFT:
     self.ui.write(ecodes.EV_ABS, ecodes.ABS_RZ, 255 if pressed else 0)

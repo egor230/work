@@ -290,6 +290,15 @@
     "Silent Hill": {},
     "obscure": {}
   },
+  "gamepad_combos": {
+    "Indiana": {
+      "key": "KEY_?",
+      "buttons": [
+        "B",
+        "LEFT_THUMB_UP"
+      ]
+    }
+  },
   "current_gamepad_profile": "Indiana",
   "gamepad_map": {
     "A": "KEY_KPDOT",
@@ -2059,7 +2068,16 @@
     "smooth": true,
     "grab": false,
     "last_trigger_button": "RIGHT_THUMB_PRESSED",
-    "last_trigger_mode": 0
+    "last_trigger_mode": 0,
+    "combos": {
+      "Indiana": {
+        "key": "KEY_?",
+        "buttons": [
+          "B",
+          "LEFT_THUMB_UP"
+        ]
+      }
+    }
   },
   "game_profile_snapshots": {}
 }
