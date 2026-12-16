@@ -455,6 +455,7 @@ class VoiceThread(QThread):
   listener_thread.start()
   self.first_start = True
   classes1=""
+  text=""
   # threading.Thread(target=dom_classes_tracker, args=(self.driver, 0.9), daemon=True).start()
   while self._running:
    try:
@@ -481,12 +482,12 @@ class VoiceThread(QThread):
       aria_label = self.button.get_attribute(self.alisa) or ""
       filter_elem = oknyx_core.get_attribute("data-testid") or ""
       classes = oknyx_core.get_attribute("class") or ""
-      # print(filter_elem)
+      print(filter_elem)
       # print(classes)
       self.message, counts1 = self.get_user_message(self.counts)
       if classes1 != classes:
        classes1=classes
-       # print(classes)
+       #print(classes)
        circles = oknyx_core.find_elements(By.CSS_SELECTOR, ".StandaloneOknyxCore-ListeningCircle")
        circles1 = any(c.value_of_css_property("display") != "none" for c in circles)
 
@@ -499,14 +500,17 @@ class VoiceThread(QThread):
        time.sleep(3)
       if "su" in filter_elem or "in" in classes and "сл" in aria_label.lower():
        self.driver.execute_script("arguments[0].click();", self.button)
-      if "lis" in classes and "стоп" in aria_label.lower() and self.message:
+      if "lis" in classes and "стоп" in aria_label.lower() and "li" in filter_elem and text !=self.message:#
+       # text= self.message
        self.show_message(self.message, self.mic)
+      # else:
       if counts1 > self.counts:
        white = oknyx_core.find_element(By.CSS_SELECTOR, ".StandaloneOknyxCore-WhiteCircleWrapper")
        thread = threading.Thread(target=process_text, args=(self.message,))
 
        if "out" in classes or "col" in classes or "сл" in aria_label.lower() or "th" in filter_elem or white.value_of_css_property("display") == "none":
         thread.start()
+        self.show_message(None, False)
         print(counts1)
         self.counts = counts1
         self.mic = True

@@ -11,6 +11,7 @@
     "GTA V": "/mnt/807EB5FA7EB5E954/games/Grand Theft Auto V/GTAVLauncher.exe",
     "Silent Downpour": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/total_commander.exe",
     "Splinter Cell Blacklist": "/mnt/807EB5FA7EB5E954/games/Splinter Cell - Blacklist/src/SYSTEM/Blacklist_DX11_game.exe",
+    "Cold Fear": "/mnt/807EB5FA7EB5E954/games/Cold Fear/ColdFear_retail.exe",
     "mafia 2": "/mnt/807EB5FA7EB5E954/games/Mafia II/pc/mafia2.exe",
     "Portal 2 community edition": "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition/portal2.exe",
     "Portal Reloaded": "/mnt/807EB5FA7EB5E954/games/Portal Reloaded/Play Portal 2.exe",
@@ -20,7 +21,7 @@
     "Quantum Break": "/mnt/807EB5FA7EB5E954/games/Quantum Break/dx11/QuantumBreak.exe",
     "Serious Sam": "/mnt/807EB5FA7EB5E954/games/Serious Sam Classic/Bin/SeriousSam_Custom.exe",
     "Serious Sam Revolution": "/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe",
-    "Cold Fear": "/mnt/807EB5FA7EB5E954/games/Cold Fear/ColdFear_retail.exe",
+    "Call  of duty 3": "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe",
     "Deus Ex Human Revolution": "/mnt/807EB5FA7EB5E954/games/Deus Ex HRDC/DXHRDC.exe",
     "Medal of Honor Allied Assault": "/mnt/807EB5FA7EB5E954/games/Medal of Honor Allied Assault Breakthrough/MOHAA.EXE",
     "Dark Messiah of Might and Magic": "/mnt/807EB5FA7EB5E954/games/Dark Messiah of Might and Magic/MM.EXE",
@@ -287,7 +288,12 @@
     },
     "Indiana": {},
     "ObsCure": {},
-    "Silent Hill": {},
+    "Silent Hill": {
+      "RIGHT_TRIGGER": {
+        "key": "KEY_?",
+        "mode": "hold"
+      }
+    },
     "obscure": {}
   },
   "gamepad_combos": {
@@ -299,19 +305,19 @@
       ]
     }
   },
-  "current_gamepad_profile": "Indiana",
+  "current_gamepad_profile": "Silent Hill",
   "gamepad_map": {
-    "A": "KEY_KPDOT",
-    "B": "KEY_RIGHTSHIFT",
-    "X": "KEY_KP0",
-    "Y": "KEY_KP1",
+    "A": "KEY_KP0",
+    "B": "KEY_KPPLUS",
+    "X": "KEY_KP1",
+    "Y": "KEY_RIGHTCTRL",
     "LEFT_SHOULDER": "KEY_KP7",
-    "RIGHT_SHOULDER": "KEY_KP2",
-    "LEFT_TRIGGER": "KEY_KP3",
-    "RIGHT_TRIGGER": "KEY_KP1",
-    "GUIDE": "KEY_LEFTMETA",
-    "BACK": "KEY_BACKSPACE",
-    "START": "KEY_KPENTER",
+    "RIGHT_SHOULDER": "KEY_KP9",
+    "LEFT_TRIGGER": "KEY_KPDOT",
+    "RIGHT_TRIGGER": "KEY_KP3",
+    "GUIDE": "KEY_BACKSPACE",
+    "BACK": "KEY_EQUAL",
+    "START": "KEY_KPMINUS",
     "DPAD_UP": "KEY_I",
     "DPAD_DOWN": "KEY_K",
     "DPAD_LEFT": "KEY_J",
@@ -325,7 +331,7 @@
     "RIGHT_THUMB_LEFT": "KEY_KP4",
     "RIGHT_THUMB_RIGHT": "KEY_KP6",
     "LEFT_THUMB_PRESSED": "KEY_N",
-    "RIGHT_THUMB_PRESSED": "KEY_M"
+    "RIGHT_THUMB_PRESSED": "KEY_KP5"
   },
   "mouse_map": {
     "LBUTTON": "LBUTTON",
@@ -763,7 +769,8 @@
       "/mnt/807EB5FA7EB5E954/games/Medal of Honor Allied Assault Breakthrough/MOHAA.EXE": true,
       "/mnt/807EB5FA7EB5E954/games/Dark Messiah of Might and Magic/MM.EXE": true,
       "/mnt/807EB5FA7EB5E954/games/Need for Speed - Most Wanted/speed.exe": true,
-      "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": true
+      "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": true,
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": true
     },
     "key_value": {
       "C:/Windows/explorer.exe": [
@@ -999,6 +1006,15 @@
         "F",
         "RBUTTON",
         "E"
+      ],
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": [
+        "LBUTTON",
+        "W",
+        "F",
+        "SCROLL_UP",
+        "KEY_R",
+        "RBUTTON",
+        "KEY_E"
       ]
     },
     "mouse_press": {
@@ -1188,7 +1204,7 @@
         false,
         false,
         false,
-        false,
+        true,
         false
       ],
       "/mnt/807EB5FA7EB5E954/games/Deus Ex HRDC/DXHRDC.exe": [
@@ -1235,6 +1251,15 @@
         false,
         false,
         false
+      ],
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
       ]
     },
     "id": 6,
@@ -1247,7 +1272,7 @@
         "XBUTTON2": "#!/bin/bash\nxte \"keydown F\"\nsleep 0.5\nxte \"keyup F\"\nxte \"keydown E\"\nsleep 0.5\nxte \"keyup E\"\nxte \"keydown R\"\nsleep 0.5\nxte \"keyup R\""
       },
       "/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe": {
-        "XBUTTON2": "#!/bin/bash\nxte \"keydown F\"\nsleep 0.5\nxte \"keyup F\"\nxte \"keydown R\"\nsleep 0.5\nxte \"keyup R\""
+        "XBUTTON2": "#!/bin/bash\nxte \"keydown R\"\nsleep 0.5\nxte \"keyup R\""
       },
       "/mnt/807EB5FA7EB5E954/games/Assassins Creed IV Black Flag/AC4BFSP.exe": {
         "SCROLL_DOWN": "#!/bin/bash\nxte \"keyup Shift_L\"\nxte \"keydown E\"\nsleep 0.02\nxte \"keyup E\""
@@ -1343,6 +1368,12 @@
         "keys": {
           "up": "#!/bin/bash\nxte \"keydown W\"",
           "Down": "#!/bin/bash\nxte \"keyup W\""
+        }
+      },
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": {
+        "keys": {
+          "L": "#!/bin/bash\nxte \"keydown space\"\nxte \"keydown E\"",
+          "Shift_R": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\""
         }
       }
     },
@@ -1501,6 +1532,12 @@
       ],
       "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": [
         "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe"
+      ],
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": [
+        "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe",
+        "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/cod3_mp.exe",
+        "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/cod3_pc.exe",
+        "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/cod3_remaster.exe"
       ]
     },
     "id_name": "USB OPTICAL MOUSE",
@@ -1513,10 +1550,28 @@
         false,
         false,
         false
+      ],
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
       ]
     },
     "mouse_hold_repeat_seconds": {
       "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition mappack/portal2.exe": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": [
         "",
         "",
         "",
@@ -1807,7 +1862,7 @@
         "shape": "ellipse"
       }
     ],
-    "last_profile": "Indiana",
+    "last_profile": "Silent Hill",
     "profiles": {
       "Default": {
         "A": "KEY_SPACE",
@@ -2058,7 +2113,12 @@
       },
       "Indiana": {},
       "ObsCure": {},
-      "Silent Hill": {},
+      "Silent Hill": {
+        "RIGHT_TRIGGER": {
+          "key": "KEY_?",
+          "mode": "hold"
+        }
+      },
       "obscure": {}
     },
     "mouse_on": true,
@@ -2067,7 +2127,7 @@
     "sens_y": 7,
     "smooth": true,
     "grab": false,
-    "last_trigger_button": "RIGHT_THUMB_PRESSED",
+    "last_trigger_button": "RIGHT_TRIGGER",
     "last_trigger_mode": 0,
     "combos": {
       "Indiana": {

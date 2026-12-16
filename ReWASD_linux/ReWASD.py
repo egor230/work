@@ -4937,12 +4937,27 @@ class RewasdApp(QMainWindow):
         self._update_trigger_status()
 
     def _update_trigger_status(self):
-        """Надпись-статус триггера удалена из интерфейса.
+        """Показать назначение выбранного триггера на кнопке «Клавиатура».
 
-        Метод оставлен, потому что его вызывают обработчики профиля,
-        триггеров и `apply_data_to_ui`; сам он больше ничего не рисует.
+        Отдельная надпись-статус удалена по просьбе пользователя; клавиша
+        и режим видны на самой кнопке и меняются вместе с профилем.
         """
-        return
+        trigger_button = getattr(self, "trigger_button_combo", None)
+        key_btn = getattr(self, "trigger_key_btn", None)
+        if trigger_button is None or key_btn is None:
+            return
+        logical = trigger_button.currentData()
+        per_profile = self._gp_trigger_modes().get(self._current_gp_profile(), {})
+        val = per_profile.get(logical)
+        if isinstance(val, dict) and val.get("key"):
+            display = KEY_MAPPER.to_display(val.get("key", "")) or val.get("key", "")
+            mode = "Удерж." if val.get("mode", "hold") == "hold" else "Повтор"
+            key_btn.setText("Клавиатура: %s (%s)" % (display, mode))
+            key_btn.setToolTip("%s: %s, режим %s" % (
+                logical, display, "удержание" if mode == "Удерж." else "повтор"))
+        else:
+            key_btn.setText("Клавиатура")
+            key_btn.setToolTip("Назначить клавишу для выбранного триггера")
 
     def _gp_combos(self):
         """Комбо по профилям геймпада: {profile: {"key","buttons"}}."""
@@ -4977,25 +4992,39 @@ class RewasdApp(QMainWindow):
             btn.setToolTip(
                 "Выбрать клавишу, которая нажмёт две кнопки геймпада одновременно")
 
+    @staticmethod
+    def _first_real_combo_index(combo, skip=0):
+        """Индекс N-го настоящего пункта (пропуская заголовки групп)."""
+        found = 0
+        for i in range(combo.count()):
+            if combo.itemData(i) is None:
+                continue
+            if found == skip:
+                return i
+            found += 1
+        return 0
+
     def _sync_combo_ui(self):
-        """Показать комбо-привязку текущего профиля в виджетах."""
+        """Показать комбо-привязку ТЕКУЩЕГО профиля (или сбросить её).
+
+        Раньше при профиле без комбо списки сохраняли значения прошлого
+        профиля — выглядело так, будто комбо общие для всех профилей.
+        """
         btn1 = getattr(self, "combo_button1", None)
         btn2 = getattr(self, "combo_button2", None)
         if btn1 is None or btn2 is None:
             return
         combo = self._current_gp_combo()
         buttons = [str(b) for b in (combo.get("buttons") or [])]
-        for cb in (btn1, btn2):
+        for cb, skip, value in ((btn1, 0, buttons[0] if len(buttons) > 0 else ""),
+                                (btn2, 1, buttons[1] if len(buttons) > 1 else "")):
+            idx = cb.findData(value) if value else -1
+            if idx < 0:
+                # У профиля нет комбо: показываем нейтральный выбор,
+                # а не привязку предыдущего профиля.
+                idx = self._first_real_combo_index(cb, skip)
             cb.blockSignals(True)
-        if len(buttons) > 0:
-            idx = btn1.findData(buttons[0])
-            if idx >= 0:
-                btn1.setCurrentIndex(idx)
-        if len(buttons) > 1:
-            idx = btn2.findData(buttons[1])
-            if idx >= 0:
-                btn2.setCurrentIndex(idx)
-        for cb in (btn1, btn2):
+            cb.setCurrentIndex(idx)
             cb.blockSignals(False)
         self._update_combo_key_button(str(combo.get("key") or ""))
 
@@ -5056,7 +5085,11 @@ class RewasdApp(QMainWindow):
         target_logical = None
         target_mode = None
 
-        if saved_trigger_button:
+        configured = {k: v for k, v in trigger_modes.items() if isinstance(v, dict)}
+        # Последний выбор пользователя глобальный, а триггеры — свои у каждого
+        # профиля. Если в этом профиле есть настроенные триггеры, показываем
+        # один из них, а не случайную кнопку из прошлого профиля.
+        if saved_trigger_button and (saved_trigger_button in configured or not configured):
             idx = trigger_button.findData(saved_trigger_button)
             if idx >= 0:
                 target_logical = saved_trigger_button
