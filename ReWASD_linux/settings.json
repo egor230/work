@@ -5,13 +5,14 @@
     "Outlast Whistleblower": "/mnt/807EB5FA7EB5E954/games/Outlast Whistleblower/Binaries/Win64/OLGame.exe",
     "Crysis2": "/mnt/807EB5FA7EB5E954/games/Crysis 2/bin32/Crysis2.exe",
     "FarCry": "/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe",
-    " Entropy Zero 2": "/mnt/807EB5FA7EB5E954/games/Entropy Zero 2/hl2.exe",
+    "Entropy Zero 2": "/mnt/807EB5FA7EB5E954/games/Entropy Zero 2/hl2.exe",
     "Assassins Creed IV Black Flag": "/mnt/807EB5FA7EB5E954/games/Assassins Creed IV Black Flag/AC4BFSP.exe",
     "Tomb Raider": "/mnt/807EB5FA7EB5E954/games/Tomb Raider Game of The Year Edition/TombRaider.exe",
     "GTA V": "/mnt/807EB5FA7EB5E954/games/Grand Theft Auto V/GTAVLauncher.exe",
     "Silent Downpour": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/total_commander.exe",
     "Splinter Cell Blacklist": "/mnt/807EB5FA7EB5E954/games/Splinter Cell - Blacklist/src/SYSTEM/Blacklist_DX11_game.exe",
     "Cold Fear": "/mnt/807EB5FA7EB5E954/games/Cold Fear/ColdFear_retail.exe",
+    "Call  of duty 3": "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe",
     "mafia 2": "/mnt/807EB5FA7EB5E954/games/Mafia II/pc/mafia2.exe",
     "Portal 2 community edition": "/mnt/807EB5FA7EB5E954/games/Portal 2 community edition/portal2.exe",
     "Portal Reloaded": "/mnt/807EB5FA7EB5E954/games/Portal Reloaded/Play Portal 2.exe",
@@ -21,7 +22,6 @@
     "Quantum Break": "/mnt/807EB5FA7EB5E954/games/Quantum Break/dx11/QuantumBreak.exe",
     "Serious Sam": "/mnt/807EB5FA7EB5E954/games/Serious Sam Classic/Bin/SeriousSam_Custom.exe",
     "Serious Sam Revolution": "/mnt/807EB5FA7EB5E954/games/Serious Sam Classics Revolution/Bin/SeriousSam.exe",
-    "Call  of duty 3": "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe",
     "Deus Ex Human Revolution": "/mnt/807EB5FA7EB5E954/games/Deus Ex HRDC/DXHRDC.exe",
     "Medal of Honor Allied Assault": "/mnt/807EB5FA7EB5E954/games/Medal of Honor Allied Assault Breakthrough/MOHAA.EXE",
     "Dark Messiah of Might and Magic": "/mnt/807EB5FA7EB5E954/games/Dark Messiah of Might and Magic/MM.EXE",
@@ -381,15 +381,21 @@
     330,
     340
   ],
+  "macro_threshold": 0.59,
+  "macro_search_in_region": true,
   "macro_data": {
     "_shots": {
       "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": [
         "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_14-30-11.png",
         "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png"
+      ],
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": [
+        "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/По_умолчанию_2026-12-18_01-34-04.png"
       ]
     },
     "_active": {
-      "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png"
+      "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png",
+      "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/По_умолчанию_2026-12-18_01-34-04.png"
     },
     "/mnt/807EB5FA7EB5E954/games/Alien Isolation/AI.exe": "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_22-48-35.png",
     "/mnt/807EB5FA7EB5E954/soft/Virtual_machine/linux must have/python_linux/work/ReWASD_linux/Screenshot_from_games/Alien_Isolation_2026-11-29_14-30-11.png": {
@@ -458,6 +464,10 @@
   "window_size": [
     1914,
     866
+  ],
+  "script_editor_size": [
+    1100,
+    600
   ],
   "window_geometry": [
     6,
@@ -1010,11 +1020,11 @@
       "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": [
         "LBUTTON",
         "W",
-        "F",
-        "SCROLL_UP",
-        "KEY_R",
+        "KEY_SPACE",
+        "KEY_G",
+        "KEY_C",
         "RBUTTON",
-        "KEY_E"
+        "KEY_R"
       ]
     },
     "mouse_press": {
@@ -1372,8 +1382,9 @@
       },
       "/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe": {
         "keys": {
-          "L": "#!/bin/bash\nxte \"keydown space\"\nxte \"keydown E\"",
-          "Shift_R": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\""
+          "L": "#!/bin/bash\nxte \"mousedown 1\"\nsleep 0.1\nxte \"mouseup 1\"\nxte \"mousedown 3\"\nsleep 0.1\nxte \"mouseup 3\"\nxte \"mousedown 1\"\nsleep 0.1\nxte \"mouseup 1\"\nxte \"mousedown 3\"\nsleep 0.1\nxte \"mouseup 3\"\nxte \"mousedown 1\"\nsleep 0.1\nxte \"mouseup 1\"\nxte \"mousedown 3\"\nsleep 0.1\nxte \"mouseup 3\"\nxte \"mousedown 1\"\nsleep 0.1\nxte \"mouseup 1\"\nxte \"mousedown 3\"\nsleep 0.1\nxte \"mouseup 3\"\nxte \"mousedown 1\"\nsleep 0.1\nxte \"mouseup 1\"\nxte \"mousedown 3\"\nsleep 0.1\nxte \"mouseup 3\"\nxte \"mousedown 1\"\nsleep 0.1\nxte \"mouseup 1\"\nxte \"mousedown 3\"\nsleep 0.1\nxte \"mouseup 3\"\nxte \"mousedown 1\"\nsleep 0.1\nxte \"mouseup 1",
+          "Shift_R": "#!/bin/bash\nxte \"keydown E\"\nsleep 0.23\nxte \"keyup E\"",
+          "K": "#!/bin/bash\nxte \"keydown B\""
         }
       }
     },

@@ -16424,3 +16424,922 @@
 [2026-12-17 03:42:35] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
 [2026-12-17 03:42:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
 [2026-12-17 03:42:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 04:29:53] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-12-17 04:30:01] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 04:30:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:00:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:00:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:00:55] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:00:56] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:01:39] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:01:39] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:10:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:10:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:10:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:10:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:11:40] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:11:41] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:11:41] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:11:42] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:11:50] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:11:50] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:03] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:04] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:05] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:05] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:07] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:07] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:07] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:07] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:08] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:08] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:08] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:08] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:10] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:11] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:11] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:11] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:14] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:14] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:16] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:16] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:12:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:08] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:09] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:11] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:11] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:20] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:20] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:23] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:23] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:23] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:23] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:31] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:13:31] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:14:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:14:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:14:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:14:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:14:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:14:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:14:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:14:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:27] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:27] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:27] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:27] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:28] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:29] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:15:29] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:19:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:19:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:19:45] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 05:19:46] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 06:10:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 06:10:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 06:15:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 06:15:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 06:16:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 06:16:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 06:33:23] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 06:33:23] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 07:39:26] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:39:26] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-17 07:39:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 07:39:31] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 07:39:31] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-17 07:39:31] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:39:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:39:57] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-17 07:39:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 07:40:00] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 07:40:00] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-17 07:40:00] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:40:50] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 07:41:01] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:41:01] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:41:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:41:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:41:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:41:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:39] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:49:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:50:19] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:50:20] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:50:21] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:50:21] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:51:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:51:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:52:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:54:17] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 07:55:18] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:55:18] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-17 07:55:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 07:55:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 07:55:29] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-17 07:55:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:56:17] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 07:57:28] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:57:28] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:57:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:57:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:57:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:57:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:58:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:58:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:58:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:58:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:58:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:58:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:59:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 07:59:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:01:33] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-12-17 15:10:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:10:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:13:08] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:13:09] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:14:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:14:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:14:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:14:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:14:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:14:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:20:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:20:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:36:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:36:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:36:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 15:36:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:16:27] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-12-17 20:31:24] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:31:24] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:31:24] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:31:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:31:31] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:31:32] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:33:56] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:11] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:11] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:34:39] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:07] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:07] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:11] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:24] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:24] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:24] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:31] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:31] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:39] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:35:39] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:39:52] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:39:52] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:43:11] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:43:12] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:44:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:44:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:44:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:44:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:46:26] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:46:26] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:47:10] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:47:11] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:47:11] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:47:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:47:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:47:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:48:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:48:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:48:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:48:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:50:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:50:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:56:07] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:56:07] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:56:08] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:56:08] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:56:10] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 20:56:10] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:13:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:13:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:13:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:13:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:14:24] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:14:24] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:14:26] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:14:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:27] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:27] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:28] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:28] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:28] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:29] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:32] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:35] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:35] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:36] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:22:38] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:27:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:27:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:27:18] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:27:18] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:27:22] [script] execute
+[2026-12-17 21:27:45] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:27:45] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:27:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:27:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:04] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:05] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:09] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:09] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:16] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:17] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:17] [script] execute
+[2026-12-17 21:28:18] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-12-17 21:28:38] [script] execute
+[2026-12-17 21:28:41] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:41] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:50] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:50] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:52] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:53] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:28:53] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:28:56] [script] execute
+[2026-12-17 21:29:14] [script] execute
+[2026-12-17 21:30:50] [script] execute
+[2026-12-17 21:30:50] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:30:50] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:30:55] [script] execute
+[2026-12-17 21:31:07] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:31:07] [script] execute
+[2026-12-17 21:31:07] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:31:08] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:31:08] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:31:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:31:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:31:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:31:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:32:06] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:32:07] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:32:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:32:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:33:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:33:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:33:44] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:33:44] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:34:03] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:34:03] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:34:11] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:34:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:34:18] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:34:18] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:34:37] [script] execute
+[2026-12-17 21:34:44] [script] execute
+[2026-12-17 21:35:00] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 21:36:30] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 21:37:16] [script] execute
+[2026-12-17 21:37:18] [script] execute
+[2026-12-17 21:37:19] [script] execute
+[2026-12-17 21:37:20] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-12-17 21:37:27] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:37:27] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:37:53] [script] execute
+[2026-12-17 21:38:13] [script] execute
+[2026-12-17 21:38:17] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 21:38:39] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 21:38:52] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 21:39:09] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 21:39:15] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 21:39:23] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 21:43:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:43:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:43:25] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:43:25] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:43:35] [script] execute
+[2026-12-17 21:44:01] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:44:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:44:17] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:44:17] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:44:23] [script] execute
+[2026-12-17 21:44:23] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-12-17 21:45:10] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:45:10] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:45:11] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:45:11] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:45:11] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:45:11] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:45:11] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:45:11] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:45:12] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:45:12] [DEBUG] mouse_action slot=3 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:45:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:45:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:45:33] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:45:33] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:46:17] [script] execute
+[2026-12-17 21:46:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:46:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:46:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:46:31] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:46:32] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:46:32] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:47:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:47:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:47:13] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:47:13] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:47:15] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:47:15] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:47:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:47:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:47:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:47:41] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:48:16] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:48:16] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:49:02] [script] execute
+[2026-12-17 21:49:11] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:49:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:49:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:49:13] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:49:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:49:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:49:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:49:20] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:49:26] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:49:26] [script] execute
+[2026-12-17 21:49:26] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:49:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:49:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:50:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:50:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:50:54] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:50:54] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:51:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:51:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:52:31] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 21:53:30] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 21:53:35] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 21:54:41] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 21:54:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:54:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:55:06] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:55:07] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:55:15] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:55:16] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:55:18] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:55:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:55:21] [script] execute
+[2026-12-17 21:55:57] [script] execute
+[2026-12-17 21:56:00] [script] execute
+[2026-12-17 21:56:00] [watchdog] slot 6: физическая кнопка отпущена — принудительное завершение эмуляции
+[2026-12-17 21:56:04] [script] execute
+[2026-12-17 21:56:12] [script] execute
+[2026-12-17 21:56:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:56:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:57:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:57:13] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:57:16] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:57:16] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:57:20] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:57:20] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:57:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:57:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:57:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:57:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:58:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 21:58:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=False dur=None repeat=False sticky=_R toggle=-
+[2026-12-17 21:58:28] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 21:58:40] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 22:06:02] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 22:06:12] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 22:08:48] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 22:08:48] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-17 22:12:13] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:08:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:08:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:08:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:08:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:08:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:08:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:11:57] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:11:58] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:11:58] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:11:58] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:43] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:44] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:49] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:13:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:14:01] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:14:01] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:14:41] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:14:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:14:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:14:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:18:05] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:18:05] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:18:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:18:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:21:50] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:21:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:30] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:25:48] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:28:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:28:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:28:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:28:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:10] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:10] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:33:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:34:00] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:34:01] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:34:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:34:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:34:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:34:05] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:34:06] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:34:07] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:36:12] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 23:36:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:36:29] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-17 23:36:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 23:36:42] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:36:50] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 23:36:56] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:36:56] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-17 23:36:56] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 23:36:56] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 23:36:56] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-17 23:36:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:37:13] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:42:12] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:12] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:12] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:13] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:15] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:15] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:17] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:18] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:18] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:43] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:43] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:45] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:46] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:46] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:42:46] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:43:13] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 23:44:17] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:44:30] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 23:44:34] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-17 23:44:34] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-17 23:44:35] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-17 23:48:01] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:48:04] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 23:48:41] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:48:43] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 23:53:22] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:53:26] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 23:56:21] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:56:24] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-17 23:58:01] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-17 23:58:03] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 00:40:59] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 00:41:23] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' (active_game='/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe')
+[2026-12-18 00:41:27] [profile] switch '/mnt/807EB5FA7EB5E954/games/Far Cry/Bin32/FarCry.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 00:41:46] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 00:42:16] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 00:45:45] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 00:46:39] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:46:39] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:46:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:46:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:46:40] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:46:41] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:46:45] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 00:48:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:48:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:49:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:49:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:49:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:49:42] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:49:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:49:47] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:53:52] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:53:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:53:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:53:53] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:53:54] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:53:55] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:54:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:54:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:54:04] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:54:05] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:54:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:54:40] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:55:06] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:55:06] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:55:57] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:55:58] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:55:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:55:59] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:01] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:02] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:03] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:05] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:06] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:06] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:07] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:08] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:08] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:10] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:10] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:12] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:13] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:14] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:18] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:19] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:20] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:21] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:22] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:23] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:33] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:34] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:35] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:35] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:36] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:56:37] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:57:21] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 00:58:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:58:22] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:58:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:58:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:58:22] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:58:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:58:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:58:23] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:58:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:58:56] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:58:56] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:58:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:58:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:58:57] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:58:58] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:58:59] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:58:59] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:58:59] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:06] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 00:59:24] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 00:59:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:27] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:59:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:27] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:59:28] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:29] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:59:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:29] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:29] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:59:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:31] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:31] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:59:32] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:34] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:34] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:59:34] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:35] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:35] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:59:35] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:36] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:36] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:59:37] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:37] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:37] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:59:38] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:40] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:59:40] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:41] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:41] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:59:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:44] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:44] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:59:44] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 00:59:46] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 00:59:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:49] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 00:59:49] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 00:59:49] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:00:20] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:02:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:02:14] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 01:02:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:02:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:02:14] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 01:02:15] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:02:16] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:02:16] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 01:02:16] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:02:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:02:19] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 01:02:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:02:19] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:02:19] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 01:02:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:02:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:02:22] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 01:02:22] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:02:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:02:23] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 01:02:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:02:38] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:04:46] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:04:46] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 01:04:47] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:04:50] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 01:04:50] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 01:04:50] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:04:54] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:05:05] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 01:05:43] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:06:47] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 01:07:03] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:07:38] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 01:08:00] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:10:50] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 01:10:51] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:11:10] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 01:11:20] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:26:29] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-12-18 01:32:19] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 01:32:19] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 01:34:13] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:48:32] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:48:32] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:49:15] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:49:16] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:49:34] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:49:34] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:51:32] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:51:34] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 01:55:03] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:55:04] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 01:58:30] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-12-18 02:05:01] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:06:04] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:06:04] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:06:43] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:13:30] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:23:33] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:31:26] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:33:12] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-12-18 02:35:03] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:36:31] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:37:37] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:38:43] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:40:11] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:40:11] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 02:40:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:40:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:40:12] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 02:40:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:40:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:40:12] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 02:40:13] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:40:13] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:40:13] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 02:40:13] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:40:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:40:14] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 02:40:14] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:40:15] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:40:15] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 02:40:15] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:40:26] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:40:33] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:41:42] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:41:49] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:42:41] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:42:41] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 02:42:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:42:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:42:42] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 02:42:42] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:45:10] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:48:00] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:48:01] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:48:15] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:49:57] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:49:57] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 02:49:58] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 02:49:58] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:49:58] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:49:59] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:50:00] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:50:00] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:50:00] [DEBUG] mouse_action slot=2 action='MBUTTON' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 02:50:13] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:51:05] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:52:21] [profile] switch 'C:/Windows/explorer.exe' -> '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' (active_game='/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe')
+[2026-12-18 02:54:14] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:58:30] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:58:30] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 02:59:53] mouse device id 0 not usable (absent or has no buttons), reselected id 6
+[2026-12-18 03:03:54] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 03:08:18] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 03:08:19] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 03:11:11] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 03:12:24] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:12:25] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:12:26] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:12:26] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:12:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:12:27] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:12:28] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:12:28] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:23:11] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:23:11] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 03:23:12] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:23:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:23:23] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 03:23:23] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:23:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:23:27] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 03:23:27] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:23:33] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:23:33] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 03:23:33] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:23:43] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:23:43] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 03:23:43] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:23:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:23:51] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 03:23:51] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:24:47] [profile] switch '/mnt/807EB5FA7EB5E954/диск/Xbox 360/Call_Of_Duty_3_RUSSOUND/cod3-pc-port/Project1944.exe' -> 'C:/Windows/explorer.exe' (active_game='')
+[2026-12-18 03:29:01] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:29:01] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 03:29:01] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:29:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:29:02] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 03:29:02] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:29:03] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:29:03] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 03:29:03] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:29:05] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:29:05] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 03:29:05] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:29:05] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:29:05] [toggle] slot 5 RBUTTON: фиксация ВКЛЮЧЕНА (первое нажатие)
+[2026-12-18 03:29:05] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:29:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=True hold=True dur=None repeat=False sticky=_R toggle=T
+[2026-12-18 03:29:30] [toggle] slot 5 RBUTTON: фиксация СНЯТА (второе нажатие)
+[2026-12-18 03:29:30] [DEBUG] mouse_action slot=5 action='RBUTTON' pressed=False hold=True dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:35:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:35:51] [DEBUG] mouse_action slot=5 action='SCROLL_UP' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:37:25] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:37:25] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:37:25] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=True hold=False dur=None repeat=False sticky= toggle=-
+[2026-12-18 03:37:26] [DEBUG] mouse_action slot=6 action='SCROLL_DOWN' pressed=False hold=False dur=None repeat=False sticky= toggle=-

@@ -501,7 +501,7 @@ class VoiceThread(QThread):
       if "su" in filter_elem or "in" in classes and "сл" in aria_label.lower():
        self.driver.execute_script("arguments[0].click();", self.button)
       if "lis" in classes and "стоп" in aria_label.lower() and "li" in filter_elem and text !=self.message:#
-       # text= self.message
+       text= self.message
        self.show_message(self.message, self.mic)
       # else:
       if counts1 > self.counts:
@@ -519,7 +519,7 @@ class VoiceThread(QThread):
         self.driver.execute_script("arguments[0].click();", self.button)
         time.sleep(2)
         self.driver.execute_script("arguments[0].click();", self.button)
-
+        self.show_message(self.message, self.mic)
       # if counts1 > 0:
       #   self.show_message(None, False)
    # Пример проверки окончательной готовности текста

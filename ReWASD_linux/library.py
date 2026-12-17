@@ -112,7 +112,9 @@ keypad_map = {"7\nHome": "KP_Home", "8\n↑": "KP_Up",
  "2\n↓": "KP_Down", "3\nPgDn": "KP_Next", "Ctrl": "ISO_Next_Group",
  "KEY_KPPLUS": "KP_Add", "KEY_KPMINUS": "KP_Subtract"}
 mouse_map = {  "Левая": ("mousedown 1", "mouseup 1"), "Правая": ("mousedown 3", "mouseup 3"),  "wheel_up": ("mousedown 4", "mouseup 4"),
- "mouse_middie": ("mousedown 2", "mouseup 2"), "wheel_down": ("mousedown 5", "mouseup 5")}
+ "mouse_middie": ("mousedown 2", "mouseup 2"), "wheel_down": ("mousedown 5", "mouseup 5"),
+ # боковые кнопки X11: 8/9 (Button.button8/button9)
+ "mouse_x1": ("mousedown 8", "mouseup 8"), "mouse_x2": ("mousedown 9", "mouseup 9")}
 
 # ==== ЧИСТЫЕ ФУНКЦИИ ====
 
@@ -1892,7 +1894,10 @@ def Get_pid_and_path_window():  # Получаем идентификатор а
   Get_pid_and_path_window._result_by_win = _bywin
  if _win_id and _win_id.isdigit() and _win_id != '0':
   _hit = _bywin.get(_win_id)
-  if _hit is not None and _now - _hit[0] < 5.0:
+  # Отрицательный результат («игры нет») кэшируется коротко: раньше один
+  # случайный сбой опроса держал «игры нет» 5 секунд, и профиль уходил
+  # в профиль по умолчанию прямо во время игры.
+  if _hit is not None and _now - _hit[0] < (_hit[2] if len(_hit) > 2 else 5.0):
    return _hit[1]
  if len(_bywin) > 64:
   for _k in list(_bywin):
@@ -1903,6 +1908,8 @@ def Get_pid_and_path_window():  # Получаем идентификатор а
 
  if _cached is not None:
   _ttl = 5.0 if (_win_id and _win_id == _prev_win) else 0.0
+  if len(_cached) > 2:
+   _ttl = min(_ttl, _cached[2])
   if _now - _cached[0] < _ttl:
    return _cached[1]
 
@@ -1919,10 +1926,10 @@ def Get_pid_and_path_window():  # Получаем идентификатор а
    if _quick is not None:
     _q_pid, _q_path = _quick
     _result = ({_q_pid: _q_path, int(_win_pid_raw): _q_path}, int(_win_pid_raw))
-    Get_pid_and_path_window._result_cache = (_now, _result)
+    Get_pid_and_path_window._result_cache = (_now, _result, 5.0)
     Get_pid_and_path_window._prev_win_id = _win_id
     if _win_id:
-     Get_pid_and_path_window._result_by_win[_win_id] = (_now, _result)
+     Get_pid_and_path_window._result_by_win[_win_id] = (_now, _result, 5.0)
     return _result
  
  # 1. Получение пользователя
@@ -2249,10 +2256,14 @@ def Get_pid_and_path_window():  # Получаем идентификатор а
   pass
   
  _result = (expanded, id_active)
- Get_pid_and_path_window._result_cache = (_now, _result)
+ # Пустой результат («игры нет») кэшируем не дольше 0,75 с: иначе один
+ # transient-сбой xdotool/psutil на 5 секунд «выключал» игру и профиль
+ # переключался на профиль по умолчанию посреди игры.
+ _ttl = 5.0 if (id_active and expanded.get(id_active)) else 0.75
+ Get_pid_and_path_window._result_cache = (_now, _result, _ttl)
  Get_pid_and_path_window._prev_win_id = _win_id
  if _win_id:
-  Get_pid_and_path_window._result_by_win[_win_id] = (_now, _result)
+  Get_pid_and_path_window._result_by_win[_win_id] = (_now, _result, _ttl)
  return _result
 
 _profile_running_cache = {'ts': 0.0, 'path': None, 'running': False}
@@ -3882,23 +3893,29 @@ def set_list_box(dict_save, index=0):
  dict_save.set_values_box()
 
 
-def add_text_pytq5(key, text_widget):
+def add_text_pytq5(key, text_widget, delay=0.5):
  if key is None:
   return
+ try:
+  # Задержка между нажатием и отпусканием (длина удержания) настраивается
+  # в редакторе: для QTE важно, сколько клавиша/кнопка остаётся нажатой.
+  delay_text = ('%g' % float(delay))
+ except (TypeError, ValueError):
+  delay_text = '0.5'
  k = key.replace('\r', '').strip()
  if k in keypad_map:
   k = keypad_map[k]
  if k in mouse_map:
   down, up = mouse_map[k]
   sc = f'xte "{down}"\n' \
-   f'sleep 0.5\n' \
+   f'sleep {delay_text}\n' \
    f'xte "{up}"\n'
  else:
   key_for_xte = k.replace('"', '\\"')
   if "?\n/" in key_for_xte:
    key_for_xte="slash"
   sc = f'xte "keydown {key_for_xte}"\n' \
-   f'sleep 0.5\n' \
+   f'sleep {delay_text}\n' \
    f'xte "keyup {key_for_xte}"\n'
 
  if text_widget is not None:
@@ -4266,9 +4283,42 @@ class MouseSettingAppMethods:
      # тихо выходим, чтобы не перетирать актуальный профиль.
      if getattr(self, '_active_runtime', None) is not runtime or self._runtime_generation != generation:
       return
-    active_game = check_current_active_window(runtime.store, runtime.enabled_profiles)
-    target = self._resolve_profile_target(runtime, active_game)
+    # Живой список включённых профилей: галочку могли поставить уже
+    # после создания рантайма. Раньше enabled_profiles «замерзал» при
+    # старте и автопереключение не видело новую игру до перезапуска.
+    try:
+     _marks = runtime.store.return_jnson().get('games_checkmark') or {}
+     _enabled = tuple(p for p, on in _marks.items() if on)
+     if _enabled != runtime.enabled_profiles:
+      runtime.enabled_profiles = _enabled
+    except Exception:
+     pass
+    try:
+     active_game = check_current_active_window(runtime.store, runtime.enabled_profiles)
+     if active_game:
+      # Запомнили, когда игра реально была в фокусе: нужно для паузы
+      # перед выходом из игрового профиля.
+      self._last_game_seen_ts = time.monotonic()
+     target = self._resolve_profile_target(runtime, active_game)
+    except Exception as exc:
+     # Одна ошибка опроса не должна навсегда убивать автопереключение:
+     # раньше исключение завершало поток, и профиль молча «застревал».
+     try:
+      runtime.store.write_in_log('[profile] poll error: %s: %s' %
+                                 (type(exc).__name__, exc))
+     except Exception:
+      pass
+     time.sleep(0.5)
+     continue
     if target != runtime.game:
+     # Не выходим из игрового профиля из-за одного мигания фокуса:
+     # окно игры могло на миг «пропасть» (gamescope/wine, смена окна).
+     # Ждём, пока игра не пропадёт на LEAVE_GRACE секунд подряд.
+     if (not active_game and runtime.game in runtime.enabled_profiles and
+             time.monotonic() - float(getattr(self, '_last_game_seen_ts', 0.0) or 0.0)
+             < 2.0):
+      time.sleep(0.15)
+      continue
      # (2026-11-16) current_app / user_profile здесь НЕ перезаписываем:
      # это выбор пользователя (синяя строка), и именно к нему мы вернёмся,
      # когда игровое окно потеряет фокус. Раньше здесь current_app
