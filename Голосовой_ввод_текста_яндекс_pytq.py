@@ -482,8 +482,7 @@ class VoiceThread(QThread):
       aria_label = self.button.get_attribute(self.alisa) or ""
       filter_elem = oknyx_core.get_attribute("data-testid") or ""
       classes = oknyx_core.get_attribute("class") or ""
-      print(filter_elem)
-      # print(classes)
+      # print(filter_elem)      # print(classes)
       self.message, counts1 = self.get_user_message(self.counts)
       if classes1 != classes:
        classes1=classes
